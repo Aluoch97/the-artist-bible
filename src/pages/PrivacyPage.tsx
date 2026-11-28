@@ -5,13 +5,13 @@ export function PrivacyPage() {
   return (
     <article>
       <ToolHeader title="Privacy policy" description="What The Artist Bible stores, what it never collects, and the one optional feature that sends text away." />
-      <p className="-mt-3 mb-6 text-sm text-muted">Last updated: November 2026</p>
+      <p className="-mt-3 mb-6 text-sm text-muted">Last updated: November 28, 2026</p>
 
       <div className="chapter-prose prose max-w-none">
         <ul>
           <li><strong>No accounts, no ads, no tracking.</strong> The app has no analytics, no advertising, no cookies and no third-party scripts or fonts.</li>
           <li><strong>What you type stays on your device.</strong> Checklists, release plans, saved releases, split-sheet drafts, your song list, show log, press kit and release budget (including names and PRO/IPI numbers you enter) are saved in your browser&apos;s local storage. We never receive them.</li>
-          <li><strong>Theme and offline copy.</strong> Your dark or light choice is saved in your browser&apos;s local storage, separately from your work. If you use the app offline or install it, your browser also keeps a copy of the app&apos;s own files on your device. Neither contains anything you typed, and we never receive them.</li>
+          <li><strong>Display choices and offline copy.</strong> Your display choices (dark or light, text size, higher contrast, underlined links, plainer background, reduced motion) are saved in your browser&apos;s local storage, separately from your work. If you use the app offline or install it, your browser also keeps a copy of the app&apos;s own files on your device. Neither contains anything you typed, and we never receive them.</li>
           <li><strong>Contract check.</strong> Files you add are read on your device and kept in memory only. The instant check never sends anything. The one exception is the <em>optional</em> AI review: if you choose it and agree, the contract text (with emails, phone numbers and long ID numbers removed if you leave that option on) is sent to Cloudflare Workers AI to write the review. Cloudflare states that it does not use that content to train its models and does not keep inputs or outputs after it replies. This app does not store the text. To enforce daily limits it keeps only two counters: a daily total, and a scrambled (hashed) form of your network address that expires after a day.</li>
           <li><strong>Owner page.</strong> The app has a password-protected page for its owner. Anyone who tries the password has a small counter kept for 15 minutes, tied to a scrambled form of their network address, to stop guessing. It shows nothing about visitors, because none is collected.</li>
           <li><strong>Backups are yours.</strong> The backup file you download contains everything you entered. Store it somewhere you trust, and share it only with people you intend to.</li>
