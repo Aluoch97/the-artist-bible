@@ -19,7 +19,7 @@ export function PrivacyPage() {
           <li><strong>Links out.</strong> Links to other sites (PROs, The MLC, SoundExchange, streaming platforms, GitHub) open in a new tab. Those sites have their own privacy policies. The &quot;Spot outdated info?&quot; and &quot;Report a problem&quot; links open a pre-filled GitHub issue that only contains what you see there; nothing is sent unless you submit it.</li>
           <li><strong>Erasing your data.</strong> Use the backup button (top right) and choose &quot;Erase local data&quot; to clear everything you entered (your theme choice stays). To remove the theme choice and the offline copy too, clear this site&apos;s data in your browser settings.</li>
         </ul>
-        <p>Questions about privacy? See <Link to="/about#contact">how to reach us</Link>. The rules for using the app are in the <Link to="/terms">Terms of use</Link>.</p>
+        <p>Questions about privacy? See <Link to="/about#contact" className="inline-block py-1.5">how to reach us</Link>. The rules for using the app are in the <Link to="/terms" className="inline-block py-1.5">Terms of use</Link>.</p>
       </div>
     </article>
   );

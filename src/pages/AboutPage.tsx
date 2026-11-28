@@ -30,7 +30,7 @@ export function AboutPage() {
 
         <h2>Privacy and terms</h2>
         <p>
-          How your information is handled is in the <Link to="/privacy">Privacy policy</Link>. The rules for using the app, including that it is educational and not legal advice, are in the <Link to="/terms">Terms of use</Link>.
+          How your information is handled is in the <Link to="/privacy" className="inline-block py-1.5">Privacy policy</Link>. The rules for using the app, including that it is educational and not legal advice, are in the <Link to="/terms" className="inline-block py-1.5">Terms of use</Link>.
         </p>
 
         <h2>Accessibility</h2>

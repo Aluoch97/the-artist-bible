@@ -16,7 +16,7 @@ export function TermsPage() {
           <li><strong>No warranty.</strong> The app and content are provided &quot;as is&quot;, without guarantees of accuracy or availability, and we are not liable for decisions made using them.</li>
           <li><strong>Not affiliated.</strong> This project is not affiliated with or endorsed by ASCAP, BMI, The MLC, SoundExchange, Spotify, Apple, Amazon, GitHub or any other company named. Names and trademarks belong to their owners and are used only to identify them.</li>
         </ul>
-        <p>How your information is handled is covered in the <Link to="/privacy">Privacy policy</Link>.</p>
+        <p>How your information is handled is covered in the <Link to="/privacy" className="inline-block py-1.5">Privacy policy</Link>.</p>
       </div>
     </article>
   );

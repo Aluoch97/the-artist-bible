@@ -116,7 +116,7 @@ export function MySongs() {
       )}
 
       <p className="mt-6 text-sm text-muted">
-        Need a split sheet? <Link to="/split-sheet" className="font-semibold text-fg underline underline-offset-4">Make one</Link>, then tick &quot;Splits signed&quot; here.
+        Need a split sheet? <Link to="/split-sheet" className="inline-block py-1.5 font-semibold text-fg underline underline-offset-4">Make one</Link>, then tick &quot;Splits signed&quot; here.
       </p>
     </section>
   );
