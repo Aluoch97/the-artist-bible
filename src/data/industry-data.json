@@ -195,5 +195,17 @@
         "high": 0.015
       }
     ]
+  },
+  "suite": {
+    "luoh": {
+      "name": "luoh",
+      "url": "https://luoh.nrnszn.com",
+      "blurb": "Turn a few camera angles into a finished music video or performance clip, right in your browser. Nothing is uploaded."
+    },
+    "directory": {
+      "name": "NuDirectory",
+      "url": "https://directory.nrnszn.com",
+      "blurb": "Find producers, engineers, session players, studios and shows near you. Free to browse."
+    }
   }
 }
