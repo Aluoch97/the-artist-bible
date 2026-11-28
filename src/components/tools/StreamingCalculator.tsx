@@ -83,7 +83,7 @@ export function StreamingCalculator() {
         </div>
       </div>
       <p className="mt-2 text-sm text-muted">
-        Not sure of your share? <Link to="/split-sheet" className="font-semibold text-fg underline underline-offset-4">Build a split sheet</Link>. Check your distributor&apos;s fee page for what it keeps.
+        Not sure of your share? <Link to="/split-sheet" className="inline-block py-1.5 font-semibold text-fg underline underline-offset-4">Build a split sheet</Link>. Check your distributor&apos;s fee page for what it keeps.
       </p>
 
       <StepHeading n={3} title="What it adds up to" />
@@ -124,7 +124,7 @@ export function StreamingCalculator() {
       )}
 
       <div className="mt-8 space-y-2 text-sm text-muted">
-        <p><strong className="text-fg">What this covers:</strong> money for the recording (the master). Songwriters are paid separately, through a PRO and The MLC, and that money is not included. See <Link to="/audit" className="font-semibold text-fg underline underline-offset-4">Get Paid</Link>.</p>
+        <p><strong className="text-fg">What this covers:</strong> money for the recording (the master). Songwriters are paid separately, through a PRO and The MLC, and that money is not included. See <Link to="/audit" className="inline-block py-1.5 font-semibold text-fg underline underline-offset-4">Get Paid</Link>.</p>
         <p><strong className="text-fg">Why the range is wide:</strong> platforms pay from a shared pool, not a fixed rate per play. What you earn depends on the listener&apos;s country, whether they pay for a plan, and how much everyone else was streamed that month.</p>
       </div>
     </section>
