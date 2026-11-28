@@ -5,7 +5,7 @@ export function TermsPage() {
   return (
     <article>
       <ToolHeader title="Terms of use" description="The ground rules for using The Artist Bible, in plain English." />
-      <p className="-mt-3 mb-6 text-sm text-muted">Last updated: November 2026</p>
+      <p className="-mt-3 mb-6 text-sm text-muted">Last updated: November 28, 2026</p>
 
       <div className="chapter-prose prose max-w-none">
         <ul>
