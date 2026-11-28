@@ -207,5 +207,31 @@
       "url": "https://directory.nrnszn.com",
       "blurb": "Find producers, engineers, session players, studios and shows near you. Free to browse."
     }
-  }
+  },
+  "ecosystem": [
+    {
+      "id": "nrnszn",
+      "name": "NuRenaissance Media",
+      "href": "https://www.nrnszn.com/",
+      "text": "Video, photo, livestream and web work for artists and brands"
+    },
+    {
+      "id": "certified",
+      "name": "Renaissance Certified Live",
+      "href": "https://play.nrnszn.com/",
+      "text": "Play along at the show, tonight's lineup and recaps"
+    },
+    {
+      "id": "luoh",
+      "name": "luoh multicam video editor",
+      "href": "https://luoh.nrnszn.com/",
+      "text": "Turn camera angles into a finished video in your browser"
+    },
+    {
+      "id": "directory",
+      "name": "NuDirectory",
+      "href": "https://directory.nrnszn.com/",
+      "text": "Showcases, open mics, studios and session players"
+    }
+  ]
 }

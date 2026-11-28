@@ -124,6 +124,8 @@ export interface IndustryData {
     owner: string;
     socials: { label: string; href: string; icon: 'instagram' | 'tiktok' | 'youtube' | 'facebook' | 'bandcamp' }[];
   };
+  /** The other NuRenaissance sites, linked from every footer (and from the crawler copy in index.html). Checked by the weekly link audit. */
+  ecosystem: { id: string; name: string; href: string; text: string }[];
   /** Other NuRenaissance tools worth pointing to (checked by the weekly link audit). */
   suite: Record<'luoh' | 'directory', { name: string; url: string; blurb: string }>;
   royaltyEntities: RoyaltyEntity[];

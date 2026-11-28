@@ -4,6 +4,9 @@ Short version numbers: 1.0, 1.1, 1.2 ... A small change goes up by one step; a b
 The newest version is on top, and it is the number shown in /admin (Account). Write each entry in plain words.
 To release: add a new `## x.y · date` block at the top of this file in the same change. The build picks it up by itself.
 
+## 1.14 · Nov 28, 2026
+Easier for Google to find and read. The page title and description now say what The Artist Bible is for (free split sheets and music business tools), the first page carries plain readable text and links that search engines can see before any script runs, and every page has a **More from NuRenaissance** row of links to the other NuRenaissance sites (NuRenaissance Media, Renaissance Certified Live, luoh and NuDirectory). The sitemap and robots file were already in place and are unchanged apart from a date on the home page.
+
 ## 1.13 · Nov 28, 2026
 The release planner, split sheet and press kit now point to the other free NuRenaissance tools. The planner suggests **luoh** (make the video) and **NuDirectory** (find people), and the split sheet and press kit suggest NuDirectory for finding a producer, engineer or session player. Each one is a small card at the bottom of the page that opens in a new tab, and it does not show when you print.
 
