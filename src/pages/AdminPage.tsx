@@ -45,14 +45,15 @@ function monthsAgo(ym: string): number {
   return (now.getFullYear() - Number(m[1])) * 12 + (now.getMonth() + 1 - Number(m[2]));
 }
 
-function Section({ title, children, open = false }: { title: string; children: React.ReactNode; open?: boolean }) {
+/** On a computer (wide) only the picked section shows, opened by the list on the left; on a phone the sections fold one under another. */
+function Section({ title, children, open = false, wide = false, picked = false }: { title: string; children: React.ReactNode; open?: boolean; wide?: boolean; picked?: boolean }) {
   return (
-    <details open={open} className="group rounded-3xl border border-border bg-surface">
-      <summary className="flex min-h-14 cursor-pointer items-center justify-between gap-3 px-5 font-display text-lg font-bold">
+    <details key={String(wide)} open={wide ? picked : open} className={`group rounded-3xl border border-border bg-surface ${picked ? '' : 'lg:hidden'}`} data-section={title}>
+      <summary className="flex min-h-14 cursor-pointer items-center justify-between gap-3 px-5 font-display text-lg font-bold lg:hidden">
         {title}
         <span aria-hidden="true" className="text-muted transition-transform group-open:rotate-90">›</span>
       </summary>
-      <div className="space-y-3 px-5 pb-5">{children}</div>
+      <div className="space-y-3 px-5 pb-5 pt-5 lg:pt-5 max-lg:pt-0">{children}</div>
     </details>
   );
 }
@@ -72,6 +73,14 @@ export function AdminPage() {
   const [password, setPassword] = useState('');
   const [busy, setBusy] = useState(false);
   const [version, setVersion] = useState('');
+  const [pick, setPick] = useState('Status');
+  const [wide, setWide] = useState(() => typeof window !== 'undefined' && window.matchMedia('(min-width: 1024px)').matches);
+  useEffect(() => {
+    const q = window.matchMedia('(min-width: 1024px)');
+    const on = () => setWide(q.matches);
+    q.addEventListener('change', on);
+    return () => q.removeEventListener('change', on);
+  }, []);
 
   const load = useCallback(async () => {
     const token = readToken();
@@ -163,8 +172,16 @@ export function AdminPage() {
       )}
 
       {view.kind === 'in' && (
-        <div className="space-y-3">
-          <Section title="Status" open>
+        <div className="space-y-3 lg:grid lg:grid-cols-[17rem_minmax(0,1fr)] lg:items-start lg:gap-6 lg:space-y-0">
+          <nav aria-label="Admin sections" className="hidden lg:sticky lg:top-4 lg:grid lg:gap-2">
+            {['Status', 'AI contract review', 'Content freshness', 'Account'].map((t) => (
+              <button key={t} type="button" onClick={() => setPick(t)} aria-current={pick === t ? 'page' : undefined} className={`flex min-h-14 items-center justify-between rounded-2xl border px-4 text-left font-display font-bold ${pick === t ? 'border-accent bg-surface-solid text-fg' : 'border-border bg-surface text-fg hover:border-accent'}`}>
+                {t}
+              </button>
+            ))}
+          </nav>
+          <div className="space-y-3">
+          <Section title="Status" open wide={wide} picked={pick === 'Status'}>
             {view.checklist.map((g) => (
               <div key={g.group}>
                 <p className="mb-1 text-sm font-bold text-muted">{g.group}</p>
@@ -180,7 +197,7 @@ export function AdminPage() {
             ))}
           </Section>
 
-          <Section title="AI contract review" open>
+          <Section title="AI contract review" open wide={wide} picked={pick === 'AI contract review'}>
             <p className="text-[0.9375rem]">
               {view.ai.enabled ? 'On.' : 'Off (it needs the AI connection and the counters store above).'} Each person can run {view.ai.perPersonDaily} reviews a day.
             </p>
@@ -191,7 +208,7 @@ export function AdminPage() {
             <p className="text-sm text-muted">The budget resets every day (UTC) and stays under Cloudflare&apos;s free daily allowance.</p>
           </Section>
 
-          <Section title="Content freshness">
+          <Section title="Content freshness" wide={wide} picked={pick === 'Content freshness'}>
             <p className="text-[0.9375rem]">Data last verified: <strong>{industryData.lastVerified}</strong>. Guides: {chapters.map((c) => `${c.number} ${c.lastVerified}`).join(', ')}.</p>
             <p className="text-[0.9375rem]">{auto} claims are checked automatically each week. {human.length} need a person to re-check them (at least every {maxAge} months):</p>
             <ul className="divide-y divide-border text-[0.9375rem]">
@@ -213,7 +230,7 @@ export function AdminPage() {
             </p>
           </Section>
 
-          <Section title="Account" open>
+          <Section title="Account" open wide={wide} picked={pick === 'Account'}>
             <p className="text-[0.9375rem]">App version: <strong>{version || 'not available'}</strong></p>
             <div className="flex flex-wrap gap-2">
               <Button onClick={refreshApp}><RefreshCw className="h-4 w-4" aria-hidden="true" /> Refresh the app</Button>
@@ -221,6 +238,7 @@ export function AdminPage() {
             </div>
             <p className="text-sm text-muted">Refreshing clears the saved app files so you get the newest version. Your songs, releases and drafts are kept.</p>
           </Section>
+          </div>
         </div>
       )}
     </section>
