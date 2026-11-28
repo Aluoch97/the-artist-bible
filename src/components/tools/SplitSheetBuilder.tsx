@@ -13,6 +13,7 @@ import { Input } from '../ui/input';
 import { HelpButton } from '../ui/Term';
 import { StepHeading } from '../ui/StepHeading';
 import { BackToTools } from '../ui/BackToTools';
+import { SuiteLinks } from '../ui/SuiteLinks';
 import { ToolHeader } from '../ui/ToolHeader';
 import { TwoHundredPercent } from './TwoHundredPercent';
 
@@ -313,6 +314,7 @@ export function SplitSheetBuilder() {
         </Button>
         <p className="mt-2 text-xs text-muted">The PDF has signature lines. The text summary is for group chats. This records what everyone agreed and is not legal advice. Your draft is saved on this device only.</p>
       </Card>
+      <SuiteLinks heading="Need a producer, engineer or session player?" apps={['directory']} />
     </section>
   );
 }

@@ -9,6 +9,7 @@ import { Button } from '../ui/button';
 import { Card } from '../ui/card';
 import { Field, TextArea } from '../ui/Field';
 import { StepHeading } from '../ui/StepHeading';
+import { SuiteLinks } from '../ui/SuiteLinks';
 import { ToolHeader } from '../ui/ToolHeader';
 
 export function epkText(e: EpkDraft): string {
@@ -105,6 +106,7 @@ export function EpkBuilder() {
         </Button>
       </Card>
       <p className="mt-3 text-sm text-muted">Check the submission form for its current length limit. Streaming platforms can change it.</p>
+      <SuiteLinks heading="Find people for the next step" apps={['directory']} />
     </section>
   );
 }

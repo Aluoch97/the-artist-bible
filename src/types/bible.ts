@@ -124,6 +124,8 @@ export interface IndustryData {
     owner: string;
     socials: { label: string; href: string; icon: 'instagram' | 'tiktok' | 'youtube' | 'facebook' | 'bandcamp' }[];
   };
+  /** Other NuRenaissance tools worth pointing to (checked by the weekly link audit). */
+  suite: Record<'luoh' | 'directory', { name: string; url: string; blurb: string }>;
   royaltyEntities: RoyaltyEntity[];
   releaseMilestones: ReleaseMilestone[];
   /** Extra steps shown only for that release type. */

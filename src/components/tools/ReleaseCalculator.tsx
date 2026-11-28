@@ -16,6 +16,7 @@ import { DateInput } from '../ui/DateInput';
 import { Input } from '../ui/input';
 import { ProgressBar } from '../ui/ProgressBar';
 import { StepHeading } from '../ui/StepHeading';
+import { SuiteLinks } from '../ui/SuiteLinks';
 import { Annotated, termsIn } from '../ui/Term';
 import { ToolHeader } from '../ui/ToolHeader';
 
@@ -403,6 +404,7 @@ export function ReleaseCalculator() {
       />
       <ReleasePicker onSwitch={onSwitch} />
       <ReleaseForm key={epoch} allowLink={!switched} onNew={() => onSwitch(startNewReleaseAction)} />
+      <SuiteLinks heading="More help for your release" apps={['luoh', 'directory']} />
     </section>
   );
 }
