@@ -10,6 +10,7 @@ import { BackupModal } from './BackupModal';
 import { SettingsDialog } from './SettingsDialog';
 import { openSettings } from '../../lib/settingsDialog';
 import { SOCIAL_ICON_PATHS } from './socialIcons';
+import { EcosystemLinks } from './EcosystemLinks';
 
 interface Tab {
   to: string;
@@ -144,6 +145,7 @@ export function AppShell({ children }: { children: ReactNode }) {
           <Link to="/terms" className="inline-flex min-h-11 items-center text-muted underline underline-offset-4 hover:text-fg">Terms</Link>
           <Link to="/admin" className="inline-flex min-h-11 items-center text-muted underline underline-offset-4 hover:text-fg">Admin</Link>
         </p>
+        <EcosystemLinks />
         <p className="mt-3 text-sm text-muted">&copy; {new Date().getFullYear()} {industryData.site.owner}</p>
       </footer>
 

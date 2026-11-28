@@ -60,7 +60,7 @@ export default defineConfig({
         runtimeCaching: [{ urlPattern: /\/assets\/pdf[.-].*\.m?js$/, handler: 'CacheFirst', options: { cacheName: 'pdf-reader', expiration: { maxEntries: 4 } } }],
         navigateFallback: 'index.html',
         // Addresses under /api go to the server function, never to the offline app shell.
-        navigateFallbackDenylist: [/^\/api\//],
+        navigateFallbackDenylist: [/^\/api\//, /^\/(sitemap\.xml|robots\.txt)$/],
         cleanupOutdatedCaches: true,
       },
     }),

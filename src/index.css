@@ -350,3 +350,6 @@ input[type='date']::-webkit-calendar-picker-indicator {
 @media print {
   .page-enter, .stagger > *, .pop, .float, .glow { animation: none !important; }
 }
+
+/* Crawler copy in index.html (inside #root, replaced when the app starts): kept off-screen so nobody sees an unstyled flash, but it stays in the page for search engines. */
+.crawl-fallback { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }

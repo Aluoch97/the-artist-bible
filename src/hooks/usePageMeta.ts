@@ -16,7 +16,7 @@ export const SITE_NAME = 'The Artist Bible';
 /** Keeps the tab title, description, canonical URL and share tags correct for the current screen. */
 export function usePageMeta(title: string | null, description: string, path: string, noindex = false): void {
   useEffect(() => {
-    const full = title ? `${title} · ${SITE_NAME}` : `${SITE_NAME}: free tools & guides for independent artists`;
+    const full = title ? `${title} · ${SITE_NAME}` : 'The Artist Bible — Free Split Sheet & Music Business Tools | NuRenaissance';
     document.title = full;
     const url = `${industryData.site.url}${path === '/' ? '/' : path}`;
 
