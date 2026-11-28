@@ -116,7 +116,7 @@ export function AppShell({ children }: { children: ReactNode }) {
       <GlossaryDialog />
       <SettingsDialog />
 
-      <main id="main" className={cn('mx-auto w-full flex-1 px-4 pb-6 pt-6 [overflow-wrap:anywhere] sm:pt-8', pathname === '/' ? 'max-w-3xl lg:max-w-5xl' : 'max-w-3xl')}>
+      <main id="main" className={cn('mx-auto w-full flex-1 px-4 pb-6 pt-6 [overflow-wrap:anywhere] sm:pt-8', pathname === '/' || pathname === '/admin' ? 'max-w-3xl lg:max-w-5xl' : 'max-w-3xl')}>
         <div key={path} className="page-enter">{children}</div>
       </main>
 

@@ -4,6 +4,9 @@ Short version numbers: 1.0, 1.1, 1.2 ... A small change goes up by one step; a b
 The newest version is on top, and it is the number shown in /admin (Account). Write each entry in plain words.
 To release: add a new `## x.y · date` block at the top of this file in the same change. The build picks it up by itself.
 
+## 1.17 · Nov 28, 2026
+The admin page now looks like the other NuRenaissance admin pages on a computer: the list of sections (Status, AI contract review, Content freshness, Account) on the left and the one you pick on the right. On a phone nothing changes.
+
 ## 1.16 · Nov 28, 2026
 Privacy policy updated: it now lists every display choice from Settings as saved on your device, never sent to us.
 
