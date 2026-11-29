@@ -111,6 +111,9 @@ function cleanDraft(s: unknown): SplitSheetDraft | null {
         ipi: str(c.ipi, 40),
         masterPct: pct(c.masterPct),
         publishingPct: pct(c.publishingPct),
+        ...(isObject(c.confirm) && (c.confirm.answer === 'agree' || c.confirm.answer === 'dispute') && DATE_RE.test(str(c.confirm.on))
+          ? { confirm: { answer: c.confirm.answer as 'agree' | 'dispute', note: str(c.confirm.note, 300), on: str(c.confirm.on), sum: str(c.confirm.sum, 12) } }
+          : {}),
       }))
     : [];
   return {

@@ -120,6 +120,22 @@
       "automated": false,
       "humanCheckedOn": "2026-11",
       "howToCheck": "Search for current per-stream payout estimates for Spotify, Apple Music, Amazon Music, YouTube Music and Tidal from several independent sources. Confirm the low-high ranges in streamingRates still cover them, and that no platform has started publishing official per-stream rates."
+    },
+    {
+      "id": "copyright_registration_steps",
+      "statement": "The registration steps in the Registering your copyright guide match the U.S. Copyright Office's current online process (application types, deposit, fee, effective date).",
+      "appliesTo": "guides.copyright-registration",
+      "url": "https://www.copyright.gov/registration/",
+      "automated": false,
+      "howToCheck": "Read copyright.gov/registration and the sound recording / performing arts pages. Confirm the steps in the guide (choose an application, upload a copy, pay, the effective date being the day a complete application, fee and copy arrive) are still right, that the benefits listed (register before suing, statutory damages if registered in time) still match, and that the guide still sends people to the fee page instead of quoting a number."
+    },
+    {
+      "id": "sync_licensing_primer",
+      "statement": "The sync licensing primer is still an accurate plain-English description of how sync and master use licenses work.",
+      "appliesTo": "guides.sync-licensing",
+      "url": "https://www.copyright.gov/music-modernization/",
+      "automated": false,
+      "howToCheck": "Read a current explainer from a PRO or a music-licensing organization (ASCAP, BMI or the Copyright Office) on sync and master use licenses. Confirm the two-license split, the royalty explanation and the warning signs still match."
     }
   ]
 }
