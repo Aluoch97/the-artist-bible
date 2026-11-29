@@ -1,8 +1,10 @@
-import { AlertCircle, Check, CheckCircle2, ChevronDown, ClipboardCopy, FileDown, Plus, Scale, Trash2 } from 'lucide-react';
+import { AlertCircle, Check, CheckCircle2, ChevronDown, ClipboardCopy, FileDown, Link2, Plus, Scale, Trash2 } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { createCollaborator, useLocalProgress } from '../../hooks/useLocalProgress';
 import { copyText } from '../../lib/clipboard';
+import { formatISOForDisplay } from '../../lib/dates';
 import { downloadSplitSheetPdf } from '../../lib/pdf';
+import { draftSum, linkFits, sheetLink } from '../../lib/splitShare';
 import { buildTextSummary, evenSplit, exportBlockers, fmtPct, splitStatus, type SplitStatus } from '../../lib/splitSheet';
 import { cn } from '../../lib/utils';
 import { COLLABORATOR_ROLES, type Collaborator } from '../../types/bible';
@@ -15,6 +17,7 @@ import { StepHeading } from '../ui/StepHeading';
 import { BackToTools } from '../ui/BackToTools';
 import { SuiteLinks } from '../ui/SuiteLinks';
 import { ToolHeader } from '../ui/ToolHeader';
+import { SplitConfirm } from './SplitConfirm';
 import { TwoHundredPercent } from './TwoHundredPercent';
 
 /** Percent input that lets you clear the field and type freely, committing a clamped number. */
@@ -106,6 +109,9 @@ export function SplitSheetBuilder() {
   const [copied, setCopied] = useState<'idle' | 'ok' | 'fail'>('idle');
   const [pdfBusy, setPdfBusy] = useState(false);
   const [pdfError, setPdfError] = useState('');
+  const [linkMsg, setLinkMsg] = useState('');
+  const sumNow = draftSum(draft);
+  const answered = rows.filter((c) => c.confirm);
 
   const patchRow = (id: string, patch: Partial<Collaborator>) =>
     updateSplitSheet((d) => ({ ...d, collaborators: d.collaborators.map((c) => (c.id === id ? { ...c, ...patch } : c)) }));
@@ -130,6 +136,15 @@ export function SplitSheetBuilder() {
     window.setTimeout(() => setCopied('idle'), 2500);
   }
 
+  async function onLink() {
+    const link = sheetLink(draft);
+    if (!linkFits(link)) { setLinkMsg('This sheet is too big for a link. Use the PDF or the text summary instead.'); return; }
+    const text = `Please check the split sheet for "${draft.songTitle.trim() || 'Untitled'}" and tell me if it looks right:\n${link}`;
+    try { if (navigator.share) { await navigator.share({ title: 'Split sheet to confirm', text }); setLinkMsg('Sent.'); return; } } catch { /* fall back to copy */ }
+    setLinkMsg((await copyText(text)) ? 'Link copied. Paste it into a message.' : 'Your browser blocked copying. Use the PDF instead.');
+    window.setTimeout(() => setLinkMsg(''), 4000);
+  }
+
   async function onPdf() {
     setPdfBusy(true);
     setPdfError('');
@@ -145,6 +160,7 @@ export function SplitSheetBuilder() {
   return (
     <section>
       <BackToTools />
+      <SplitConfirm />
       <ToolHeader
         title="Split sheet"
         description="Settle who owns what, in writing, before anyone leaves the studio. It takes about two minutes."
@@ -209,6 +225,16 @@ export function SplitSheetBuilder() {
                   <Trash2 className="h-5 w-5" aria-hidden="true" />
                 </Button>
               </div>
+
+              {c.confirm && (
+                <p className={cn('mt-2 flex items-start gap-1.5 text-sm font-semibold', c.confirm.answer === 'agree' ? 'text-good' : 'text-warn')} data-testid="split-answer">
+                  {c.confirm.answer === 'agree' ? <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" /> : <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />}
+                  <span>
+                    {c.confirm.answer === 'agree' ? 'Agreed' : 'Raised a concern'} on {formatISOForDisplay(c.confirm.on)}{c.confirm.note ? `: "${c.confirm.note}"` : ''}
+                    {c.confirm.sum !== sumNow && <span className="block text-xs font-normal text-muted">The numbers changed after this answer, so it is about an older version.</span>}
+                  </span>
+                </p>
+              )}
 
               <div className="mt-3">
                 <label htmlFor={`role-${c.id}`} className="mb-1.5 block text-sm font-bold">Role</label>
@@ -299,6 +325,9 @@ export function SplitSheetBuilder() {
           <Button variant="primary" disabled={!canExport || pdfBusy} onClick={onPdf}>
             <FileDown className="h-4 w-4" aria-hidden="true" /> {pdfBusy ? 'Building PDF…' : 'Download PDF'}
           </Button>
+          <Button disabled={!canExport} onClick={onLink}>
+            <Link2 className="h-4 w-4" aria-hidden="true" /> Send a link to confirm
+          </Button>
           <Button disabled={!canExport} onClick={onCopy}>
             {copied === 'ok' ? <Check className="h-4 w-4" aria-hidden="true" /> : <ClipboardCopy className="h-4 w-4" aria-hidden="true" />}
             {copied === 'ok' ? 'Copied' : copied === 'fail' ? 'Copy failed' : 'Copy Text Summary'}
@@ -308,11 +337,13 @@ export function SplitSheetBuilder() {
           {copied === 'ok' && <span className="text-accent">Copied. Paste it into iMessage or WhatsApp.</span>}
           {copied === 'fail' && <span className="text-bad">Your browser blocked copying. Use Download PDF instead.</span>}
           {pdfError && <span className="text-bad">{pdfError}</span>}
+          {linkMsg && <span className="text-accent">{linkMsg}</span>}
         </p>
+        {answered.length > 0 && <p className="mt-2 text-sm font-semibold" data-testid="split-tally">Answers so far: {answered.filter((c) => c.confirm?.answer === 'agree' && c.confirm.sum === sumNow).length} of {rows.length} agreed.</p>}
         <Button variant="ghost" size="sm" className="mt-3" onClick={startNewSplitSheet}>
           <Plus className="h-4 w-4" aria-hidden="true" /> Start another song
         </Button>
-        <p className="mt-2 text-xs text-muted">The PDF has signature lines. The text summary is for group chats. This records what everyone agreed and is not legal advice. Your draft is saved on this device only.</p>
+        <p className="mt-2 text-xs text-muted">The PDF has signature lines. The text summary is for group chats. The link holds the names and numbers in the address itself (nothing is stored on a server), so anyone you send it to can read them. A "yes" through the link is a quick check, not a signature. This records what everyone agreed and is not legal advice. Your draft is saved on this device only.</p>
       </Card>
       <SuiteLinks heading="Need a producer, engineer or session player?" apps={['directory']} />
     </section>

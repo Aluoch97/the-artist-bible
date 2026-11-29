@@ -4,6 +4,13 @@ Short version numbers: 1.0, 1.1, 1.2 ... A small change goes up by one step; a b
 The newest version is on top, and it is the number shown in /admin (Account). Write each entry in plain words.
 To release: add a new `## x.y · date` block at the top of this file in the same change. The build picks it up by itself.
 
+## 1.19 · Nov 29, 2026
+Two new guides in Learn.
+- **Registering your copyright:** why it matters, which application covers what, the steps, and the mistakes that cost people.
+- **Sync licensing:** the two licenses, how the money works, who you will meet, what to have ready and what to watch for.
+- The guides are now numbered in a sensible order (the Red flags guide moved to the end).
+- **Send a link to confirm** on the split sheet: collaborators open the link, pick their name and say yes or "something's wrong" (with a note). They send a reply link back, and you record it on your sheet. Nothing is stored on a server, and the privacy page says so. It is a quick check, not a signature.
+
 ## 1.18 · Nov 28, 2026
 A few links inside sentences (Make one, Build a split sheet, Get Paid, and the Privacy, Terms and contact links) are easier to tap.
 

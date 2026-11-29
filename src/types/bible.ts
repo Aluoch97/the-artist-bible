@@ -12,6 +12,8 @@ export interface Collaborator {
   ipi?: string;
   masterPct: number;
   publishingPct: number;
+  /** The answer this person sent back through a shared link (Nov 29, 2026); `sum` says which version of the sheet it answers. */
+  confirm?: { answer: 'agree' | 'dispute'; note: string; on: string; sum: string };
 }
 
 export interface SavedRelease {
