@@ -4,6 +4,9 @@ Short version numbers: 1.0, 1.1, 1.2 ... A small change goes up by one step; a b
 The newest version is on top, and it is the number shown in /admin (Account). Write each entry in plain words.
 To release: add a new `## x.y · date` block at the top of this file in the same change. The build picks it up by itself.
 
+## 1.21 · Dec 6, 2026
+Terms wording: says The Artist Bible is made by NuRenaissance Media, without describing its size.
+
 ## 1.20 · Dec 1, 2026
 Terms of use: one new line saying The Artist Bible is run by a small team, with no promised replies, and that the AI review can have limits or be unavailable.
 

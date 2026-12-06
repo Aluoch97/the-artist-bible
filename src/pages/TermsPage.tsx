@@ -15,7 +15,7 @@ export function TermsPage() {
           <li><strong>Documents are tools, not contracts.</strong> A split sheet PDF records what collaborators say they agreed. It may not be enough on its own for a binding agreement in your situation.</li>
           <li><strong>No warranty.</strong> The app and content are provided &quot;as is&quot;, without guarantees of accuracy or availability, and we are not liable for decisions made using them.</li>
           <li><strong>Not affiliated.</strong> This project is not affiliated with or endorsed by ASCAP, BMI, The MLC, SoundExchange, Spotify, Apple, Amazon, GitHub or any other company named. Names and trademarks belong to their owners and are used only to identify them.</li>
-          <li><strong>Small team, no support promise.</strong> The Artist Bible is made and kept up to date by a very small team. Messages are read, but there is no promise of a reply or reply time, and guides, tools, fees and links can be out of date or change at any time. The optional AI contract review is limited per person per day and may be unavailable or switched off without notice.</li>
+          <li><strong>No support promise.</strong> The Artist Bible is made and kept up to date by NuRenaissance Media. Messages are read, but there is no promise of a reply or reply time, and guides, tools, fees and links can be out of date or change at any time. The optional AI contract review is limited per person per day and may be unavailable or switched off without notice.</li>
         </ul>
         <p>How your information is handled is covered in the <Link to="/privacy" className="inline-block py-1.5">Privacy policy</Link>.</p>
       </div>
