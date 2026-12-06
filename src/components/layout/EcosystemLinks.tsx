@@ -11,7 +11,7 @@ export function EcosystemLinks() {
       <ul className="mx-auto mt-2 grid max-w-xs grid-cols-2 gap-x-4">
         {industryData.ecosystem.map((e) => (
           <li key={e.id} className="flex justify-center">
-            <a href={e.href} target="_blank" rel="noopener" title={e.text} className="inline-flex min-h-11 items-center text-[0.9375rem] font-bold text-accent underline-offset-4 hover:underline">
+            <a href={e.href} target="_blank" rel="noopener" title={e.text} className="inline-flex min-h-11 min-w-11 items-center justify-center px-2 text-[0.9375rem] font-bold text-accent underline-offset-4 hover:underline">
               {e.name}
             </a>
           </li>

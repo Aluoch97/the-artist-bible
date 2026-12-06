@@ -345,7 +345,7 @@ export function SplitSheetBuilder() {
         </Button>
         <p className="mt-2 text-xs text-muted">The PDF has signature lines. The text summary is for group chats. The link holds the names and numbers in the address itself (nothing is stored on a server), so anyone you send it to can read them. A "yes" through the link is a quick check, not a signature. This records what everyone agreed and is not legal advice. Your draft is saved on this device only.</p>
       </Card>
-      <SuiteLinks heading="Need a producer, engineer or session player?" apps={['directory']} />
+      <SuiteLinks heading="Need a producer, engineer or session player?" apps={['directory']} blurbs={{ directory: 'Find someone to work on your next song with.' }} />
     </section>
   );
 }

@@ -106,7 +106,7 @@ export function EpkBuilder() {
         </Button>
       </Card>
       <p className="mt-3 text-sm text-muted">Check the submission form for its current length limit. Streaming platforms can change it.</p>
-      <SuiteLinks heading="Find people for the next step" apps={['directory']} />
+      <SuiteLinks heading="Find people for the next step" apps={['directory']} blurbs={{ directory: 'Find studios and shows near you, and send them your press kit.' }} />
     </section>
   );
 }

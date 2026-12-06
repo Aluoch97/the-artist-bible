@@ -4,6 +4,13 @@ Short version numbers: 1.0, 1.1, 1.2 ... A small change goes up by one step; a b
 The newest version is on top, and it is the number shown in /admin (Account). Write each entry in plain words.
 To release: add a new `## x.y · date` block at the top of this file in the same change. The build picks it up by itself.
 
+## 1.26 · Dec 8, 2026
+Small fixes from the full check.
+- The logo button at the top is now read out properly by screen readers (its spoken name now includes the words you see).
+- The NuSite, luoh and NuDirectory links are bigger to tap.
+- The cards pointing to NuDirectory on the split sheet and press kit now each say something different.
+- The AI contract review is set to give steadier answers, so the same contract gets the same review more often.
+
 ## 1.25 · Dec 8, 2026
 In the info window, the "More from NuRenaissance" heading is now centred over its links.
 

@@ -57,12 +57,13 @@ export function AppShell({ children }: { children: ReactNode }) {
       {/* Slim top bar: logo on the left, utilities on the right. */}
       <header className="no-print sticky top-0 z-30 bg-bg/80 pt-[env(safe-area-inset-top)] backdrop-blur-xl after:absolute after:inset-x-0 after:bottom-0 after:h-px after:bg-gradient-to-r after:from-transparent after:via-accent/60 after:to-transparent">
         <div className="mx-auto grid h-16 max-w-5xl grid-cols-[1fr_auto] items-center gap-3 px-4 lg:grid-cols-[auto_1fr_auto]">
-          <button type="button" onClick={openAbout} aria-haspopup="dialog" aria-label="About The Artist Bible: version, support and links" className="flex min-h-11 min-w-0 cursor-pointer items-center gap-2.5 text-left">
+          <button type="button" onClick={openAbout} aria-haspopup="dialog" className="relative flex min-h-11 min-w-0 cursor-pointer items-center gap-2.5 text-left">
             <Logo size={46} />
             <span className="grid min-w-0 leading-none">
               <span className="truncate font-display text-xl font-bold tracking-tight"><span className="min-[360px]:hidden">Artist Bible</span><span className="hidden min-[360px]:inline">The Artist Bible</span></span>
               <span className="mt-1 truncate text-[0.6875rem] font-semibold tracking-wide text-muted">Free tools for independent artists</span>
             </span>
+            <span className="sr-only">. Opens info with the version, support and links.</span>
           </button>
 
           <nav aria-label="Main" className="hidden justify-self-center rounded-full border border-border bg-surface p-1 lg:flex">

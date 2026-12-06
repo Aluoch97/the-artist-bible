@@ -7,6 +7,8 @@ interface Props {
   /** Which NuRenaissance tools to point to. */
   apps: ('luoh' | 'directory')[];
   heading: string;
+  /** Optional page-specific wording instead of the shared blurb. */
+  blurbs?: Partial<Record<'luoh' | 'directory', string>>;
   className?: string;
 }
 
@@ -14,7 +16,7 @@ interface Props {
  * "More help" card that points to the other NuRenaissance tools. The names, addresses and blurbs live in
  * industry-data.json (`suite`) so the weekly link audit checks them. Hidden when printing.
  */
-export function SuiteLinks({ apps, heading, className }: Props) {
+export function SuiteLinks({ apps, heading, blurbs, className }: Props) {
   return (
     <Card className={cn('no-print mt-6 p-4', className)}>
       <h2 className="font-display text-base font-bold">{heading}</h2>
@@ -23,10 +25,10 @@ export function SuiteLinks({ apps, heading, className }: Props) {
           const app = industryData.suite[id];
           return (
             <li key={id}>
-              <ExternalLink href={app.url} className="font-bold">
+              <ExternalLink href={app.url} className="min-h-11 font-bold">
                 {app.name}
               </ExternalLink>
-              <p className="text-sm text-muted">{app.blurb}</p>
+              <p className="text-sm text-muted">{blurbs?.[id] ?? app.blurb}</p>
             </li>
           );
         })}

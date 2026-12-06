@@ -205,7 +205,8 @@ export async function onRequestPost({ request, env }: { request: Request; env: E
         { role: 'user', content: `<contract>\n${text}\n</contract>` },
       ],
       max_tokens: MAX_OUTPUT_TOKENS,
-      temperature: 0.1,
+      temperature: 0, // as steady as the model allows, so the same contract gets the same review
+      seed: 7,
       response_format: { type: 'json_schema', json_schema: SCHEMA },
     });
   } catch {
