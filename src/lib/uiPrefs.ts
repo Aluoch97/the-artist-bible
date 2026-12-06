@@ -1,8 +1,7 @@
-/** Interface preferences only (theme, dismissed tips). Your work lives in artist_bible_v1, never here. */
+/** Interface preferences only (theme and display settings). Your work lives in artist_bible_v1, never here. */
 export const UI_KEY = 'artist_bible_ui_v1';
 
 export interface UiPrefs {
-  installTipDismissed?: boolean;
   theme?: 'system' | 'light' | 'dark';
   /** Display settings (see the Settings dialog). Missing means the default. */
   text?: 'small' | 'normal' | 'large' | 'xlarge';

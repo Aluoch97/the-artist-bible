@@ -6,7 +6,6 @@ import { formatLongDate } from '../../lib/dates';
 import { nextMilestone, planRelease, relativeDays } from '../../lib/release';
 import { splitStatus } from '../../lib/splitSheet';
 import { useRoyaltyReadiness } from '../tools/RoyaltyAudit';
-import { IosInstallTip } from './IosInstallTip';
 
 /** Colorful "course card" style: pastel gradients with dark text, so contrast holds in both themes. */
 const GRADIENTS = {
@@ -94,8 +93,6 @@ export function HomeTriageHero() {
           className="float pointer-events-none absolute -bottom-4 -right-5 w-[46%] max-w-[300px] rotate-[7deg] drop-shadow-[0_16px_18px_rgba(70,30,5,0.38)]"
         />
       </section>
-
-      <IosInstallTip />
 
       {next && release && (
         <Link
