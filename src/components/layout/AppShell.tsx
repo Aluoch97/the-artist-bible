@@ -3,14 +3,13 @@ import type { LucideIcon } from 'lucide-react';
 import { useState, type ReactNode } from 'react';
 import { GlossaryDialog } from '../ui/Term';
 import { Link, useLocation } from 'react-router-dom';
-import { industryData } from '../../data';
 import { usePwaInstall } from '../../hooks/usePwaInstall';
 import { cn } from '../../lib/utils';
 import { BackupModal } from './BackupModal';
 import { SettingsDialog } from './SettingsDialog';
 import { openSettings } from '../../lib/settingsDialog';
-import { SOCIAL_ICON_PATHS } from './socialIcons';
-import { EcosystemLinks } from './EcosystemLinks';
+import { AboutDialog } from './AboutDialog';
+import { openAbout } from '../../lib/aboutDialog';
 
 interface Tab {
   to: string;
@@ -58,13 +57,13 @@ export function AppShell({ children }: { children: ReactNode }) {
       {/* Slim top bar: logo on the left, utilities on the right. */}
       <header className="no-print sticky top-0 z-30 bg-bg/80 pt-[env(safe-area-inset-top)] backdrop-blur-xl after:absolute after:inset-x-0 after:bottom-0 after:h-px after:bg-gradient-to-r after:from-transparent after:via-accent/60 after:to-transparent">
         <div className="mx-auto grid h-16 max-w-5xl grid-cols-[1fr_auto] items-center gap-3 px-4 lg:grid-cols-[auto_1fr_auto]">
-          <Link to="/" className="flex min-h-11 min-w-0 items-center gap-2.5">
+          <button type="button" onClick={openAbout} aria-haspopup="dialog" aria-label="About The Artist Bible: version, support and links" className="flex min-h-11 min-w-0 cursor-pointer items-center gap-2.5 text-left">
             <Logo size={46} />
             <span className="grid min-w-0 leading-none">
               <span className="truncate font-display text-xl font-bold tracking-tight"><span className="min-[360px]:hidden">Artist Bible</span><span className="hidden min-[360px]:inline">The Artist Bible</span></span>
               <span className="mt-1 truncate text-[0.6875rem] font-semibold tracking-wide text-muted">Free tools for independent artists</span>
             </span>
-          </Link>
+          </button>
 
           <nav aria-label="Main" className="hidden justify-self-center rounded-full border border-border bg-surface p-1 lg:flex">
             {DESKTOP_TABS.map((t) => (
@@ -115,38 +114,14 @@ export function AppShell({ children }: { children: ReactNode }) {
 
       <GlossaryDialog />
       <SettingsDialog />
+      <AboutDialog />
 
       <main id="main" className={cn('mx-auto w-full flex-1 px-4 pb-6 pt-6 [overflow-wrap:anywhere] sm:pt-8', pathname === '/' || pathname === '/admin' ? 'max-w-3xl lg:max-w-5xl' : 'max-w-3xl')}>
         <div key={path} className="page-enter">{children}</div>
       </main>
 
-      <footer className="no-print border-t border-border px-4 pb-[calc(var(--tab-h)+1.5rem)] pt-8 text-center">
-        <ul aria-label="Social links" className="flex flex-wrap justify-center gap-3">
-          {industryData.site.socials.map((s) => (
-            <li key={s.label}>
-              <a
-                href={s.href}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label={`${s.label} (opens in a new tab)`}
-                className="grid h-12 w-12 place-items-center rounded-full bg-surface-2 text-gold transition-colors hover:bg-border hover:text-fg"
-              >
-                <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d={SOCIAL_ICON_PATHS[s.icon]} /></svg>
-              </a>
-            </li>
-          ))}
-        </ul>
-        <nav aria-label="Site links" className="mt-5 flex flex-wrap justify-center gap-x-7">
-          <Link to="/about" className="inline-flex min-h-11 items-center text-lg font-bold">About</Link>
-          <Link to="/about#install" className="inline-flex min-h-11 items-center text-lg font-bold">Add to Home Screen</Link>
-        </nav>
-        <p className="mt-2 flex flex-wrap justify-center gap-x-5 text-sm">
-          <Link to="/privacy" className="inline-flex min-h-11 items-center text-muted underline underline-offset-4 hover:text-fg">Privacy policy</Link>
-          <Link to="/terms" className="inline-flex min-h-11 items-center text-muted underline underline-offset-4 hover:text-fg">Terms</Link>
-          <Link to="/admin" className="inline-flex min-h-11 items-center text-muted underline underline-offset-4 hover:text-fg">Admin</Link>
-        </p>
-        <EcosystemLinks />
-        <p className="mt-3 text-sm text-muted">&copy; {new Date().getFullYear()} {industryData.site.owner}</p>
+      <footer className="no-print border-t border-border px-4 pb-[calc(var(--tab-h)+1.5rem)] pt-4 text-center">
+        <button type="button" onClick={openAbout} aria-haspopup="dialog" className="inline-flex min-h-11 cursor-pointer items-center px-4 text-sm font-bold text-muted underline underline-offset-4 hover:text-fg">Info</button>
       </footer>
 
       {/* Floating glass pill with the five tabs (phones and tablets). Home is the raised button in the middle. */}

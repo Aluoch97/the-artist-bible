@@ -4,6 +4,9 @@ Short version numbers: 1.0, 1.1, 1.2 ... A small change goes up by one step; a b
 The newest version is on top, and it is the number shown in /admin (Account). Write each entry in plain words.
 To release: add a new `## x.y · date` block at the top of this file in the same change. The build picks it up by itself.
 
+## 1.23 · Dec 7, 2026
+A new Info window: tap the logo at the top left, or Info at the bottom of any page, to see the version, Email support, Visit website and everything that used to sit in the footer (social links, About, Add to Home Screen, Privacy, Terms and the other NuRenaissance apps). The page footer is now just the Info link.
+
 ## 1.22 · Dec 6, 2026
 Removed the "Put it on your Home Screen" box from Home. The install steps are still on the About page, and there is an **Add to Home Screen** link in the footer.
 
