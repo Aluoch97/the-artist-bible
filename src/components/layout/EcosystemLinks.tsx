@@ -7,7 +7,7 @@ import { industryData } from '../../data';
 export function EcosystemLinks() {
   return (
     <nav aria-label="NuRenaissance apps" className="no-print mt-6">
-      <p className="text-sm font-bold text-muted">More from NuRenaissance</p>
+      <p className="text-center text-sm font-bold text-muted">More from NuRenaissance</p>
       <ul className="mx-auto mt-2 grid max-w-xs grid-cols-2 gap-x-4">
         {industryData.ecosystem.map((e) => (
           <li key={e.id} className="flex justify-center">

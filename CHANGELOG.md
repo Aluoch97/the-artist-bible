@@ -4,6 +4,9 @@ Short version numbers: 1.0, 1.1, 1.2 ... A small change goes up by one step; a b
 The newest version is on top, and it is the number shown in /admin (Account). Write each entry in plain words.
 To release: add a new `## x.y · date` block at the top of this file in the same change. The build picks it up by itself.
 
+## 1.25 · Dec 8, 2026
+In the info window, the "More from NuRenaissance" heading is now centred over its links.
+
 ## 1.24 · Dec 7, 2026
 In the info window, the NuRenaissance Media site is now listed as NuSite so it lines up with the other app links.
 
