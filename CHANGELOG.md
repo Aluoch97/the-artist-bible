@@ -5,7 +5,7 @@ The newest version is on top, and it is the number shown in /admin (Account). Wr
 To release: add a new `## x.y · date` block at the top of this file in the same change. The build picks it up by itself.
 
 ## 1.30 · Dec 10, 2026
-New guide: **Artist OpSec & Digital Armor** (Learn, and Tools under Protect yourself). It covers locking down your accounts, hiding your home address, and cleaning up what shows in search. It comes with three helpers that run on your device: a photo scrubber that removes location and camera details, a data broker opt-out link builder (your name and city are never saved), and a checklist whose progress saves in your browser. The checklist can add a six-month reminder to your calendar. The Red flag glossary guide moved to the end of the list.
+New guide: **Artist OpSec & Digital Armor** (Learn, and Tools under Protect yourself). It covers locking down your accounts, hiding your home address, and cleaning up what shows in search. It comes with three helpers that run on your device: a photo scrubber that removes location and camera details, a data broker opt-out link builder (your name and city are never saved), and a checklist whose progress saves in your browser. The checklist can add a six-month reminder to your calendar. The Privacy page now says how these helpers handle your data. The Red flag glossary guide moved to the end of the list.
 
 ## 1.29 · Dec 9, 2026
 Privacy policy now says what the Email support button does (opens your mail app; nothing is sent unless you send it).
