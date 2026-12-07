@@ -110,21 +110,19 @@ export function RedFlagDecoder({ className, headingLevel = 2 }: { className?: st
             onChange={(e) => setQuery(e.target.value)}
           />
         </div>
-        <div className="flex flex-wrap gap-2" role="group" aria-label="Filter by category">
-          {CATEGORIES.map((c) => (
-            <button
-              key={c}
-              type="button"
-              aria-pressed={category === c}
-              onClick={() => setCategory(c)}
-              className={cn(
-                'h-11 cursor-pointer rounded-full border px-4 text-sm font-bold transition-colors',
-                category === c ? 'border-accent bg-accent text-accent-fg' : 'border-border bg-surface text-muted hover:text-fg',
-              )}
-            >
-              {CATEGORY_LABEL[c] ?? c}
-            </button>
-          ))}
+        <div className="relative">
+          <label htmlFor="rf-category" className="sr-only">Filter by category</label>
+          <select
+            id="rf-category"
+            value={category}
+            onChange={(e) => setCategory(e.target.value as (typeof CATEGORIES)[number])}
+            className="h-12 w-full cursor-pointer appearance-none rounded-full border border-border bg-surface-solid pl-5 pr-12 text-base font-bold text-fg focus-visible:border-accent"
+          >
+            {CATEGORIES.map((c) => (
+              <option key={c} value={c}>{c === 'All' ? 'All categories' : CATEGORY_LABEL[c] ?? c}</option>
+            ))}
+          </select>
+          <ChevronDown className="pointer-events-none absolute right-4 top-1/2 h-5 w-5 -translate-y-1/2 text-muted" aria-hidden="true" />
         </div>
       </div>
 
