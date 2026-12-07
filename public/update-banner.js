@@ -1,15 +1,15 @@
 /* "A new version is ready. Tap to update."
-   The page remembers the version it was opened with (from /version.json, which is never kept in a cache). It looks again when the app comes
+   The page knows which build its own code came from (window.__BUILD_ID__, set in main.tsx) and compares it with /version.json (never kept in a cache). It looks again when the app comes
    back to the screen, when the phone goes back online, and every 5 minutes. If the version has changed, a small bar appears at the bottom;
    tapping it clears the saved copies of the app on this device and reloads on the new version. Your saved work (songs, releases, drafts)
    lives in localStorage and is not touched. Never shown inside a frame or on /admin. Plain text only; nothing from the network is shown. */
 (function () {
   if (window.top !== window) return;
   if (/^\/admin(\/|$)/.test(location.pathname)) return;
-  var loaded = null, shown = false;
+  var shown = false;
 
-  function readVersion() {
-    return fetch('/version.json', { cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : null; }).then(function (j) { return j && j.version ? String(j.version) : null; }).catch(function () { return null; });
+  function readBuild() {
+    return fetch('/version.json', { cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : null; }).then(function (j) { return j && j.build ? String(j.build) : null; }).catch(function () { return null; });
   }
   function update(btn) {
     btn.disabled = true; btn.textContent = 'Updating…';
@@ -37,14 +37,18 @@
   }
   function check() {
     if (navigator.onLine === false) return; // offline: nothing to look at, and no failed request to log
-    readVersion().then(function (v) {
-      if (!v) return;
-      if (loaded === null) { loaded = v; return; }
-      if (v !== loaded) show();
+    // Compare the live build with the build THIS running code was made from. (Comparing with whatever version.json said when the
+    // page opened missed the Home Screen case: an old saved copy opens, reads the new file, and thinks it is up to date.)
+    readBuild().then(function (live) {
+      var mine = window.__BUILD_ID__;
+      if (!live || !mine) return;
+      if (live !== mine) show();
     });
   }
   check();
   document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'visible') check(); });
   window.addEventListener('online', check);
+  setTimeout(check, 3000);   // the app's own code sets window.__BUILD_ID__ a moment after this script runs
+  setTimeout(check, 20000);
   setInterval(check, 5 * 60 * 1000);
 })();

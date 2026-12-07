@@ -25,3 +25,6 @@ declare module 'pdfjs-dist/legacy/build/pdf.worker.min.mjs?url' {
   const url: string;
   export default url;
 }
+
+/** The id of the build this code came from (set in vite.config.ts); /version.json carries the same id as `build`. */
+declare const __BUILD_ID__: string;

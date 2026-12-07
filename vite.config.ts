@@ -35,9 +35,19 @@ function mdxFrontmatter(): Plugin {
   };
 }
 
+// One id per build, baked into the app's own code (and written to dist/build-id.txt for stamp-version). The "Tap to update" bar
+// compares it with /version.json, so an old saved copy opened from the Home Screen knows it is old.
+const BUILD_ID = 'b' + Date.now().toString(36);
+const buildIdFile: Plugin = {
+  name: 'build-id-file',
+  generateBundle() { this.emitFile({ type: 'asset', fileName: 'build-id.txt', source: BUILD_ID }); },
+};
+
 // Static, client-only build. Output goes to dist/ for Cloudflare Pages.
 export default defineConfig({
+  define: { __BUILD_ID__: JSON.stringify(BUILD_ID) },
   plugins: [
+    buildIdFile,
     mdxFrontmatter(),
     // MDX must run before the React plugin so JSX in chapters is compiled.
     {
