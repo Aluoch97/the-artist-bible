@@ -4,6 +4,9 @@ Short version numbers: 1.0, 1.1, 1.2 ... A small change goes up by one step; a b
 The newest version is on top, and it is the number shown in /admin (Account). Write each entry in plain words.
 To release: add a new `## x.y · date` block at the top of this file in the same change. The build picks it up by itself.
 
+## 1.31 · Dec 10, 2026
+On the Red flags page, the category buttons (All, Contract, Distribution, Streaming, Scam) are now one dropdown menu, like in NuDirectory. It takes less room on a phone and is easier to use with a screen reader.
+
 ## 1.30 · Dec 10, 2026
 New guide: **Artist OpSec & Digital Armor** (Learn, and Tools under Protect yourself). It covers locking down your accounts, hiding your home address, and cleaning up what shows in search. It comes with three helpers that run on your device: a photo scrubber that removes location and camera details, a data broker opt-out link builder (your name and city are never saved), and a checklist whose progress saves in your browser. The checklist can add a six-month reminder to your calendar. The Privacy page now says how these helpers handle your data. The Red flag glossary guide moved to the end of the list.
 
