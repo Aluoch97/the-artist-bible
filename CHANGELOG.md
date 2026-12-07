@@ -4,44 +4,47 @@ Short version numbers: 1.0, 1.1, 1.2 ... A small change goes up by one step; a b
 The newest version is on top, and it is the number shown in /admin (Account). Write each entry in plain words.
 To release: add a new `## x.y · date` block at the top of this file in the same change. The build picks it up by itself.
 
+## 1.34 · Dec 7, 2026
+The dates in What's new now match the day each change really went out (some said a day or more ahead, even dates that have not happened yet). No other change.
+
 ## 1.33 · Dec 7, 2026
 The "A new version is ready. Tap to update" bar now shows for the app opened from your Home Screen. Before, an older saved copy opened, saw the new version and thought it was already up to date, so the bar never appeared. The app now knows which build it is and compares that.
 
-## 1.32 · Dec 10, 2026
+## 1.32 · Dec 7, 2026
 New tip about **Bandsintown for Artists**: make a free profile, add your shows once, and Bandsintown sends them to Spotify, Apple Music, YouTube and Google. It is on the Live show log page, with a short pointer in the Marketing and rollout guide.
 
-## 1.31 · Dec 10, 2026
+## 1.31 · Dec 7, 2026
 On the Red flags page, the category buttons (All, Contract, Distribution, Streaming, Scam) are now one dropdown menu, like in NuDirectory. It takes less room on a phone and is easier to use with a screen reader.
 
-## 1.30 · Dec 10, 2026
+## 1.30 · Dec 7, 2026
 New guide: **Artist OpSec & Digital Armor** (Learn, and Tools under Protect yourself). It covers locking down your accounts, hiding your home address, and cleaning up what shows in search. It comes with three helpers that run on your device: a photo scrubber that removes location and camera details, a data broker opt-out link builder (your name and city are never saved), and a checklist whose progress saves in your browser. The checklist can add a six-month reminder to your calendar. The Privacy page now says how these helpers handle your data. The Red flag glossary guide moved to the end of the list.
 
-## 1.29 · Dec 9, 2026
+## 1.29 · Dec 7, 2026
 Privacy policy now says what the Email support button does (opens your mail app; nothing is sent unless you send it).
 
-## 1.28 · Dec 9, 2026
+## 1.28 · Dec 7, 2026
 The contact addresses are now on our own domain. **Email support** in the Info window writes to support@nrnszn.com, and security problems go to security@nrnszn.com (listed in security.txt).
 
-## 1.27 · Dec 9, 2026
+## 1.27 · Dec 7, 2026
 Wording fix in an older What's new entry (no change to how anything works).
 
-## 1.26 · Dec 8, 2026
+## 1.26 · Dec 6, 2026
 Small fixes from the full check.
 - The logo button at the top is now read out properly by screen readers (its spoken name now includes the words you see).
 - The NuSite, luoh and NuDirectory links are bigger to tap.
 - The cards pointing to NuDirectory on the split sheet and press kit now each say something different.
 - The AI contract review is set to give steadier answers, so the same contract gets the same review more often.
 
-## 1.26 · Dec 8, 2026
+## 1.26 · Dec 6, 2026
 In the info window, the links are spread evenly in three rows (social icons, About and Add to Home Screen, then Privacy, Terms and Admin), and the "More from NuRenaissance" list is gone.
 
-## 1.25 · Dec 8, 2026
+## 1.25 · Dec 6, 2026
 In the info window, the "More from NuRenaissance" heading is now centred over its links.
 
-## 1.24 · Dec 7, 2026
+## 1.24 · Dec 6, 2026
 In the info window, the NuRenaissance Media site is now listed as NuSite so it lines up with the other app links.
 
-## 1.23 · Dec 7, 2026
+## 1.23 · Dec 6, 2026
 A new Info window: tap the logo at the top left, or Info at the bottom of any page, to see the version, Email support, Visit website and everything that used to sit in the footer (social links, About, Add to Home Screen, Privacy, Terms and the other NuRenaissance apps). The page footer is now just the Info link.
 
 ## 1.22 · Dec 6, 2026
@@ -78,16 +81,16 @@ Easier for Google to find and read. The page title and description now say what 
 ## 1.13 · Nov 28, 2026
 The release planner, split sheet and press kit now point to the other free NuRenaissance tools. The planner suggests **luoh** (make the video) and **NuDirectory** (find people), and the split sheet and press kit suggest NuDirectory for finding a producer, engineer or session player. Each one is a small card at the bottom of the page that opens in a new tab, and it does not show when you print.
 
-## 1.12 · Nov 26, 2026
+## 1.12 · Nov 25, 2026
 The PDFs are colorful and carry the Artist Bible look. The release plan, split sheet and press kit now have a warm gradient header with the logo artwork, colored step cards with tick circles and a progress bar (release plan), colored bars showing each person's share (split sheet), numbered tracks and link chips (press kit), and a colored footer on every page.
 
-## 1.11 · Nov 26, 2026
+## 1.11 · Nov 25, 2026
 Settings is more compact and easier to leave. The title and the Close (X) button now stay at the top, and **Done** and **Reset to defaults** stay at the bottom, while only the options in between scroll. Tighter spacing means the whole panel fits on most phones without scrolling.
 
-## 1.10 · Nov 26, 2026
+## 1.10 · Nov 25, 2026
 Fixed: **Download PDF** on the Release page. The old Print / Save PDF button did nothing on phones and in the installed app. It now saves a real PDF of your plan (every step with its date, ticked boxes for the ones you have done, and "Behind" on late steps), the same way the split sheet and press kit already do.
 
-## 1.9 · Nov 26, 2026
+## 1.9 · Nov 25, 2026
 Fixed: on a computer, the little calendar icon in every date box sat on top of the "Tap to choose a date" hint. It now sits at the right edge of the box.
 
 ## 1.8 · Nov 26, 2026
@@ -96,25 +99,25 @@ Settings. The sun/moon button at the top is now a **Settings** (gear) button.
 - Higher contrast, underlined links, a plainer background (no frosted glass or glow) and reduce motion.
 - Reset to defaults. Choices are saved on your device and applied before the page shows, so there is no flash.
 
-## 1.7 · Nov 26, 2026
+## 1.7 · Nov 25, 2026
 A more immersive Tools tab. A colourful banner, tools grouped by what you are trying to do (Protect yourself, Keep track, Know your numbers, Get noticed), bright tiles like the Home cards, and small badges that show your own progress (songs, shows, budget).
 
-## 1.6 · Nov 26, 2026
+## 1.6 · Nov 25, 2026
 The BMI link on the Live show log page and in the Royalties guide now opens the BMI home page. The old BMI Live address was a dead end.
 
-## 1.5 · Nov 26, 2026
+## 1.5 · Nov 25, 2026
 Fixes from iPhone screenshots.
 - **Release date field:** the date text now sits in the middle of the box instead of at the top edge.
 - **Your timeline** shows every step at once, in two short rows, instead of sliding sideways and cutting off the last steps.
 - **Less empty space** at the bottom of every page, above the footer.
 
-## 1.4 · Nov 26, 2026
+## 1.4 · Nov 25, 2026
 A way to report a security problem is now published at /.well-known/security.txt. Nothing looks different in the app.
 
-## 1.3 · Nov 26, 2026
+## 1.3 · Nov 25, 2026
 - **Examples for every music word.** Tap any underlined word, or open Learn > Words, and each one now has a short real-life example under its meaning.
 
-## 1.2 · Nov 26, 2026
+## 1.2 · Nov 25, 2026
 Tidier and faster.
 - **Each thing lives in one place.** The Red flags and Get Paid pages are no longer repeated inside the guides (the guides link to them instead), the Marketing guide links to the Release planner instead of listing the steps again, and Home no longer repeats your progress below the three cards.
 - **Contract check lives under Tools** (its own page with a back link). Learn now has three tabs: Guides, Red flags and Words, so they fit on one line.
