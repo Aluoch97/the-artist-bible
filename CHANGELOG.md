@@ -4,6 +4,9 @@ Short version numbers: 1.0, 1.1, 1.2 ... A small change goes up by one step; a b
 The newest version is on top, and it is the number shown in /admin (Account). Write each entry in plain words.
 To release: add a new `## x.y · date` block at the top of this file in the same change. The build picks it up by itself.
 
+## 1.29 · Dec 9, 2026
+Privacy policy now says what the Email support button does (opens your mail app; nothing is sent unless you send it).
+
 ## 1.28 · Dec 9, 2026
 The contact addresses are now on our own domain. **Email support** in the Info window writes to support@nrnszn.com, and security problems go to security@nrnszn.com (listed in security.txt).
 
