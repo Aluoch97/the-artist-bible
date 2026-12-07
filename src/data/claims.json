@@ -142,6 +142,7 @@
       "statement": "The outside links in the Artist OpSec guide and its checklist still work and still do what the guide says: Google Results about you, Google's removal forms, California DROP (one request to every registered data broker in the state), the FTC credit freeze page, Have I Been Pwned, the ICANN lookup, and each people-search site's opt-out page listed in src/data/opsec.json.",
       "appliesTo": "guides.artist-opsec",
       "url": "https://consumer.drop.privacy.ca.gov/",
+      "humanCheckedOn": "2026-12",
       "automated": false,
       "howToCheck": "These pages sit behind sign-ins or block automated visitors, so the weekly audit cannot check them. Open each link in src/data/opsec.json in a browser. Confirm it loads the right page, that DROP still covers all registered California data brokers, that Google Results about you still offers the removal request, and that each broker still has an opt-out page at that address (these move often; fix the address in opsec.json). Then set humanCheckedOn here."
     }
