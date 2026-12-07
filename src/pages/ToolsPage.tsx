@@ -1,4 +1,4 @@
-import { ArrowUpRight, Calculator, FileSearch, FileSignature, Mic2, Music, Newspaper, PiggyBank, Wallet } from 'lucide-react';
+import { ArrowUpRight, Calculator, FileSearch, FileSignature, Mic2, Music, Newspaper, PiggyBank, ShieldCheck, Wallet } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { useLocalProgress } from '../hooks/useLocalProgress';
@@ -44,6 +44,7 @@ const GROUPS: ToolGroup[] = [
     tools: [
       { to: '/split-sheet', title: 'Split sheet', description: 'Write down who owns what before anyone leaves the studio. Download a PDF or copy a text summary.', icon: FileSignature, gradient: 'pink', chip: 'PDF and text', wide: true },
       { to: '/contract', title: 'Contract check', description: 'Spot the risky parts of a contract before you sign.', icon: FileSearch, gradient: 'lilac', chip: 'Stays on your device' },
+      { to: '/guides/artist-opsec', title: 'Artist OpSec', description: 'Lock down your accounts, hide your home address and scrub your photos and search results.', icon: ShieldCheck, gradient: 'green', chip: 'Guide and tools' },
       { to: '/guides/distribution-metadata', title: 'Distributor cost compare', description: 'What different distributors really cost over a few years.', icon: Wallet, gradient: 'sky', chip: 'Compare' },
     ],
   },
