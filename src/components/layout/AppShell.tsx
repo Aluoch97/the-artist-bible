@@ -1,4 +1,4 @@
-import { BookOpen, CalendarCheck, CircleDollarSign, Download, Save, Settings, Home, Wrench } from 'lucide-react';
+import { BookOpen, CalendarCheck, CircleDollarSign, Download, Save, Search, Settings, Home, Wrench } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
 import { useState, type ReactNode } from 'react';
 import { GlossaryDialog } from '../ui/Term';
@@ -92,6 +92,13 @@ export function AppShell({ children }: { children: ReactNode }) {
                 <Download className="h-4 w-4" aria-hidden="true" /> <span className="hidden sm:inline">Install</span><span className="sr-only sm:hidden">Install the app</span>
               </button>
             )}
+            <Link
+              to="/search"
+              aria-label="Search"
+              className="grid h-11 w-11 shrink-0 place-items-center rounded-full border border-border bg-surface-2 text-fg transition-colors hover:border-accent hover:text-accent"
+            >
+              <Search className="h-5 w-5" aria-hidden="true" />
+            </Link>
             <button
               type="button"
               onClick={openSettings}

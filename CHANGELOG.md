@@ -4,6 +4,9 @@ Short version numbers: 1.0, 1.1, 1.2 ... A small change goes up by one step; a b
 The newest version is on top, and it is the number shown in /admin (Account). Write each entry in plain words.
 To release: add a new `## x.y · date` block at the top of this file in the same change. The build picks it up by itself.
 
+## 1.33 · Dec 10, 2026
+New **Search**: tap the magnifying glass at the top of any page to find a guide, tool, red flag or music word. It looks at titles and short descriptions (not the full text of each guide). Choosing a red flag opens the Red flags page already filtered to it.
+
 ## 1.32 · Dec 10, 2026
 New tip about **Bandsintown for Artists**: make a free profile, add your shows once, and Bandsintown sends them to Spotify, Apple Music, YouTube and Google. It is on the Live show log page, with a short pointer in the Marketing and rollout guide.
 

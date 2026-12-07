@@ -21,6 +21,7 @@ const TermsPage = lazy(() => import('./pages/TermsPage').then((m) => ({ default:
 const AdminPage = lazy(() => import('./pages/AdminPage').then((m) => ({ default: m.AdminPage })));
 const ToolsPage = lazy(() => import('./pages/ToolsPage').then((m) => ({ default: m.ToolsPage })));
 const ContractPage = lazy(() => import('./pages/ContractPage').then((m) => ({ default: m.ContractPage })));
+const SearchPage = lazy(() => import('./pages/SearchPage').then((m) => ({ default: m.SearchPage })));
 const LearnPage = lazy(() => import('./pages/LearnPage').then((m) => ({ default: m.LearnPage })));
 
 // Every page except Home loads its code when it is first opened (all of it is also saved for offline use).
@@ -60,6 +61,7 @@ export default function App() {
         <Route path="/budget" element={<ReleaseBudget />} />
         <Route path="/admin" element={<AdminPage />} />
         <Route path="/tools" element={<ToolsPage />} />
+        <Route path="/search" element={<SearchPage />} />
         <Route path="/streams" element={<StreamingCalculator />} />
         <Route path="/red-flags" element={<LearnPage section="red-flags" />} />
         <Route path="/guides" element={<LearnPage section="guides" />} />

@@ -23,6 +23,7 @@ const STATIC: Record<string, Meta> = {
   '/shows': { title: 'Live show log', description: 'Log your shows and copy the setlist to report for live performance royalties through BMI Live or ASCAP OnStage.' },
   '/epk': { title: 'Press kit and pitch', description: 'Build a one-page press kit PDF and write a short playlist pitch. Saved on your device.' },
   '/budget': { title: 'Release budget', description: 'Add up what a release costs and see roughly how many streams it takes to earn it back.' },
+  '/search': { title: 'Search', description: 'Search the guides, tools, red flags and music words.', noindex: true },
   '/admin': { title: 'Admin', description: 'Owner settings.', noindex: true },
   '/about': { title: 'About', description: 'What The Artist Bible is, who it is for, how to install it on your phone, and how to reach us.' },
   '/privacy': { title: 'Privacy policy', description: 'What The Artist Bible stores on your device, what it never collects, and the one optional feature that sends text away.' },
