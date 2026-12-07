@@ -4,6 +4,9 @@ Short version numbers: 1.0, 1.1, 1.2 ... A small change goes up by one step; a b
 The newest version is on top, and it is the number shown in /admin (Account). Write each entry in plain words.
 To release: add a new `## x.y · date` block at the top of this file in the same change. The build picks it up by itself.
 
+## 1.35 · Dec 7, 2026
+New **Search**: tap the magnifying glass at the top of any page to find a guide, tool, red flag or music word. It looks at titles and short descriptions (not the full text of each guide). Choosing a red flag opens the Red flags page already filtered to it.
+
 ## 1.34 · Dec 7, 2026
 The dates in What's new now match the day each change really went out (some said a day or more ahead, even dates that have not happened yet). No other change.
 

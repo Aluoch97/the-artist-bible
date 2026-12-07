@@ -1,5 +1,6 @@
 import { ChevronDown, Search, ShieldCheck, TriangleAlert } from 'lucide-react';
 import { useMemo, useState } from 'react';
+import { useSearchParams } from 'react-router-dom';
 import { redFlags } from '../../data';
 import { cn } from '../../lib/utils';
 import type { RedFlag, RedFlagCategory } from '../../types/bible';
@@ -86,7 +87,8 @@ function FlagCard({ flag, level }: { flag: RedFlag; level: Level }) {
 
 export function RedFlagDecoder({ className, headingLevel = 2 }: { className?: string; headingLevel?: 2 | 3 }) {
   const Group = tag(headingLevel);
-  const [query, setQuery] = useState('');
+  const [params] = useSearchParams();
+  const [query, setQuery] = useState(params.get('q') ?? '');
   const [category, setCategory] = useState<(typeof CATEGORIES)[number]>('All');
 
   const results = useMemo(
