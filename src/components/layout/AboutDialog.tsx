@@ -6,7 +6,6 @@ import { closeAbout, useAboutOpen } from '../../lib/aboutDialog';
 import { supportMailto, WEBSITE } from '../../lib/appInfo';
 import { Button } from '../ui/button';
 import { Logo } from './AppShell';
-import { EcosystemLinks } from './EcosystemLinks';
 import { SOCIAL_ICON_PATHS } from './socialIcons';
 
 const linkClass = 'inline-flex min-h-11 items-center text-muted underline underline-offset-4 hover:text-fg';
@@ -70,7 +69,7 @@ export function AboutDialog() {
           </a>
         </div>
 
-        <ul aria-label="Social links" className="mt-4 flex flex-wrap justify-center gap-3">
+        <ul aria-label="Social links" className="mx-auto mt-4 flex max-w-[16rem] flex-wrap justify-evenly gap-2">
           {industryData.site.socials.map((s) => (
             <li key={s.label}>
               <a
@@ -78,7 +77,7 @@ export function AboutDialog() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label={`${s.label} (opens in a new tab)`}
-                className="grid h-11 w-11 place-items-center rounded-full bg-surface-2 text-gold transition-colors hover:bg-border hover:text-fg"
+                className="grid h-10 w-10 place-items-center rounded-full bg-surface-2 text-gold transition-colors hover:bg-border hover:text-fg min-[360px]:h-11 min-[360px]:w-11"
               >
                 <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d={SOCIAL_ICON_PATHS[s.icon]} /></svg>
               </a>
@@ -86,17 +85,16 @@ export function AboutDialog() {
           ))}
         </ul>
 
-        <nav aria-label="Site links" className="mt-2 flex flex-wrap justify-center gap-x-6 text-sm">
+        <nav aria-label="Site links" className="mx-auto mt-3 flex max-w-[19rem] flex-wrap justify-evenly gap-x-4 text-sm">
           <Link to="/about" onClick={closeAbout} className="inline-flex min-h-11 items-center font-bold">About</Link>
           <Link to="/about#install" onClick={closeAbout} className="inline-flex min-h-11 items-center font-bold">Add to Home Screen</Link>
         </nav>
-        <p className="flex flex-wrap justify-center gap-x-5 text-sm">
+        <p className="mx-auto flex max-w-[22rem] flex-wrap justify-evenly gap-x-3 text-sm">
           <Link to="/privacy" onClick={closeAbout} className={linkClass}>Privacy policy</Link>
           <Link to="/terms" onClick={closeAbout} className={linkClass}>Terms</Link>
           <Link to="/admin" onClick={closeAbout} className={linkClass}>Admin</Link>
         </p>
 
-        <EcosystemLinks />
         <p className="mt-3 text-center text-sm text-muted">&copy; {new Date().getFullYear()} {industryData.site.owner}</p>
       </div>
     </dialog>

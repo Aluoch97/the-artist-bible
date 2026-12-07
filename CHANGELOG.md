@@ -11,6 +11,9 @@ Small fixes from the full check.
 - The cards pointing to NuDirectory on the split sheet and press kit now each say something different.
 - The AI contract review is set to give steadier answers, so the same contract gets the same review more often.
 
+## 1.26 · Dec 8, 2026
+In the info window, the links are spread evenly in three rows (social icons, About and Add to Home Screen, then Privacy, Terms and Admin), and the "More from NuRenaissance" list is gone.
+
 ## 1.25 · Dec 8, 2026
 In the info window, the "More from NuRenaissance" heading is now centred over its links.
 
