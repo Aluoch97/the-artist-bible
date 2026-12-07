@@ -1,5 +1,5 @@
 /** Where "Email support" goes. The same address the privacy policy and terms name. */
-export const SUPPORT_EMAIL = 'nurrenaissance@gmail.com';
+export const SUPPORT_EMAIL = 'support@nrnszn.com';
 export const WEBSITE = 'https://www.nrnszn.com';
 
 export function supportMailto(version?: string): string {

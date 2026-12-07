@@ -1,6 +1,6 @@
 # Reporting a security problem
 
-If you find a security problem in this app (for example a way to see someone else's saved work, to get around the daily limits on the AI contract review, or to sign in to /admin without the password), please e-mail **nurrenaissance@gmail.com** with what you found and how to repeat it. Please don't post it publicly first, and don't access other people's data beyond what is needed to show the problem. We will reply and fix it as soon as we can.
+If you find a security problem in this app (for example a way to see someone else's saved work, to get around the daily limits on the AI contract review, or to sign in to /admin without the password), please e-mail **security@nrnszn.com** with what you found and how to repeat it. Please don't post it publicly first, and don't access other people's data beyond what is needed to show the problem. We will reply and fix it as soon as we can.
 
 The same contact is published at https://bible.nrnszn.com/.well-known/security.txt.
 
