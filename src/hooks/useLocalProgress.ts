@@ -2,6 +2,7 @@ import { useSyncExternalStore } from 'react';
 import type {
   ArtistBibleState,
   BudgetItem,
+  OpsecState,
   CatalogSong,
   Collaborator,
   EpkDraft,
@@ -64,6 +65,7 @@ export function defaultState(): ArtistBibleState {
     shows: [],
     epk: createEpk(),
     budget: createBudget(),
+    opsec: { done: [], lastSweep: '' },
   };
 }
 
@@ -182,6 +184,12 @@ function cleanList<T extends { id: string }>(raw: unknown, clean: (v: unknown) =
   return out;
 }
 
+function cleanOpsec(v: unknown): OpsecState {
+  const o = isObject(v) ? v : {};
+  const last = str(o.lastSweep, 10);
+  return { done: strArray(o.done), lastSweep: DATE_RE.test(last) ? last : '' };
+}
+
 /** Returns a clean state, or null if `raw` isn't a v1 Artist Bible state. */
 export function sanitizeState(raw: unknown): ArtistBibleState | null {
   if (!isObject(raw) || raw.version !== 1) return null;
@@ -196,6 +204,7 @@ export function sanitizeState(raw: unknown): ArtistBibleState | null {
     shows: cleanList(raw.shows, cleanShow, MAX_SHOWS),
     epk: cleanEpk(raw.epk),
     budget: Array.isArray(raw.budget) ? cleanList(raw.budget, cleanBudgetItem, MAX_BUDGET) : createBudget(),
+    opsec: cleanOpsec(raw.opsec),
   };
 }
 
@@ -424,6 +433,17 @@ export function setBudget(items: BudgetItem[]): void {
   commit({ ...current, budget: items.slice(0, MAX_BUDGET) });
 }
 
+/** Ticks or unticks one item of the Artist OpSec checklist. */
+export function toggleOpsecItem(id: string): void {
+  const done = current.opsec.done.includes(id) ? current.opsec.done.filter((x) => x !== id) : [...current.opsec.done, id];
+  commit({ ...current, opsec: { ...current.opsec, done } });
+}
+
+/** Remembers the day of the last data-broker sweep (YYYY-MM-DD). */
+export function setOpsecSweep(date: string): void {
+  commit({ ...current, opsec: { ...current.opsec, lastSweep: DATE_RE.test(date) ? date : '' } });
+}
+
 export function resetAll(): void {
   commit(defaultState());
 }
@@ -450,6 +470,8 @@ const actions = {
   deleteShow,
   updateEpk,
   setBudget,
+  toggleOpsecItem,
+  setOpsecSweep,
   exportBackupJson,
   importBackupJson,
   parseBackupFile,

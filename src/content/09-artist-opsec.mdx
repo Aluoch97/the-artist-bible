@@ -1,0 +1,92 @@
+---
+title: Artist OpSec & Digital Armor
+summary: Lock down your accounts, scrub your home address from data brokers, and harden your search footprint before your music takes off.
+lastVerified: "2026-12"
+---
+
+*A plain-English primer, not legal advice. About 8 minutes to read, and about an hour to do.*
+
+When a song catches momentum, your attention goes to press, bookings, and rolling out the next record. Meanwhile, a different kind of attention hits your accounts. Hackers, stalkers, and automated data scrapers routinely target independent artists right as their visibility spikes, often using information the artist unknowingly left public years earlier.
+
+Most musicians treat security and privacy as an afterthought until an email gets hijacked, a distributor payout gets rerouted, or a home address shows up on Page 1 of Google. Fixing a breach after it happens takes weeks of support tickets and legal headaches. Locking your footprint down before you blow up takes about an hour.
+
+<Callout title="Stays on your device">
+Nothing you type into the tools on this page is sent to us or saved on a server. Your checklist progress is saved in your browser, on this device only. The photo scrubber works inside your browser, and the data broker links only open another site (Google, or the broker) when you tap one.
+</Callout>
+
+## What services like Aura and Incogni actually do
+
+Before paying for a monthly privacy subscription, know what those tools actually cover, and where they stop.
+
+Services like **Incogni** and **Aura** automate legal opt-out requests to **data brokers** (people-search sites like Whitepages, Spokeo, and BeenVerified) that scrape public records and sell your home address, phone number, relatives' names, and email.
+
+- **What they handle:** Automated opt-out submissions to broker databases and, in Aura's case, credit monitoring, breach alerts, and a VPN.
+- **What they do not handle:** Neither service can delete negative forum posts, critical reviews, old tweets, or news articles about you. Neither service secures your social media logins, hides your home address from domain WHOIS records, or stops a SIM-swap attack on your phone number.
+- **The recurring catch:** Data brokers continuously re-buy public records (business licenses, voter rolls, domain registrations), so deleted listings typically reappear every 3 to 6 months. Paid tools automate that re-removal; doing it yourself for free works just as well if you run a sweep twice a year.
+
+## Phase 1: Stop account takeovers
+
+An artist's email inbox is the master key to their entire career. If someone breaks into your primary email, they can reset passwords on your distributor (Symphonic, DistroKid, TuneCore), redirect royalty payouts, hijack your Spotify for Artists and YouTube channels, and lock you out of your socials.
+
+### 1. Kill SMS two-factor authentication (2FA)
+
+Text-message 2FA codes are vulnerable to **SIM-swapping**, where an attacker convinces your mobile carrier to transfer your phone number to a SIM card they control. Once they have your number, every SMS login code goes straight to their phone.
+
+- Switch your email, distributor, banking, PRO, and social accounts from SMS codes to an **authenticator app** (Google Authenticator, Apple Passwords, or Authy) or a physical hardware security key (like a YubiKey).
+
+### 2. Lock your phone number at the carrier
+
+Call your mobile carrier or open your carrier's account app and enable **Number Lock / Port Freeze** with a custom account PIN. This blocks anyone from porting your number to another carrier without in-person ID verification or your custom PIN.
+
+### 3. Split your public email from your private vault email
+
+Never use the same email address for booking inquiries and bank logins.
+
+- **Public / business email:** Put this on your website, EPK, social bios, and press releases (for example `bookings@yourdomain.com`). Expect it to get spam and phishing attempts.
+- **Private recovery email:** Create a separate, unpublished email address used *exclusively* for banking, domain registrars, music distribution, and 2FA account recovery. Never share it publicly.
+
+### 4. Use a password manager
+
+Credential-stuffing attacks happen when a random website you signed up for in 2018 gets breached, and hackers test that leaked email and password combo on your Gmail and Instagram. Use a password manager (Bitwarden, 1Password, or Apple Passwords) so every account has a unique, randomly generated password.
+
+## Phase 2: Prevent doxxing (hide your home address)
+
+Independent artists accidentally leak their home addresses in predictable places when setting up their business infrastructure.
+
+- **Domain WHOIS records:** When you register a `.com` domain, registrars publish your name, street address, and phone number in the public WHOIS directory unless **WHOIS Privacy / Domain Redaction** is turned on. Check your registrar settings (Cloudflare, Namecheap, GoDaddy) and confirm redaction is active.
+- **PROs, distributors and business filings:** Registering a sole proprietorship, LLC, copyright filing, or PRO account with your apartment address puts that address into searchable public databases. Use a **virtual business address** or commercial mail-receiving agency (CMRA) street address, not a standard USPS P.O. Box, which many business filings reject.
+- **Email newsletter footers:** Under federal CAN-SPAM rules, every marketing email blast you send must include a physical mailing address at the bottom. Never put your home address in your Substack, Mailchimp, or ConvertKit footer.
+- **Photo metadata (EXIF data):** Raw photos taken on smartphones embed GPS coordinates, timestamps, and camera serial numbers inside the file metadata. While major social platforms strip EXIF data on upload, sharing raw files via Discord, email, or direct download links can expose where you live or record.
+
+<ExifMetadataScrubber />
+
+## Phase 3: Scrub data brokers and Google search
+
+Once your accounts and business filings are locked down, wipe existing traces of your personal info from search engines and people-search sites.
+
+### Use Google's "Results about you" tool
+
+Google offers a built-in privacy dashboard (<OpsecLink id="google_results_about_you">Results about you</OpsecLink>). Enter your legal name, home address, phone number, and personal email. Google scans its search index and sends you notifications whenever a page containing your personal contact details appears, letting you request search removal in two clicks.
+
+### Run a local-only data broker sweep
+
+If you live in **California**, use the state's free <OpsecLink id="ca_drop">DROP (Delete Request and Opt-Out Platform)</OpsecLink> portal to submit a single deletion request across all registered state data brokers. If you live in any other state, use the generator below to build direct search and opt-out links for the top people-search brokers without handing your data to a third-party company.
+
+<BrokerOptOutGenerator />
+
+## Phase 4: Clean up old and disparaging content
+
+Before press or fans search your name, audit what already exists:
+
+1. **Purge forgotten accounts:** Search your email inbox for "Welcome to", "Verify your email", and "Confirm your account". Delete unused profiles from old forums, ticketing sites, and apps that still display old bios, usernames, or locations.
+2. **Audit your own archive:** Review early tweets, Facebook posts, YouTube comments, and tagged photos. Delete or archive anything that clashes with your current artistic direction or reveals private details.
+3. **Know what can and cannot be deleted:**
+   - **Doxxing, impersonation and non-consensual content:** Report directly to the host platform and submit the URL through <OpsecLink id="google_personal_info">Google's personal info removal request</OpsecLink>.
+   - **Deleted pages still showing on Google:** Submit the dead URL to Google's <OpsecLink id="google_remove_outdated">Remove Outdated Content</OpsecLink> tool to clear the cached snippet.
+   - **Negative reviews, opinions and commentary:** Neither privacy apps nor Google will delete protected opinions or criticism unless they violate defamation law or platform terms. The standard strategy is **search suppression**: claim and actively maintain high-authority properties under your artist name (official website, Bandcamp, Genius, MusicBrainz, Wikidata, YouTube, Apple Music, Spotify) so your verified links dominate Page 1 and push unwanted results down.
+
+## Your OpSec checklist
+
+Work through all three tiers below. Your progress saves automatically in your browser, and you can download a calendar reminder to re-run your broker sweep in 6 months.
+
+<OpSecReadinessChecklist />

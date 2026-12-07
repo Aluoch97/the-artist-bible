@@ -2,8 +2,11 @@ import type { MDXComponents } from 'mdx/types';
 import { Info } from 'lucide-react';
 import type { AnchorHTMLAttributes, ReactNode, TableHTMLAttributes } from 'react';
 import { Link } from 'react-router-dom';
-import { industryData } from '../../data';
+import { industryData, opsecData } from '../../data';
+import { BrokerOptOutGenerator } from '../tools/BrokerOptOutGenerator';
 import { DistributorCompare } from '../tools/DistributorCompare';
+import { ExifMetadataScrubber } from '../tools/ExifMetadataScrubber';
+import { OpSecReadinessChecklist } from '../tools/OpSecReadinessChecklist';
 import { TwoHundredPercent } from '../tools/TwoHundredPercent';
 import { buttonVariants } from './button';
 import { ExternalLink } from './ExternalLink';
@@ -46,6 +49,11 @@ function ResourceLink({ id, children }: { id: string; children?: ReactNode }) {
   return res ? <ExternalLink href={res.url}>{children ?? res.label}</ExternalLink> : <>{children}</>;
 }
 
+/** A link from src/data/opsec.json, so the address lives in one place. */
+function OpsecLink({ id, children }: { id: string; children?: ReactNode }) {
+  const link = opsecData.links.find((l) => l.id === id);
+  return link ? <ExternalLink href={link.url}>{children ?? link.label}</ExternalLink> : <>{children}</>;
+}
 
 function SmartLink({ href = '', children, ...rest }: AnchorHTMLAttributes<HTMLAnchorElement>) {
   if (href.startsWith('/')) return <Link to={href} {...rest}>{children}</Link>;
@@ -71,4 +79,8 @@ export const mdxComponents: MDXComponents = {
   ResourceLink,
   TwoHundredPercent,
   DistributorCompare,
+  OpsecLink,
+  ExifMetadataScrubber,
+  BrokerOptOutGenerator,
+  OpSecReadinessChecklist,
 };

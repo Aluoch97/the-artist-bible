@@ -302,3 +302,8 @@ When Nick says "nucheck" (or "full check"), run ALL of these and report each as 
 3. **Trust pass**: honest claims, privacy text matching what really happens, clear before asking for money, data or permissions, errors that say what went wrong, nothing that looks broken or half-finished.
 4. **Professional pass**: consistent spelling, wording and spacing; no placeholder or test text; icons, favicons and share previews right; nothing unfinished next to Nick's other apps.
 5. **Redundancy check**: a feature, text or idea lives in ONE place and everything else links to it. Look for duplicate screens, settings, buttons, copy and code paths, and two ways to do the same thing.
+
+## Artist OpSec chapter (added Dec 2026)
+* Guide `src/content/09-artist-opsec.mdx` (the Red flag glossary is now chapter 10) embeds `ExifMetadataScrubber`, `BrokerOptOutGenerator` and `OpSecReadinessChecklist` (`src/components/tools/`), and is listed under Tools > Protect yourself.
+* Outside links and broker opt-out pages live in `src/data/opsec.json` (not `industry-data.json`): many sit behind sign-ins or block bots, so the weekly link audit would fail on them. They are covered by the human-only claim `opsec_links_and_brokers`. Checklist items are in `src/data/opsec-checklist.ts` and reference links by id.
+* State: additive field `opsec` (`done`, `lastSweep`) in `artist_bible_v1`. The name and city typed into the broker tool are never saved. Search links open Google or the broker only when tapped; the photo scrubber never uploads.

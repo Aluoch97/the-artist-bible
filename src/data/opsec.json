@@ -1,0 +1,20 @@
+{
+  "reviewed": "2026-12",
+  "links": [
+    { "id": "hibp", "label": "Have I Been Pwned", "url": "https://haveibeenpwned.com/" },
+    { "id": "icann_lookup", "label": "ICANN domain lookup (RDAP)", "url": "https://lookup.icann.org/" },
+    { "id": "google_results_about_you", "label": "Google Results about you", "url": "https://myactivity.google.com/results-about-you" },
+    { "id": "google_remove_outdated", "label": "Google Remove Outdated Content", "url": "https://search.google.com/search-console/remove-outdated-content" },
+    { "id": "google_personal_info", "label": "Google personal info removal request", "url": "https://support.google.com/websearch/troubleshooter/9685456" },
+    { "id": "ca_drop", "label": "California DROP (Delete Request and Opt-Out Platform)", "url": "https://consumer.drop.privacy.ca.gov/" },
+    { "id": "ftc_credit_freeze", "label": "FTC: credit freezes and fraud alerts", "url": "https://consumer.ftc.gov/articles/what-know-about-credit-freezes-fraud-alerts" }
+  ],
+  "brokers": [
+    { "id": "whitepages", "name": "Whitepages", "domain": "whitepages.com", "optOutUrl": "https://www.whitepages.com/suppression-requests" },
+    { "id": "spokeo", "name": "Spokeo", "domain": "spokeo.com", "optOutUrl": "https://www.spokeo.com/optout" },
+    { "id": "beenverified", "name": "BeenVerified", "domain": "beenverified.com", "optOutUrl": "https://www.beenverified.com/app/optout/search" },
+    { "id": "fastpeoplesearch", "name": "FastPeopleSearch", "domain": "fastpeoplesearch.com", "optOutUrl": "https://www.fastpeoplesearch.com/removal" },
+    { "id": "truepeoplesearch", "name": "TruePeopleSearch", "domain": "truepeoplesearch.com", "optOutUrl": "https://www.truepeoplesearch.com/removal" },
+    { "id": "radaris", "name": "Radaris", "domain": "radaris.com", "optOutUrl": "https://radaris.com/control/privacy" }
+  ]
+}

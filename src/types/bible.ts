@@ -45,6 +45,36 @@ export interface ArtistBibleState {
   shows: LiveShow[];
   epk: EpkDraft;
   budget: BudgetItem[];
+  /** Artist OpSec checklist (Dec 2026): ticked item ids and the day of the last data-broker sweep. Additive. */
+  opsec: OpsecState;
+}
+
+export interface OpsecState {
+  done: string[];
+  /** YYYY-MM-DD of the last data-broker sweep, or ''. */
+  lastSweep: string;
+}
+
+/** One of the outside sites the OpSec guide links to (src/data/opsec.json). */
+export interface OpsecLink {
+  id: string;
+  label: string;
+  url: string;
+}
+
+/** A people-search site and the page where you ask it to remove you. */
+export interface DataBroker {
+  id: string;
+  name: string;
+  /** Used only to build a Google search for your listing on that site. */
+  domain: string;
+  optOutUrl: string;
+}
+
+export interface OpsecData {
+  reviewed: string; // YYYY-MM
+  links: OpsecLink[];
+  brokers: DataBroker[];
 }
 
 /** One song in "My songs", with where it is registered. */
