@@ -145,6 +145,14 @@
       "humanCheckedOn": "2026-12",
       "automated": false,
       "howToCheck": "These pages sit behind sign-ins or block automated visitors, so the weekly audit cannot check them. Open each link in src/data/opsec.json in a browser. Confirm it loads the right page, that DROP still covers all registered California data brokers, that Google Results about you still offers the removal request, and that each broker still has an opt-out page at that address (these move often; fix the address in opsec.json). Then set humanCheckedOn here."
+    },
+    {
+      "id": "bandsintown_distribution",
+      "statement": "Bandsintown for Artists is free, and shows added there are sent on to Spotify, Apple Music, YouTube and Google (Apple Music needs your Apple Music artist page linked in Bandsintown); new shows can take up to about two days to appear.",
+      "appliesTo": "guides.marketing-rollout; tools.shows",
+      "url": "https://artist.bandsintown.com",
+      "automated": false,
+      "howToCheck": "Open Bandsintown's Help Center article on distribution to Spotify, Google, Apple and Shazam. Confirm the profile and listing are still free, the same platforms are named, the Apple Music linking step is still needed, and the timing wording still matches. Then set humanCheckedOn."
     }
   ]
 }

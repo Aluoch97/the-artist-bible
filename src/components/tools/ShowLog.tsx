@@ -14,6 +14,7 @@ import { ExternalLink } from '../ui/ExternalLink';
 import { ToolHeader } from '../ui/ToolHeader';
 
 const bmiLive = industryData.resources.find((r) => r.id === 'bmi_live')?.url;
+const bandsintown = industryData.resources.find((r) => r.id === 'bandsintown')?.url;
 const ascapUrl = industryData.royaltyEntities.find((e) => e.id === 'pro_ascap_bmi')?.secondaryUrl;
 
 export function showText(s: LiveShow): string {
@@ -116,6 +117,16 @@ export function ShowLog() {
           Report on {bmiLive ? <ExternalLink href={bmiLive}>BMI Live</ExternalLink> : 'BMI Live'} (BMI members) or ASCAP OnStage
           {ascapUrl ? <> through Member Access on <ExternalLink href={ascapUrl}>ascap.com</ExternalLink></> : ''}. The songs have to be registered first, and there is a time limit, so report soon after the show.
         </p>
+      </div>
+
+      <div className="mb-5 rounded-2xl border border-border bg-surface p-4 text-[0.9375rem]">
+        <h2 className="font-display text-base font-bold">Let fans find your shows</h2>
+        <p className="mt-1">
+          Make a free {bandsintown ? <ExternalLink href={bandsintown}>Bandsintown for Artists</ExternalLink> : 'Bandsintown for Artists'} profile and add your shows there once.
+          Bandsintown sends them on to Spotify, Apple Music, YouTube and Google, so fans see them on your profile and in search.
+          For Apple Music you also link your Apple Music artist page inside Bandsintown. New shows can take a day or two to appear.
+        </p>
+        <p className="mt-2 text-sm text-muted">This is separate from reporting setlists below, which is how you get paid for the show.</p>
       </div>
 
       <Button variant="primary" onClick={() => addShow()}>

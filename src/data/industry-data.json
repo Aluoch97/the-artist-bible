@@ -132,6 +132,11 @@
       "id": "bmi_live",
       "label": "BMI (BMI Live)",
       "url": "https://www.bmi.com"
+    },
+    {
+      "id": "bandsintown",
+      "label": "Bandsintown for Artists",
+      "url": "https://artist.bandsintown.com"
     }
   ],
   "releaseTypeSteps": {
