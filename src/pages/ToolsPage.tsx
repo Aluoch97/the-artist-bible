@@ -24,8 +24,6 @@ interface ToolItem {
   gradient: Gradient;
   /** A short fixed badge, or the key of a live badge worked out from what the artist has saved. */
   chip: string | ChipKey;
-  /** Spans the whole row on phones: the tool most people need first in its group. */
-  wide?: boolean;
 }
 
 interface ToolGroup {
@@ -42,7 +40,7 @@ const GROUPS: ToolGroup[] = [
     title: 'Protect yourself',
     blurb: 'Before you sign, split or switch.',
     tools: [
-      { to: '/split-sheet', title: 'Split sheet', description: 'Write down who owns what before anyone leaves the studio. Download a PDF or copy a text summary.', icon: FileSignature, gradient: 'pink', chip: 'PDF and text', wide: true },
+      { to: '/split-sheet', title: 'Split sheet', description: 'Write down who owns what before anyone leaves the studio. Download a PDF or copy a text summary.', icon: FileSignature, gradient: 'pink', chip: 'PDF and text' },
       { to: '/contract', title: 'Contract check', description: 'Spot the risky parts of a contract before you sign.', icon: FileSearch, gradient: 'lilac', chip: 'Stays on your device' },
       { to: '/guides/artist-opsec', title: 'Artist OpSec', description: 'Lock down your accounts, hide your home address and scrub your photos and search results.', icon: ShieldCheck, gradient: 'green', chip: 'Guide and tools' },
       { to: '/guides/distribution-metadata', title: 'Distributor cost compare', description: 'What different distributors really cost over a few years.', icon: Wallet, gradient: 'sky', chip: 'Compare' },
@@ -71,7 +69,7 @@ const GROUPS: ToolGroup[] = [
     title: 'Get noticed',
     blurb: 'Pitch yourself with something polished.',
     tools: [
-      { to: '/epk', title: 'Press kit and pitch', description: 'Build a one-page press kit PDF and write a short playlist pitch.', icon: Newspaper, gradient: 'pink', chip: 'PDF', wide: true },
+      { to: '/epk', title: 'Press kit and pitch', description: 'Build a one-page press kit PDF and write a short playlist pitch.', icon: Newspaper, gradient: 'pink', chip: 'PDF' },
     ],
   },
 ];
@@ -94,25 +92,26 @@ function useChips(): Record<ChipKey, string> {
 }
 
 function ToolTile({ tool, chip }: { tool: ToolItem; chip: string }) {
-  const { to, title, description, icon: Icon, gradient, wide } = tool;
+  const { to, title, description, icon: Icon, gradient } = tool;
   return (
     <Link
       to={to}
       style={{ background: GRADIENTS[gradient] }}
-      className={`lift group relative flex flex-col overflow-hidden rounded-[24px] p-4 text-[#2a1308] shadow-[var(--shadow-pop)] transition-transform active:scale-[0.985] sm:p-5 ${wide ? 'col-span-2' : ''}`}
+      className="lift group relative flex min-h-[15.5rem] flex-col overflow-hidden rounded-[28px] p-5 text-[#2a1308] shadow-[var(--shadow-pop)] transition-transform active:scale-[0.985] sm:p-6"
     >
-      <span aria-hidden="true" className="pointer-events-none absolute -right-8 -top-10 h-32 w-32 rounded-full bg-white/30 blur-2xl" />
+      <span aria-hidden="true" className="pointer-events-none absolute -right-10 -top-12 h-44 w-44 rounded-full bg-white/30 blur-2xl" />
+      <Icon aria-hidden="true" className="pointer-events-none absolute -bottom-6 -right-5 h-40 w-40 -rotate-12 text-white/30" strokeWidth={1.25} />
       <span className="relative flex items-start justify-between">
-        <span className="grid h-11 w-11 place-items-center rounded-2xl bg-white/50">
-          <Icon className="h-6 w-6" aria-hidden="true" />
+        <span className="grid h-14 w-14 place-items-center rounded-2xl bg-white/55">
+          <Icon className="h-7 w-7" aria-hidden="true" />
         </span>
-        <span className="grid h-9 w-9 place-items-center rounded-full bg-white/50 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5">
+        <span className="grid h-10 w-10 place-items-center rounded-full bg-white/55 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5">
           <ArrowUpRight className="h-5 w-5" aria-hidden="true" />
         </span>
       </span>
-      <h3 className="relative mt-3 text-lg font-extrabold leading-snug">{title}</h3>
-      <p className="relative mt-1 flex-1 text-[0.9063rem] leading-snug text-[#43260f]">{description}</p>
-      <span className="relative mt-3 self-start rounded-full bg-white/60 px-3 py-1 text-xs font-bold">{chip}</span>
+      <h3 className="relative mt-5 font-display text-2xl font-extrabold leading-tight">{title}</h3>
+      <p className="relative mt-1.5 flex-1 pr-10 text-[0.9375rem] leading-snug text-[#43260f]">{description}</p>
+      <span className="relative mt-4 self-start rounded-full bg-white/65 px-3.5 py-1.5 text-xs font-bold">{chip}</span>
     </Link>
   );
 }
@@ -141,17 +140,30 @@ export function ToolsPage() {
         />
       </header>
 
-      <div className="space-y-8">
+      <nav aria-label="Jump to a group" className="no-print -mx-4 mb-6 flex gap-2 overflow-x-auto px-4 pb-1 shelf">
+        {GROUPS.map((g) => (
+          <a key={g.id} href={`#tools-${g.id}`} className="inline-flex h-11 shrink-0 items-center rounded-full border border-border bg-surface px-4 text-sm font-bold text-fg transition-colors hover:border-accent">
+            {g.title}
+          </a>
+        ))}
+      </nav>
+
+      <div className="space-y-10">
         {GROUPS.map((group) => (
-          <section key={group.id} aria-labelledby={`tools-${group.id}`}>
-            <div className="mb-3 flex flex-wrap items-baseline gap-x-3">
-              <h2 id={`tools-${group.id}`} className="font-display text-xl font-bold">{group.title}</h2>
+          <section key={group.id} aria-labelledby={`tools-${group.id}`} className="scroll-mt-24">
+            <div className="mb-3 flex flex-wrap items-baseline justify-between gap-x-3">
+              <h2 id={`tools-${group.id}`} className="font-display text-2xl font-bold">{group.title}</h2>
               <p className="text-sm text-muted">{group.blurb}</p>
             </div>
-            <div className="stagger grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4">
-              {group.tools.map((tool) => (
-                <ToolTile key={tool.to} tool={tool} chip={tool.chip in chips ? chips[tool.chip as ChipKey] : tool.chip} />
-              ))}
+            <div className="relative">
+              <div className="shelf stagger -mx-4 flex snap-x snap-mandatory scroll-px-4 gap-3 overflow-x-auto px-4 pb-3 lg:mx-0 lg:grid lg:grid-cols-3 lg:gap-4 lg:overflow-visible lg:px-0">
+                {group.tools.map((tool) => (
+                  <div key={tool.to} className={`flex shrink-0 snap-start basis-[82%] flex-col sm:basis-[46%] lg:basis-auto ${group.tools.length === 1 ? 'basis-full sm:basis-full' : ''}`}>
+                    <ToolTile tool={tool} chip={tool.chip in chips ? chips[tool.chip as ChipKey] : tool.chip} />
+                  </div>
+                ))}
+              </div>
+              {group.tools.length > 1 && <p className="mt-1 text-xs font-semibold text-muted lg:hidden" aria-hidden="true">Swipe for more →</p>}
             </div>
           </section>
         ))}
