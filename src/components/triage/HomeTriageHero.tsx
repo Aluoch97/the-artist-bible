@@ -1,9 +1,11 @@
 import { ArrowUpRight, BookOpen, CalendarCheck, ChevronRight, CircleDollarSign, FileSignature, ShieldAlert, Wrench } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
 import { Link } from 'react-router-dom';
+import { OPSEC_CHECKLIST_ITEMS } from '../../data/opsec-checklist';
 import { useLocalProgress } from '../../hooks/useLocalProgress';
-import { formatLongDate } from '../../lib/dates';
-import { nextMilestone, planRelease, relativeDays } from '../../lib/release';
+import { todayISO } from '../../lib/dates';
+import { nextMilestone, planRelease } from '../../lib/release';
+import { nextSteps } from '../../lib/nextStep';
 import { splitStatus } from '../../lib/splitSheet';
 import { useRoyaltyReadiness } from '../tools/RoyaltyAudit';
 
@@ -55,6 +57,10 @@ function TriageCard({ to, title, hint, icon: Icon, gradient, meta, progress }: T
   );
 }
 
+function hasDraftStarted(d: { songTitle: string; collaborators: unknown[] }) {
+  return d.songTitle.trim() !== '' || d.collaborators.length > 1;
+}
+
 export function HomeTriageHero() {
   const { state } = useLocalProgress();
   const { done, total, percent } = useRoyaltyReadiness();
@@ -68,6 +74,17 @@ export function HomeTriageHero() {
 
   const draft = state.splitSheetDraft;
   const splitsOk = splitStatus(draft.collaborators, 'masterPct').ok && splitStatus(draft.collaborators, 'publishingPct').ok;
+  const today = todayISO();
+  const steps = nextSteps({
+    release: release && next ? { title: release.title, label: next.label, daysFromNow: next.daysFromNow } : null,
+    unreportedShows: state.shows.filter((s) => !s.reported && s.date && s.date <= today).map((s) => ({ venue: s.venue, date: s.date })),
+    songs: state.catalog,
+    audit: { done, total },
+    splitUnfinished: hasDraftStarted(draft) && !splitsOk,
+    opsec: { done: state.opsec.done.length, total: OPSEC_CHECKLIST_ITEMS.length },
+  });
+  const started = Boolean(release) || done > 0 || hasDraftStarted(draft) || state.catalog.length > 0 || state.shows.length > 0;
+  const [first, ...others] = started ? steps : [];
   const hasDraft = draft.songTitle.trim() !== '' || draft.collaborators.length > 1;
 
   return (
@@ -94,21 +111,35 @@ export function HomeTriageHero() {
         />
       </section>
 
-      {next && release && (
-        <Link
-          to="/release"
-          className="mb-6 block rounded-3xl border border-accent/50 bg-accent/10 p-4 backdrop-blur-sm transition-colors hover:bg-accent/15"
-        >
-          <p className="text-sm font-bold text-accent">Up next{release.title ? ` for "${release.title}"` : ''}</p>
-          <p className="mt-1 text-lg font-semibold leading-snug">{next.label}</p>
-          <p className="mt-1 flex items-center justify-between text-sm text-muted">
-            <span>Due {formatLongDate(next.due)} ({relativeDays(next.daysFromNow)})</span>
-            <ChevronRight className="h-5 w-5 text-accent" aria-hidden="true" />
-          </p>
-        </Link>
+      {first && (
+        <section aria-labelledby="next-up" className="mb-6">
+          <Link
+            to={first.to}
+            className={`block rounded-3xl border p-4 backdrop-blur-sm transition-colors ${first.urgent ? 'border-2 border-accent' : 'border-accent/50'} bg-accent/10 hover:bg-accent/15`}
+          >
+            <h2 id="next-up" className="text-sm font-bold text-accent">{first.urgent ? 'Do this next' : 'Up next'}</h2>
+            <p className="mt-1 text-lg font-semibold leading-snug">{first.title}</p>
+            <p className="mt-1 flex items-center justify-between gap-3 text-sm text-muted">
+              <span>{first.detail}</span>
+              <ChevronRight className="h-5 w-5 shrink-0 text-accent" aria-hidden="true" />
+            </p>
+          </Link>
+          {others.length > 0 && (
+            <ul className="mt-2 space-y-1.5">
+              {others.slice(0, 2).map((o) => (
+                <li key={o.id}>
+                  <Link to={o.to} className="flex min-h-11 items-center justify-between gap-3 rounded-2xl border border-border bg-surface px-4 py-2 text-[0.9375rem] font-semibold transition-colors hover:border-accent">
+                    <span>{o.title}</span>
+                    <ChevronRight className="h-4 w-4 shrink-0 text-muted" aria-hidden="true" />
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          )}
+        </section>
       )}
 
-      {!release && done === 0 && !hasDraft && (
+      {!started && (
         <Link to="/guides/start-here" className="mb-4 flex items-center justify-between gap-3 rounded-3xl border border-accent/50 bg-accent/10 p-4 backdrop-blur-sm transition-colors hover:bg-accent/15">
           <span>
             <span className="block font-bold">New to this? Start here</span>
