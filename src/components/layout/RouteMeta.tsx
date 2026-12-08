@@ -24,6 +24,7 @@ const STATIC: Record<string, Meta> = {
   '/epk': { title: 'Press kit and pitch', description: 'Build a one-page press kit PDF and write a short playlist pitch. Saved on your device.' },
   '/budget': { title: 'Release budget', description: 'Add up what a release costs and see roughly how many streams it takes to earn it back.' },
   '/search': { title: 'Search', description: 'Search the guides, tools, red flags and music words.', noindex: true },
+  '/release-check': { title: 'Release check', description: 'Check your cover art size, ISRC or UPC codes and artist name spelling before you upload. Works in your browser; nothing is uploaded.' },
   '/photo-scrubber': { title: 'Photo scrubber', description: 'Remove the GPS, camera and time tags from a photo before you share it. Works in your browser; the photo is never uploaded.' },
   '/data-brokers': { title: 'Data broker opt-outs', description: 'Build search and opt-out links for the big people-search sites. Your name and city are never saved.' },
   '/opsec-checklist': { title: 'OpSec checklist', description: 'A tiered checklist to lock down your accounts, home address and search results. Saved on your device.' },

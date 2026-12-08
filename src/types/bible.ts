@@ -165,6 +165,8 @@ export interface IndustryData {
   /** Extra steps shown only for that release type. */
   releaseTypeSteps: Partial<Record<ReleaseType, ReleaseMilestone[]>>;
   resources: ResourceLink[];
+  /** Format rules used by the Release check tool. */
+  releaseChecks: { coverMinSidePx: number };
   streamingRates: {
     reviewed: string; // YYYY-MM
     note: string;
