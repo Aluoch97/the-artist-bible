@@ -70,7 +70,7 @@ export function checkCover(f: CoverFacts, minSide: number): CoverCheck[] {
   const mb = (f.bytes / 1024 / 1024).toFixed(1);
   return [
     { id: 'square', ok: f.width === f.height, text: f.width === f.height ? `Square (${f.width} x ${f.height})` : `Not square (${f.width} x ${f.height}). Stores need a square image.` },
-    { id: 'size', ok: Math.min(f.width, f.height) >= minSide, text: Math.min(f.width, f.height) >= minSide ? `Big enough (at least ${minSide} px on each side)` : `Too small. Aim for at least ${minSide} x ${minSide} px.` },
+    { id: 'size', ok: Math.min(f.width, f.height) >= minSide, text: Math.min(f.width, f.height) >= minSide ? `Big enough (at least ${minSide} px on each side)` : `Smaller than ${minSide} x ${minSide} px. Some distributors accept less, but ${minSide} x ${minSide} is the safe size, so check yours.` },
     { id: 'format', ok: f.mime === 'image/jpeg' || f.mime === 'image/png', text: f.mime === 'image/jpeg' || f.mime === 'image/png' ? `${f.mime === 'image/png' ? 'PNG' : 'JPEG'} is accepted by distributors` : 'Use a JPEG or PNG.' },
     { id: 'file', ok: true, text: `File size ${mb} MB (your distributor may have its own limit)` },
   ];

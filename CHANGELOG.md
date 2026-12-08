@@ -4,6 +4,9 @@ Short version numbers: 1.0, 1.1, 1.2 ... A small change goes up by one step; a b
 The newest version is on top, and it is the number shown in /admin (Account). Write each entry in plain words.
 To release: add a new `## x.y · date` block at the top of this file in the same change. The build picks it up by itself.
 
+## 1.51 · Dec 8, 2026
+Two accuracy fixes after checking sources. The Release check now says that cover art under 3000 x 3000 px is "smaller than the safe size" (some distributors accept less) instead of calling it too small. The OpSec guide now says the USPS Form 1583 can be signed in front of a notary **or** in person in front of the mailbox provider.
+
 ## 1.50 · Dec 8, 2026
 **Profit per release.** On the Release budget, each cost can now say which release or song it's for. The Income page then shows income, costs and profit for each release or song by name.
 

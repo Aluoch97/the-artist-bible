@@ -143,7 +143,7 @@
       "appliesTo": "guides.artist-opsec",
       "url": "https://www.usps.com/manage/po-boxes.htm",
       "automated": false,
-      "howToCheck": "Open each provider's pricing page, compare the lowest plan with addressOptions in opsec.json, and fix any that changed. Confirm the USPS Form 1583 notarization rule on usps.com. Then set humanCheckedOn here. Prices were first copied from a third-party comparison in Dec 2026 and have not been checked on the providers' own sites."
+      "howToCheck": "Open each provider's pricing page, compare the lowest plan with addressOptions in opsec.json, and fix any that changed. Confirm the USPS Form 1583 rule (two IDs, signed before a notary or the provider) on usps.com. Then set humanCheckedOn here. Prices were first copied from a third-party comparison in Dec 2026 and have not been checked on the providers' own sites."
     },
     {
       "id": "cover_art_spec",
