@@ -49,6 +49,18 @@ export interface ArtistBibleState {
   opsec: OpsecState;
   /** Money in (Dec 2026): a simple income log and the percent to set aside for taxes. Additive. */
   income: IncomeState;
+  /** Three quick answers from the Home quiz, used only to choose what to suggest next. Additive. */
+  profile: ArtistProfile;
+}
+
+export type Answer = '' | 'yes' | 'no';
+
+export interface ArtistProfile {
+  released: Answer;
+  collabs: Answer;
+  live: Answer;
+  /** True once the person skipped the quiz. */
+  dismissed: boolean;
 }
 
 export interface IncomeEntry {

@@ -27,3 +27,17 @@ test('wording is singular for one item', () => {
   const s = nextSteps({ ...base, songs: [{ title: 'B', pro: false, mlc: true, soundexchange: true }] });
   assert.equal(s[0].title, '1 song not fully registered');
 });
+
+test('quiz answers add first steps for someone just starting', () => {
+  const s = nextSteps({ ...base, profile: { released: 'no', collabs: 'yes', live: 'yes' }, hasSplit: false, hasShows: false });
+  assert.deepEqual(s.map((x) => x.id), ['first-release', 'first-split', 'first-show']);
+});
+
+test('quiz steps disappear once the thing exists', () => {
+  const s = nextSteps({ ...base, release: { title: '', label: 'Finalize masters', daysFromNow: 30 }, profile: { released: 'no', collabs: 'yes', live: 'yes' }, hasSplit: true, hasShows: true });
+  assert.deepEqual(s.map((x) => x.id), ['release']);
+});
+
+test('"no" answers suggest nothing extra', () => {
+  assert.deepEqual(nextSteps({ ...base, profile: { released: 'yes', collabs: 'no', live: 'no' } }), []);
+});
