@@ -9,6 +9,7 @@ import { requestBackupDialog, snoozeBackupReminder, useBackupMemo } from '../../
 import { nextMilestone, planRelease } from '../../lib/release';
 import { nextSteps } from '../../lib/nextStep';
 import { splitStatus } from '../../lib/splitSheet';
+import { StartQuiz } from './StartQuiz';
 import { useRoyaltyReadiness } from '../tools/RoyaltyAudit';
 
 /** Colorful "course card" style: pastel gradients with dark text, so contrast holds in both themes. */
@@ -84,8 +85,12 @@ export function HomeTriageHero() {
     audit: { done, total },
     splitUnfinished: hasDraftStarted(draft) && !splitsOk,
     opsec: { done: state.opsec.done.length, total: OPSEC_CHECKLIST_ITEMS.length },
+    profile: state.profile,
+    hasSplit: hasDraftStarted(draft) || state.catalog.some((s) => s.splits),
+    hasShows: state.shows.length > 0,
   });
-  const started = Boolean(release) || done > 0 || hasDraftStarted(draft) || state.catalog.length > 0 || state.shows.length > 0;
+  const answered = state.profile.released !== '' || state.profile.collabs !== '' || state.profile.live !== '';
+  const started = answered || Boolean(release) || done > 0 || hasDraftStarted(draft) || state.catalog.length > 0 || state.shows.length > 0;
   const [first, ...others] = started ? steps : [];
   const memo = useBackupMemo();
   const hasWork = started || state.budget.length > 0;
@@ -156,6 +161,8 @@ export function HomeTriageHero() {
           </div>
         </section>
       )}
+
+      {!started && !state.profile.dismissed && <StartQuiz />}
 
       {!started && (
         <Link to="/guides/start-here" className="mb-4 flex items-center justify-between gap-3 rounded-3xl border border-accent/50 bg-accent/10 p-4 backdrop-blur-sm transition-colors hover:bg-accent/15">

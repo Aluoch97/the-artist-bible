@@ -9,6 +9,12 @@ export interface NextStepInput {
   /** A split sheet that is started but doesn't add up to 100% yet. */
   splitUnfinished: boolean;
   opsec: { done: number; total: number };
+  /** Optional answers from the Home quiz. */
+  profile?: { released: string; collabs: string; live: string };
+  /** A split sheet is started, or a song already has its splits ticked. */
+  hasSplit?: boolean;
+  /** Any shows are logged. */
+  hasShows?: boolean;
 }
 
 export interface NextStep {
@@ -47,6 +53,35 @@ export function nextSteps(i: NextStepInput): NextStep[] {
       detail: 'Live shows are usually only paid if you report them, and there is a time limit.',
       to: '/shows',
       urgent: true,
+    });
+  }
+
+  const p = i.profile;
+  if (p?.released === 'no' && !i.release) {
+    out.push({
+      id: 'first-release',
+      title: 'Plan your first release',
+      detail: 'Pick a release day and get a dated to-do list, working backward from it.',
+      to: '/release',
+      urgent: false,
+    });
+  }
+  if (p?.collabs === 'yes' && !i.hasSplit) {
+    out.push({
+      id: 'first-split',
+      title: 'Write a split sheet before your next session',
+      detail: 'Agree who owns what while everyone is still in the room. It prevents the most common fights.',
+      to: '/split-sheet',
+      urgent: false,
+    });
+  }
+  if (p?.live === 'yes' && !i.hasShows) {
+    out.push({
+      id: 'first-show',
+      title: 'Log your first show',
+      detail: 'Live royalties usually only reach you if you report the setlist.',
+      to: '/shows',
+      urgent: false,
     });
   }
 

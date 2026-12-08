@@ -4,6 +4,8 @@ import type {
   BudgetItem,
   IncomeEntry,
   IncomeState,
+  ArtistProfile,
+  Answer,
   OpsecState,
   CatalogSong,
   Collaborator,
@@ -70,6 +72,7 @@ export function defaultState(): ArtistBibleState {
     budget: createBudget(),
     opsec: { done: [], lastSweep: '' },
     income: { entries: [], setAsidePct: 25 },
+    profile: { released: '', collabs: '', live: '', dismissed: false },
   };
 }
 
@@ -187,6 +190,15 @@ function cleanIncome(v: unknown): IncomeState {
   return { entries: cleanList(o.entries, cleanIncomeEntry, MAX_INCOME), setAsidePct: pct };
 }
 
+function cleanAnswer(v: unknown): Answer {
+  return v === 'yes' || v === 'no' ? v : '';
+}
+
+function cleanProfile(v: unknown): ArtistProfile {
+  const o = isObject(v) ? v : {};
+  return { released: cleanAnswer(o.released), collabs: cleanAnswer(o.collabs), live: cleanAnswer(o.live), dismissed: o.dismissed === true };
+}
+
 function cleanList<T extends { id: string }>(raw: unknown, clean: (v: unknown) => T | null, max = MAX_SAVED): T[] {
   if (!Array.isArray(raw)) return [];
   const seen = new Set<string>();
@@ -223,6 +235,7 @@ export function sanitizeState(raw: unknown): ArtistBibleState | null {
     budget: Array.isArray(raw.budget) ? cleanList(raw.budget, cleanBudgetItem, MAX_BUDGET) : createBudget(),
     opsec: cleanOpsec(raw.opsec),
     income: cleanIncome(raw.income),
+    profile: cleanProfile(raw.profile),
   };
 }
 
@@ -466,6 +479,10 @@ export function deleteIncome(id: string): void {
   commit({ ...current, income: { ...current.income, entries: current.income.entries.filter((e) => e.id !== id) } });
 }
 
+export function updateProfile(patch: Partial<ArtistProfile>): void {
+  commit({ ...current, profile: cleanProfile({ ...current.profile, ...patch }) });
+}
+
 export function setSetAsidePct(pct: number): void {
   commit({ ...current, income: { ...current.income, setAsidePct: Math.min(60, Math.max(0, Math.round(Number.isFinite(pct) ? pct : 0))) } });
 }
@@ -511,6 +528,7 @@ const actions = {
   updateIncome,
   deleteIncome,
   setSetAsidePct,
+  updateProfile,
   toggleOpsecItem,
   setOpsecSweep,
   exportBackupJson,
