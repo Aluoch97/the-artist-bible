@@ -303,6 +303,9 @@ When Nick says "nucheck" (or "full check"), run ALL of these and report each as 
 4. **Professional pass**: consistent spelling, wording and spacing; no placeholder or test text; icons, favicons and share previews right; nothing unfinished next to Nick's other apps.
 5. **Redundancy check**: a feature, text or idea lives in ONE place and everything else links to it. Look for duplicate screens, settings, buttons, copy and code paths, and two ways to do the same thing.
 
+## Analytics (added Dec 2026, owner decision)
+* Cookieless visit counting with **Cloudflare Web Analytics** only. The CSP in `public/_headers` allows `static.cloudflareinsights.com` (script) and `cloudflareinsights.com` (connect). No token is in the code: switch it on in the Cloudflare dashboard (Pages project > Metrics > Web Analytics > Enable), which injects the beacon. The promise is "no accounts, no ads, no cookies"; do not claim "no tracking" or "no third-party scripts". Never add events or anything that records what a visitor typed.
+
 ## Release check (added Dec 2026)
 * `/release-check` (`src/components/tools/ReleaseCheck.tsx`, logic in `src/lib/releaseCheck.ts`, tests in `tests/releaseCheck.test.mjs`) lives under Tools > Before you upload. All on-device: cover art size/shape/type, ISRC/UPC/EAN/ISWC format and check digits, artist-name spelling. The minimum cover size is `releaseChecks.coverMinSidePx` in `industry-data.json`; the human-only claim `cover_art_spec` covers it. It checks format only, never whether a code was issued to the artist.
 
