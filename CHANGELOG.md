@@ -4,6 +4,12 @@ Short version numbers: 1.0, 1.1, 1.2 ... A small change goes up by one step; a b
 The newest version is on top, and it is the number shown in /admin (Account). Write each entry in plain words.
 To release: add a new `## x.y · date` block at the top of this file in the same change. The build picks it up by itself.
 
+## 1.41 · Dec 8, 2026
+The tools now talk to each other, so you type things once.
+- **Split sheet:** once the shares add up, **Add to My songs** puts the song in your list with "Splits signed" ticked.
+- **My songs:** each song has a **Plan its release** link (it fills in the title) and, if there's no split sheet yet, **Make its split sheet**.
+- **Press kit:** **Add songs from My songs** fills in your best songs for you.
+
 ## 1.40 · Dec 8, 2026
 On the Tools page, each group's short description (for example "So no money goes unclaimed.") now sits right under its heading instead of off to the side.
 
