@@ -7,6 +7,9 @@ To release: add a new `## x.y · date` block at the top of this file in the same
 ## 1.50 · Dec 8, 2026
 **Profit per release.** On the Release budget, each cost can now say which release or song it's for. The Income page then shows income, costs and profit for each release or song by name.
 
+## 1.49 · Dec 8, 2026
+You can now **change your answers** to the three Home questions: tap "Change my answers" under your suggestions.
+
 ## 1.48 · Dec 8, 2026
 New visitors now see **three quick questions** on Home (is your music out, do you work with others, do you play live). Your answers decide what Home suggests first, such as planning your first release, writing a split sheet, or logging your first show. You can skip it. The answers stay on your device and are included in your backup.
 
