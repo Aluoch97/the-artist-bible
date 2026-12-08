@@ -2,6 +2,8 @@ import { useSyncExternalStore } from 'react';
 import type {
   ArtistBibleState,
   BudgetItem,
+  IncomeEntry,
+  IncomeState,
   OpsecState,
   CatalogSong,
   Collaborator,
@@ -67,12 +69,14 @@ export function defaultState(): ArtistBibleState {
     epk: createEpk(),
     budget: createBudget(),
     opsec: { done: [], lastSweep: '' },
+    income: { entries: [], setAsidePct: 25 },
   };
 }
 
 const MAX_SAVED = 30;
 const MAX_SONGS = 200;
 const MAX_SHOWS = 500;
+const MAX_INCOME = 1000;
 const MAX_BUDGET = 30;
 
 /* ----------------------------- validation ----------------------------- */
@@ -171,6 +175,18 @@ function cleanBudgetItem(v: unknown): BudgetItem | null {
   return { id: str(v.id) || newId(), label: str(v.label, 80), amount: n };
 }
 
+function cleanIncomeEntry(v: unknown): IncomeEntry | null {
+  if (!isObject(v) || !DATE_RE.test(str(v.date))) return null;
+  const n = typeof v.amount === 'number' && Number.isFinite(v.amount) ? Math.min(100_000_000, Math.max(0, Math.round(v.amount * 100) / 100)) : 0;
+  return { id: str(v.id) || newId(), date: str(v.date), source: str(v.source, 30) || 'other', release: str(v.release, 80), amount: n, note: str(v.note, 120) };
+}
+
+function cleanIncome(v: unknown): IncomeState {
+  const o = isObject(v) ? v : {};
+  const pct = typeof o.setAsidePct === 'number' && Number.isFinite(o.setAsidePct) ? Math.min(60, Math.max(0, Math.round(o.setAsidePct))) : 25;
+  return { entries: cleanList(o.entries, cleanIncomeEntry, MAX_INCOME), setAsidePct: pct };
+}
+
 function cleanList<T extends { id: string }>(raw: unknown, clean: (v: unknown) => T | null, max = MAX_SAVED): T[] {
   if (!Array.isArray(raw)) return [];
   const seen = new Set<string>();
@@ -206,6 +222,7 @@ export function sanitizeState(raw: unknown): ArtistBibleState | null {
     epk: cleanEpk(raw.epk),
     budget: Array.isArray(raw.budget) ? cleanList(raw.budget, cleanBudgetItem, MAX_BUDGET) : createBudget(),
     opsec: cleanOpsec(raw.opsec),
+    income: cleanIncome(raw.income),
   };
 }
 
@@ -435,6 +452,24 @@ export function setBudget(items: BudgetItem[]): void {
   commit({ ...current, budget: items.slice(0, MAX_BUDGET) });
 }
 
+export function addIncome(entry: Partial<IncomeEntry> = {}): string {
+  const e: IncomeEntry = { id: newId(), date: todayISO(), source: 'streaming', release: '', amount: 0, note: '', ...entry };
+  commit({ ...current, income: { ...current.income, entries: [e, ...current.income.entries].slice(0, MAX_INCOME) } });
+  return e.id;
+}
+
+export function updateIncome(id: string, patch: Partial<IncomeEntry>): void {
+  commit({ ...current, income: { ...current.income, entries: current.income.entries.map((e) => (e.id === id ? { ...e, ...patch, id } : e)) } });
+}
+
+export function deleteIncome(id: string): void {
+  commit({ ...current, income: { ...current.income, entries: current.income.entries.filter((e) => e.id !== id) } });
+}
+
+export function setSetAsidePct(pct: number): void {
+  commit({ ...current, income: { ...current.income, setAsidePct: Math.min(60, Math.max(0, Math.round(Number.isFinite(pct) ? pct : 0))) } });
+}
+
 /** Ticks or unticks one item of the Artist OpSec checklist. */
 export function toggleOpsecItem(id: string): void {
   const done = current.opsec.done.includes(id) ? current.opsec.done.filter((x) => x !== id) : [...current.opsec.done, id];
@@ -472,6 +507,10 @@ const actions = {
   deleteShow,
   updateEpk,
   setBudget,
+  addIncome,
+  updateIncome,
+  deleteIncome,
+  setSetAsidePct,
   toggleOpsecItem,
   setOpsecSweep,
   exportBackupJson,
