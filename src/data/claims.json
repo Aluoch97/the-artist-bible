@@ -138,6 +138,14 @@
       "howToCheck": "Read a current explainer from a PRO or a music-licensing organization (ASCAP, BMI or the Copyright Office) on sync and master use licenses. Confirm the two-license split, the royalty explanation and the warning signs still match."
     },
     {
+      "id": "virtual_address_prices",
+      "statement": "The starting prices, plan limits and links for virtual address services and USPS P.O. boxes in src/data/opsec.json (addressOptions) are still right, and USPS Form 1583 still requires two IDs and notarization for virtual mailboxes.",
+      "appliesTo": "guides.artist-opsec",
+      "url": "https://www.usps.com/manage/po-boxes.htm",
+      "automated": false,
+      "howToCheck": "Open each provider's pricing page, compare the lowest plan with addressOptions in opsec.json, and fix any that changed. Confirm the USPS Form 1583 notarization rule on usps.com. Then set humanCheckedOn here. Prices were first copied from a third-party comparison in Dec 2026 and have not been checked on the providers' own sites."
+    },
+    {
       "id": "opsec_links_and_brokers",
       "statement": "The outside links in the Artist OpSec guide and its checklist still work and still do what the guide says: Google Results about you, Google's removal forms, California DROP (one request to every registered data broker in the state), the FTC credit freeze page, Have I Been Pwned, the ICANN lookup, and each people-search site's opt-out page listed in src/data/opsec.json.",
       "appliesTo": "guides.artist-opsec",

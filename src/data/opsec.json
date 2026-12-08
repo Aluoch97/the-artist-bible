@@ -9,6 +9,13 @@
     { "id": "ca_drop", "label": "California DROP (Delete Request and Opt-Out Platform)", "url": "https://consumer.drop.privacy.ca.gov/" },
     { "id": "ftc_credit_freeze", "label": "FTC: credit freezes and fraud alerts", "url": "https://consumer.ftc.gov/articles/what-know-about-credit-freezes-fraud-alerts" }
   ],
+  "addressOptions": [
+    { "id": "physicaladdress", "name": "PhysicalAddress.com", "from": "$7.98 / month", "note": "Lowest entry price. About 30 incoming envelopes and 10 content scans a month. Few U.S. locations.", "url": "https://www.physicaladdress.com/" },
+    { "id": "ipostal1", "name": "iPostal1", "from": "$9.99 / month ($99 / year)", "note": "Big U.S. network, including UPS Stores. About 30 items a month; reading the inside of an envelope costs extra.", "url": "https://ipostal1.com/" },
+    { "id": "anytimemailbox", "name": "Anytime Mailbox", "from": "$9.99 / month", "note": "Thousands of local mail centers. Limits and scan fees depend on the location you pick.", "url": "https://www.anytimemailbox.com/" },
+    { "id": "postscan", "name": "PostScan Mail", "from": "$10 / month ($100 / year)", "note": "About 30 incoming items a month on the starter plan; reading inside an envelope costs extra.", "url": "https://www.postscanmail.com/" },
+    { "id": "usps_po_box", "name": "USPS P.O. Box", "from": "About $5 to $15 / month", "note": "Price depends on your ZIP code and term. No scanning. Its free Street Addressing option lets packages reach the box.", "url": "https://www.usps.com/manage/po-boxes.htm" }
+  ],
   "brokers": [
     { "id": "whitepages", "name": "Whitepages", "domain": "whitepages.com", "optOutUrl": "https://www.whitepages.com/suppression-requests" },
     { "id": "spokeo", "name": "Spokeo", "domain": "spokeo.com", "optOutUrl": "https://www.spokeo.com/optout" },

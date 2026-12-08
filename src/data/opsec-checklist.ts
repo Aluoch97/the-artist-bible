@@ -70,7 +70,7 @@ export const OPSEC_CHECKLIST_ITEMS: OpSecChecklistItem[] = [
     tier: 'address-shield',
     title: 'Set Up a Virtual Business Address',
     summary:
-      'Use a commercial street address (not your apartment) on business licenses, PRO/MLC filings, merch return labels, and CAN-SPAM newsletter footers.',
+      'Use a commercial street address or P.O. box (not your apartment) on domain records, PRO/MLC filings, merch return labels and newsletter footers. The guide compares costs and explains the notary step.',
     impact: 'High',
   },
   {

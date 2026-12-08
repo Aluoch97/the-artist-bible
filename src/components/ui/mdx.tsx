@@ -51,6 +51,29 @@ function OpsecLink({ id, children }: { id: string; children?: ReactNode }) {
   return link ? <ExternalLink href={link.url}>{children ?? link.label}</ExternalLink> : <>{children}</>;
 }
 
+/** Starting prices for virtual addresses and P.O. boxes, from src/data/opsec.json so prices stay out of prose. */
+function AddressOptions() {
+  return (
+    <div className="not-prose my-6 overflow-x-auto rounded-xl border border-border" tabIndex={0} role="region" aria-label="Virtual address options, scrolls sideways">
+      <table className="min-w-[34rem] w-full text-left text-[0.9375rem]">
+        <thead className="bg-surface-2 text-xs font-bold uppercase tracking-wide text-muted">
+          <tr><th scope="col" className="p-3">Option</th><th scope="col" className="p-3">Starting price</th><th scope="col" className="p-3">Good to know</th></tr>
+        </thead>
+        <tbody>
+          {opsecData.addressOptions.map((o) => (
+            <tr key={o.id} className="border-t border-border align-top">
+              <th scope="row" className="p-3 font-semibold"><ExternalLink href={o.url}>{o.name}</ExternalLink></th>
+              <td className="p-3">{o.from}</td>
+              <td className="p-3 text-muted">{o.note}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+      <p className="border-t border-border p-3 text-xs text-muted">Starting prices as of {opsecData.reviewed}. They change, so confirm on the provider&apos;s site.</p>
+    </div>
+  );
+}
+
 function SmartLink({ href = '', children, ...rest }: AnchorHTMLAttributes<HTMLAnchorElement>) {
   if (href.startsWith('/')) return <Link to={href} {...rest}>{children}</Link>;
   return <ExternalLink href={href}>{children}</ExternalLink>;
@@ -75,4 +98,5 @@ export const mdxComponents: MDXComponents = {
   ResourceLink,
   TwoHundredPercent,
   OpsecLink,
+  AddressOptions,
 };
