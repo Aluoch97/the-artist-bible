@@ -218,6 +218,10 @@ a, button { -webkit-tap-highlight-color: transparent; }
 ::selection { background: var(--accent); color: var(--accent-fg); }
 
 /* Keep form controls inside their containers on iPhone Safari. */
+/* Swipe rows: no scrollbar, the next card peeks in instead. */
+.shelf { scrollbar-width: none; }
+.shelf::-webkit-scrollbar { display: none; }
+
 input, select, textarea { max-width: 100%; min-width: 0; }
 input[type='date'] {
   -webkit-appearance: none;

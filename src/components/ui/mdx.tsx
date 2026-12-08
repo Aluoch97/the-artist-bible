@@ -3,10 +3,6 @@ import { Info } from 'lucide-react';
 import type { AnchorHTMLAttributes, ReactNode, TableHTMLAttributes } from 'react';
 import { Link } from 'react-router-dom';
 import { industryData, opsecData } from '../../data';
-import { BrokerOptOutGenerator } from '../tools/BrokerOptOutGenerator';
-import { DistributorCompare } from '../tools/DistributorCompare';
-import { ExifMetadataScrubber } from '../tools/ExifMetadataScrubber';
-import { OpSecReadinessChecklist } from '../tools/OpSecReadinessChecklist';
 import { TwoHundredPercent } from '../tools/TwoHundredPercent';
 import { buttonVariants } from './button';
 import { ExternalLink } from './ExternalLink';
@@ -78,9 +74,5 @@ export const mdxComponents: MDXComponents = {
   Portal,
   ResourceLink,
   TwoHundredPercent,
-  DistributorCompare,
   OpsecLink,
-  ExifMetadataScrubber,
-  BrokerOptOutGenerator,
-  OpSecReadinessChecklist,
 };

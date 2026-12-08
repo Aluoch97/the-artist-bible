@@ -4,6 +4,9 @@ Short version numbers: 1.0, 1.1, 1.2 ... A small change goes up by one step; a b
 The newest version is on top, and it is the number shown in /admin (Account). Write each entry in plain words.
 To release: add a new `## x.y · date` block at the top of this file in the same change. The build picks it up by itself.
 
+## 1.36 · Dec 8, 2026
+**Tools page redo.** Each group is now a swipe row of big cards with a jump bar at the top, instead of one long grid. Every card opens **just the tool**: Photo scrubber, Data broker opt-outs, OpSec checklist and Distributor cost compare now have their own pages, and the guides link to them instead of repeating them. **Shorter, punchier guides:** all ten guides were rewritten to get to the point faster, with the same facts and links.
+
 ## 1.35 · Dec 7, 2026
 New **Search**: tap the magnifying glass at the top of any page to find a guide, tool, red flag or music word. It looks at titles and short descriptions (not the full text of each guide). Choosing a red flag opens the Red flags page already filtered to it.
 

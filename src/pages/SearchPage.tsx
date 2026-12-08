@@ -21,6 +21,10 @@ const EXTRA: Record<string, string> = {
   '/epk': 'epk electronic press kit bio one sheet pitch',
   '/songs': 'catalog registration isrc iswc',
   '/guides/artist-opsec': 'privacy security doxxing data broker exif two factor 2fa password stalker address',
+  '/photo-scrubber': 'exif metadata gps location privacy photo image',
+  '/data-brokers': 'privacy doxxing whitepages spokeo people search opt out address',
+  '/opsec-checklist': 'security privacy two factor 2fa password',
+  '/distributors': 'distrokid tunecore cd baby fees compare cost',
   '/streams': 'spotify per stream payout rate earnings',
 };
 
