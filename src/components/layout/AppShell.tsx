@@ -61,7 +61,7 @@ export function AppShell({ children }: { children: ReactNode }) {
             <Logo size={46} />
             <span className="grid min-w-0 leading-none">
               <span className="truncate font-display text-xl font-bold tracking-tight"><span className="min-[360px]:hidden">Artist Bible</span><span className="hidden min-[360px]:inline">The Artist Bible</span></span>
-              <span className="mt-1 truncate text-[0.6875rem] font-semibold tracking-wide text-muted">Free tools for independent artists</span>
+              <span className="mt-1 hidden truncate text-[0.625rem] font-semibold text-muted min-[360px]:block">Free tools for artists</span>
             </span>
             <span className="sr-only">. Opens info with the version, support and links.</span>
           </button>

@@ -4,6 +4,9 @@ Short version numbers: 1.0, 1.1, 1.2 ... A small change goes up by one step; a b
 The newest version is on top, and it is the number shown in /admin (Account). Write each entry in plain words.
 To release: add a new `## x.y · date` block at the top of this file in the same change. The build picks it up by itself.
 
+## 1.38 · Dec 8, 2026
+The line under the app name at the top now reads "Free tools for artists", so it fits on a phone without being cut off. On the very narrowest screens (under 360px wide) the line is hidden instead.
+
 ## 1.37 · Dec 8, 2026
 **"Tap to update" works again.** On some phones tapping it showed "Response served by service worker has redirections" instead of the app. It now lets the app fetch the new version and then reloads, and the app can open even if its saved copy is missing.
 
