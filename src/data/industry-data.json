@@ -165,6 +165,12 @@
       }
     ]
   },
+  "taxSetAside": {
+    "reviewed": "2026-12",
+    "lowPct": 20,
+    "highPct": 30,
+    "defaultPct": 25
+  },
   "releaseChecks": {
     "coverMinSidePx": 3000
   },

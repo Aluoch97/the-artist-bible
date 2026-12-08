@@ -21,6 +21,7 @@ const EXTRA: Record<string, string> = {
   '/epk': 'epk electronic press kit bio one sheet pitch',
   '/songs': 'catalog registration isrc iswc',
   '/guides/artist-opsec': 'privacy security doxxing data broker exif two factor 2fa password stalker address',
+  '/income': 'income money earnings profit tax taxes set aside revenue payout log',
   '/release-check': 'cover art artwork size 3000 isrc upc ean iswc code barcode artist name spelling metadata',
   '/photo-scrubber': 'exif metadata gps location privacy photo image',
   '/data-brokers': 'privacy doxxing whitepages spokeo people search opt out address',

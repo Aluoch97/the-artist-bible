@@ -47,6 +47,22 @@ export interface ArtistBibleState {
   budget: BudgetItem[];
   /** Artist OpSec checklist (Dec 2026): ticked item ids and the day of the last data-broker sweep. Additive. */
   opsec: OpsecState;
+  /** Money in (Dec 2026): a simple income log and the percent to set aside for taxes. Additive. */
+  income: IncomeState;
+}
+
+export interface IncomeEntry {
+  id: string;
+  date: string; // YYYY-MM-DD
+  source: string;
+  release: string;
+  amount: number;
+  note: string;
+}
+
+export interface IncomeState {
+  entries: IncomeEntry[];
+  setAsidePct: number;
 }
 
 export interface OpsecState {
@@ -177,6 +193,8 @@ export interface IndustryData {
   resources: ResourceLink[];
   /** Format rules used by the Release check tool. */
   releaseChecks: { coverMinSidePx: number };
+  /** Rule-of-thumb range for the tax set-aside estimator (U.S.). */
+  taxSetAside: { reviewed: string; lowPct: number; highPct: number; defaultPct: number };
   streamingRates: {
     reviewed: string; // YYYY-MM
     note: string;
