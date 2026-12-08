@@ -1,7 +1,7 @@
 /* "A new version is ready. Tap to update."
    The page knows which build its own code came from (window.__BUILD_ID__, set in main.tsx) and compares it with /version.json (never kept in a cache). It looks again when the app comes
    back to the screen, when the phone goes back online, and every 5 minutes. If the version has changed, a small bar appears at the bottom;
-   tapping it clears the saved copies of the app on this device and reloads on the new version. Your saved work (songs, releases, drafts)
+   tapping it lets the service worker fetch the new version, then reloads. Your saved work (songs, releases, drafts)
    lives in localStorage and is not touched. Never shown inside a frame or on /admin. Plain text only; nothing from the network is shown. */
 (function () {
   if (window.top !== window) return;
@@ -13,12 +13,26 @@
   }
   function update(btn) {
     btn.disabled = true; btn.textContent = 'Updating…';
-    var steps = [];
-    try { if ('serviceWorker' in navigator) steps.push(navigator.serviceWorker.getRegistrations().then(function (rs) { return Promise.all(rs.map(function (r) { return r.update(); })); })); } catch (e) {}
-    try { if ('caches' in window) steps.push(caches.keys().then(function (ks) { return Promise.all(ks.map(function (k) { return caches.delete(k); })); })); } catch (e) {}
-    Promise.all(steps).catch(function () {}).then(function () {
+    var gone = false;
+    function reload() {
+      if (gone) return; gone = true;
       try { var u = new URL(location.href); u.searchParams.set('r', String(Date.now())); location.replace(u.toString()); } catch (e) { location.reload(); }
-    });
+    }
+    setTimeout(reload, 8000);   // never leave the person stuck on "Updating…"
+    // Do NOT delete the saved copies here. The app's own service worker serves the page from them; with nothing saved it asks the network for
+    // /index.html, which the host answers with a redirect, and a redirected answer to a page load is refused ("Response served by service worker
+    // has redirections"). Instead let the service worker fetch the new version and take over (its own cleanup drops the old copies), then reload.
+    if (!('serviceWorker' in navigator)) { reload(); return; }
+    navigator.serviceWorker.getRegistration().then(function (reg) {
+      if (!reg) { reload(); return; }
+      return reg.update().then(function () {
+        var w = reg.installing || reg.waiting;
+        if (!w) { reload(); return; }
+        if (w.state === 'activated') { reload(); return; }
+        w.addEventListener('statechange', function () { if (w.state === 'activated') reload(); });
+        try { if (reg.waiting) reg.waiting.postMessage({ type: 'SKIP_WAITING' }); } catch (e) {}
+      });
+    }).catch(reload);
   }
   function show() {
     if (shown) return; shown = true;
