@@ -22,9 +22,10 @@ export function ReleaseBudget() {
   const { state, setBudget } = useLocalProgress();
   const items = state.budget;
   const total = items.reduce((a, i) => a + i.amount, 0);
+  const names = [...new Set([state.activeRelease?.title, ...state.savedReleases.map((r) => r.title), ...state.catalog.map((c) => c.title)].map((t) => (t ?? '').trim()).filter(Boolean))];
   const { platforms } = industryData.streamingRates;
 
-  const update = (id: string, patch: Partial<{ label: string; amount: number }>) => setBudget(items.map((i) => (i.id === id ? { ...i, ...patch } : i)));
+  const update = (id: string, patch: Partial<{ label: string; amount: number; release: string }>) => setBudget(items.map((i) => (i.id === id ? { ...i, ...patch } : i)));
 
   return (
     <section>
@@ -32,14 +33,16 @@ export function ReleaseBudget() {
       <ToolHeader title="Release budget" description="Add up what a release will cost and see how many streams it takes to earn it back. Saved on your device." />
 
       <StepHeading n={1} title="What will it cost?" hint="Leave a line blank if it doesn't apply." />
+      <datalist id="budget-releases">{names.map((n) => <option key={n} value={n} />)}</datalist>
       <ul className="space-y-3">
         {items.map((i) => (
-          <li key={i.id} className="flex items-end gap-2">
+          <li key={i.id} className="flex flex-wrap items-end gap-2">
             <Field label="Item" value={i.label} maxLength={80} onChange={(e) => update(i.id, { label: e.target.value })} className="flex-[3]" />
             <Field label="Cost ($)" inputMode="decimal" placeholder="0" value={i.amount ? String(i.amount) : ''} onChange={(e) => update(i.id, { amount: num(e.target.value) })} className="flex-[2]" />
             <Button variant="ghost" size="icon" className="shrink-0" aria-label={`Remove ${i.label || 'item'}`} onClick={() => setBudget(items.filter((x) => x.id !== i.id))}>
               <Trash2 className="h-5 w-5" aria-hidden="true" />
             </Button>
+            <Field label="For which release or song? (optional)" hint="Use the same name as in your Income log to see profit per release." list="budget-releases" value={i.release ?? ''} maxLength={80} onChange={(e) => update(i.id, { release: e.target.value })} className="basis-full" />
           </li>
         ))}
       </ul>

@@ -175,7 +175,7 @@ function cleanEpk(v: unknown): EpkDraft {
 function cleanBudgetItem(v: unknown): BudgetItem | null {
   if (!isObject(v)) return null;
   const n = typeof v.amount === 'number' && Number.isFinite(v.amount) ? Math.min(10_000_000, Math.max(0, Math.round(v.amount * 100) / 100)) : 0;
-  return { id: str(v.id) || newId(), label: str(v.label, 80), amount: n };
+  return { id: str(v.id) || newId(), label: str(v.label, 80), amount: n, release: str(v.release, 80) };
 }
 
 function cleanIncomeEntry(v: unknown): IncomeEntry | null {
