@@ -1,11 +1,12 @@
 import { BookOpen, CalendarCheck, CircleDollarSign, Download, Save, Search, Settings, Home, Wrench } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
-import { useState, type ReactNode } from 'react';
+import { useEffect, useState, type ReactNode } from 'react';
 import { GlossaryDialog } from '../ui/Term';
 import { Link, useLocation } from 'react-router-dom';
 import { usePwaInstall } from '../../hooks/usePwaInstall';
 import { cn } from '../../lib/utils';
 import { BackupModal } from './BackupModal';
+import { useBackupOpenRequests } from '../../lib/backupReminder';
 import { SettingsDialog } from './SettingsDialog';
 import { openSettings } from '../../lib/settingsDialog';
 import { AboutDialog } from './AboutDialog';
@@ -25,7 +26,7 @@ const TABS: Tab[] = [
   { to: '/release', label: 'Release', icon: CalendarCheck },
   { to: '/audit', label: 'Get Paid', icon: CircleDollarSign },
   { to: '/', label: 'Home', icon: Home, home: true },
-  { to: '/tools', label: 'Tools', icon: Wrench, also: ['/split-sheet', '/streams', '/songs', '/shows', '/epk', '/budget', '/contract', '/photo-scrubber', '/data-brokers', '/opsec-checklist', '/distributors'] },
+  { to: '/tools', label: 'Tools', icon: Wrench, also: ['/split-sheet', '/streams', '/songs', '/shows', '/epk', '/budget', '/contract', '/photo-scrubber', '/data-brokers', '/opsec-checklist', '/distributors', '/release-check'] },
   { to: '/guides', label: 'Learn', icon: BookOpen, also: ['/red-flags', '/words'] },
 ];
 
@@ -44,6 +45,8 @@ export function Logo({ size = 36 }: { size?: number }) {
 
 export function AppShell({ children }: { children: ReactNode }) {
   const [backupOpen, setBackupOpen] = useState(false);
+  const backupRequests = useBackupOpenRequests();
+  useEffect(() => { if (backupRequests > 0) setBackupOpen(true); }, [backupRequests]);
   const { canInstall, install } = usePwaInstall();
   const { pathname } = useLocation();
   const path = pathname.replace(/\/$/, '') || '/';

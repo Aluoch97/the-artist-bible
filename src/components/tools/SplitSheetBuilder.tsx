@@ -1,5 +1,6 @@
 import { AlertCircle, Check, CheckCircle2, ChevronDown, ClipboardCopy, FileDown, Link2, Plus, Scale, Trash2 } from 'lucide-react';
 import { useEffect, useState } from 'react';
+import { Link } from 'react-router-dom';
 import { createCollaborator, useLocalProgress } from '../../hooks/useLocalProgress';
 import { copyText } from '../../lib/clipboard';
 import { formatISOForDisplay } from '../../lib/dates';
@@ -92,7 +93,7 @@ function StackedBar({ rows, keyName, label }: { rows: Collaborator[]; keyName: '
 }
 
 export function SplitSheetBuilder() {
-  const { state, updateSplitSheet, startNewSplitSheet, openSplitSheet, deleteSavedSplitSheet } = useLocalProgress();
+  const { state, updateSplitSheet, startNewSplitSheet, openSplitSheet, deleteSavedSplitSheet, addSong, updateSong } = useLocalProgress();
   const draft = state.splitSheetDraft;
   const saved = state.savedSplitSheets;
   const songLabel = (d: { songTitle: string }) => d.songTitle.trim() || 'Untitled song';
@@ -112,6 +113,12 @@ export function SplitSheetBuilder() {
   const [linkMsg, setLinkMsg] = useState('');
   const sumNow = draftSum(draft);
   const answered = rows.filter((c) => c.confirm);
+  const songTitle = draft.songTitle.trim();
+  const inCatalog = songTitle ? state.catalog.find((s) => s.title.trim().toLowerCase() === songTitle.toLowerCase()) : undefined;
+  const addToSongs = () => {
+    if (inCatalog) updateSong(inCatalog.id, { splits: true });
+    else addSong({ title: songTitle, splits: true });
+  };
 
   const patchRow = (id: string, patch: Partial<Collaborator>) =>
     updateSplitSheet((d) => ({ ...d, collaborators: d.collaborators.map((c) => (c.id === id ? { ...c, ...patch } : c)) }));
@@ -339,6 +346,23 @@ export function SplitSheetBuilder() {
           {pdfError && <span className="text-bad">{pdfError}</span>}
           {linkMsg && <span className="text-accent">{linkMsg}</span>}
         </p>
+        {songTitle && canExport && (
+          <div className="mt-4 rounded-2xl border border-border bg-surface-2 p-3 text-[0.9375rem]">
+            {inCatalog?.splits ? (
+              <p className="flex items-start gap-2">
+                <Check className="mt-0.5 h-5 w-5 shrink-0 text-good" aria-hidden="true" />
+                <span>&quot;{songTitle}&quot; is in My songs with splits ticked. <Link to="/songs" className="font-semibold underline underline-offset-4">Track its registrations</Link></span>
+              </p>
+            ) : (
+              <>
+                <p className="text-muted">Once everyone has agreed, add this song to My songs to track its sign-ups.</p>
+                <Button size="sm" className="mt-2" onClick={addToSongs}>
+                  <Plus className="h-4 w-4" aria-hidden="true" /> Add to My songs (splits signed)
+                </Button>
+              </>
+            )}
+          </div>
+        )}
         {answered.length > 0 && <p className="mt-2 text-sm font-semibold" data-testid="split-tally">Answers so far: {answered.filter((c) => c.confirm?.answer === 'agree' && c.confirm.sum === sumNow).length} of {rows.length} agreed.</p>}
         <Button variant="ghost" size="sm" className="mt-3" onClick={startNewSplitSheet}>
           <Plus className="h-4 w-4" aria-hidden="true" /> Start another song

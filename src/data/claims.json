@@ -144,6 +144,13 @@
       "url": "https://www.usps.com/manage/po-boxes.htm",
       "automated": false,
       "howToCheck": "Open each provider's pricing page, compare the lowest plan with addressOptions in opsec.json, and fix any that changed. Confirm the USPS Form 1583 notarization rule on usps.com. Then set humanCheckedOn here. Prices were first copied from a third-party comparison in Dec 2026 and have not been checked on the providers' own sites."
+
+      "id": "cover_art_spec",
+      "statement": "Streaming services still ask for square cover art of at least 3000 x 3000 pixels as a JPEG or PNG, and ISRC, UPC and ISWC codes still use the formats the Release check tool tests.",
+      "appliesTo": "industry-data.releaseChecks",
+      "url": "https://support.distrokid.com/hc/en-us/articles/360013648113",
+      "automated": false,
+      "howToCheck": "Open your distributor's cover art requirements page and a DSP's artwork guide. Confirm the minimum size and file types still match releaseChecks.coverMinSidePx in industry-data.json and the tool's wording. Then set humanCheckedOn here."
     },
     {
       "id": "opsec_links_and_brokers",

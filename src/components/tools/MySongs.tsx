@@ -89,6 +89,11 @@ export function MySongs() {
                       </Button>
                     </div>
 
+                    <p className="mt-2 flex flex-wrap gap-x-5 text-[0.9375rem] font-semibold">
+                      <Link to={`/release${s.title.trim() ? `?title=${encodeURIComponent(s.title.trim())}` : ''}`} className="inline-block min-h-11 py-2.5 text-fg underline underline-offset-4">Plan its release</Link>
+                      {!s.splits && <Link to="/split-sheet" className="inline-block min-h-11 py-2.5 text-fg underline underline-offset-4">Make its split sheet</Link>}
+                    </p>
+
                     <fieldset className="mt-3">
                       <legend className="mb-2 text-sm font-bold">Set up <span className="font-normal text-muted">({n} of {CHECKS.length})</span></legend>
                       <div className="flex flex-wrap gap-2">

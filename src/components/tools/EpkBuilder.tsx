@@ -40,6 +40,8 @@ export function EpkBuilder() {
   const [busy, setBusy] = useState(false);
   const [err, setErr] = useState('');
   const [copied, setCopied] = useState<'' | 'kit' | 'pitch'>('');
+  const missingSongs = state.catalog.map((s) => s.title.trim()).filter((t) => t && !e.topTracks.toLowerCase().includes(t.toLowerCase()));
+  const addSongs = () => updateEpk({ topTracks: [e.topTracks.trim(), ...missingSongs].filter(Boolean).join('\n').slice(0, 2000) });
   const set = (k: keyof EpkDraft) => (ev: { target: { value: string } }) => updateEpk({ [k]: ev.target.value });
   const pitch = pitchText(e);
 
@@ -60,7 +62,14 @@ export function EpkBuilder() {
         <Field label="Genre" value={e.genre} maxLength={120} onChange={set('genre')} />
         <Field label="Where you're from" value={e.location} maxLength={120} onChange={set('location')} className="sm:col-span-2" />
         <TextArea label="Short bio" hint="Three or four sentences. Who you are and what you sound like." value={e.bio} maxLength={2000} onChange={set('bio')} className="sm:col-span-2" />
-        <TextArea label="Best songs" hint="One per line. Add a link after the title if you like." value={e.topTracks} maxLength={2000} onChange={set('topTracks')} className="sm:col-span-2" />
+        <div className="sm:col-span-2">
+          <TextArea label="Best songs" hint="One per line. Add a link after the title if you like." value={e.topTracks} maxLength={2000} onChange={set('topTracks')} />
+          {missingSongs.length > 0 && (
+            <Button size="sm" className="mt-2" onClick={addSongs}>
+              Add {missingSongs.length === 1 ? '1 song' : `${missingSongs.length} songs`} from My songs
+            </Button>
+          )}
+        </div>
         <Field label="Website" value={e.website} maxLength={300} onChange={set('website')} />
         <Field label="Spotify link" value={e.spotify} maxLength={300} onChange={set('spotify')} />
         <Field label="Instagram" value={e.instagram} maxLength={300} onChange={set('instagram')} />
