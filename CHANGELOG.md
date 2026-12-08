@@ -7,8 +7,10 @@ To release: add a new `## x.y · date` block at the top of this file in the same
 ## 1.45 · Dec 8, 2026
 The Artist OpSec guide now explains **why a virtual address is worth it**: a comparison of low-cost virtual mailboxes and P.O. boxes with starting prices, the notarized USPS Form 1583 step, and the catch that some state filings reject mailbox addresses. It also suggests email aliases (Hide My Email, SimpleLogin) for everyday sign-ups.
 
+## 1.44 · Dec 8, 2026
 Once you've saved real work, Home now reminds you to download a backup (never backed up, or 30+ days ago), with a one-tap "Back up now" and "Remind me next week". The date of your last backup is saved on your device only.
 
+## 1.43 · Dec 8, 2026
 The app now counts visits anonymously with Cloudflare Web Analytics (no cookies, nothing saved on your device, no profile of you). The Privacy page and About box say so. Nothing you type in the tools is included.
 
 ## 1.42 · Dec 8, 2026
