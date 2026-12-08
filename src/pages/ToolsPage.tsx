@@ -1,4 +1,4 @@
-import { ArrowUpRight, Calculator, FileSearch, FileSignature, ImageOff, ListChecks, Mic2, Music, Newspaper, PiggyBank, UserX, Wallet } from 'lucide-react';
+import { ArrowUpRight, Calculator, ClipboardCheck, FileSearch, FileSignature, ImageOff, ListChecks, Mic2, Music, Newspaper, PiggyBank, UserX, Wallet } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { useLocalProgress } from '../hooks/useLocalProgress';
@@ -45,7 +45,15 @@ const GROUPS: ToolGroup[] = [
       { to: '/photo-scrubber', title: 'Photo scrubber', description: 'Strip GPS and camera tags from a photo before you share it.', icon: ImageOff, gradient: 'green', chip: 'Stays on your device' },
       { to: '/data-brokers', title: 'Data broker opt-outs', description: 'Build the links to get your address off people-search sites.', icon: UserX, gradient: 'sun', chip: 'Free' },
       { to: '/opsec-checklist', title: 'OpSec checklist', description: 'Lock down your accounts, address and search results.', icon: ListChecks, gradient: 'orange', chip: 'Checklist' },
-      { to: '/distributors', title: 'Distributor cost compare', description: 'What different distributors really cost over a few years.', icon: Wallet, gradient: 'sky', chip: 'Compare' },
+    ],
+  },
+  {
+    id: 'upload',
+    title: 'Before you upload',
+    blurb: 'Catch mistakes before they cost you.',
+    tools: [
+      { to: '/release-check', title: 'Release check', description: 'Check your cover art, ISRC or UPC codes and artist name spelling.', icon: ClipboardCheck, gradient: 'sky', chip: 'Stays on your device' },
+      { to: '/distributors', title: 'Distributor cost compare', description: 'What different distributors really cost over a few years.', icon: Wallet, gradient: 'lilac', chip: 'Compare' },
     ],
   },
   {

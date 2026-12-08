@@ -21,6 +21,7 @@ const TermsPage = lazy(() => import('./pages/TermsPage').then((m) => ({ default:
 const AdminPage = lazy(() => import('./pages/AdminPage').then((m) => ({ default: m.AdminPage })));
 const ToolsPage = lazy(() => import('./pages/ToolsPage').then((m) => ({ default: m.ToolsPage })));
 const ContractPage = lazy(() => import('./pages/ContractPage').then((m) => ({ default: m.ContractPage })));
+const ReleaseCheckPage = lazy(() => import('./components/tools/ReleaseCheck').then((m) => ({ default: m.ReleaseCheck })));
 const PhotoScrubberPage = lazy(() => import('./pages/ToolPages').then((m) => ({ default: m.PhotoScrubberPage })));
 const BrokerSweepPage = lazy(() => import('./pages/ToolPages').then((m) => ({ default: m.BrokerSweepPage })));
 const OpsecChecklistPage = lazy(() => import('./pages/ToolPages').then((m) => ({ default: m.OpsecChecklistPage })));
@@ -66,6 +67,7 @@ export default function App() {
         <Route path="/admin" element={<AdminPage />} />
         <Route path="/tools" element={<ToolsPage />} />
         <Route path="/search" element={<SearchPage />} />
+        <Route path="/release-check" element={<ReleaseCheckPage />} />
         <Route path="/photo-scrubber" element={<PhotoScrubberPage />} />
         <Route path="/data-brokers" element={<BrokerSweepPage />} />
         <Route path="/opsec-checklist" element={<OpsecChecklistPage />} />
