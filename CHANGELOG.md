@@ -4,6 +4,9 @@ Short version numbers: 1.0, 1.1, 1.2 ... A small change goes up by one step; a b
 The newest version is on top, and it is the number shown in /admin (Account). Write each entry in plain words.
 To release: add a new `## x.y · date` block at the top of this file in the same change. The build picks it up by itself.
 
+## 1.42 · Dec 8, 2026
+New tool on the Tools page: **Release check**, in a new group called "Before you upload". It checks your cover art (square, at least 3000 x 3000 pixels, JPEG or PNG), tells you whether an ISRC, UPC or ISWC code is written correctly, and compares the spelling of your artist name across places. Everything happens in your browser and nothing is uploaded. Distributor cost compare moved into the same group.
+
 ## 1.41 · Dec 8, 2026
 The tools now talk to each other, so you type things once.
 - **Split sheet:** once the shares add up, **Add to My songs** puts the song in your list with "Splits signed" ticked.

@@ -303,6 +303,9 @@ When Nick says "nucheck" (or "full check"), run ALL of these and report each as 
 4. **Professional pass**: consistent spelling, wording and spacing; no placeholder or test text; icons, favicons and share previews right; nothing unfinished next to Nick's other apps.
 5. **Redundancy check**: a feature, text or idea lives in ONE place and everything else links to it. Look for duplicate screens, settings, buttons, copy and code paths, and two ways to do the same thing.
 
+## Release check (added Dec 2026)
+* `/release-check` (`src/components/tools/ReleaseCheck.tsx`, logic in `src/lib/releaseCheck.ts`, tests in `tests/releaseCheck.test.mjs`) lives under Tools > Before you upload. All on-device: cover art size/shape/type, ISRC/UPC/EAN/ISWC format and check digits, artist-name spelling. The minimum cover size is `releaseChecks.coverMinSidePx` in `industry-data.json`; the human-only claim `cover_art_spec` covers it. It checks format only, never whether a code was issued to the artist.
+
 ## Artist OpSec chapter (added Dec 2026)
 * Guide `src/content/09-artist-opsec.mdx` (the Red flag glossary is now chapter 10) links to three tools that live on their own pages: `/photo-scrubber` (`ExifMetadataScrubber`), `/data-brokers` (`BrokerOptOutGenerator`) and `/opsec-checklist` (`OpSecReadinessChecklist`), listed under Tools > Protect yourself. `/distributors` is the Distributor cost compare.
 * Outside links and broker opt-out pages live in `src/data/opsec.json` (not `industry-data.json`): many sit behind sign-ins or block bots, so the weekly link audit would fail on them. They are covered by the human-only claim `opsec_links_and_brokers`. Checklist items are in `src/data/opsec-checklist.ts` and reference links by id.
