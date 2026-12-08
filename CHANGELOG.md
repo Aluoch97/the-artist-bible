@@ -7,6 +7,9 @@ To release: add a new `## x.y · date` block at the top of this file in the same
 ## 1.39 · Dec 8, 2026
 The Home screen now tells you **what to do next**. It looks at what you've saved (your release steps, shows you haven't reported, songs missing a sign-up, your royalty sign-ups, split sheet and OpSec checklist) and puts the most important one at the top, with up to two more underneath. Nothing leaves your device.
 
+## 1.38 · Dec 8, 2026
+The line under the app name at the top now reads "Free tools for artists", so it fits on a phone without being cut off. On the very narrowest screens (under 360px wide) the line is hidden instead.
+
 ## 1.37 · Dec 8, 2026
 **"Tap to update" works again.** On some phones tapping it showed "Response served by service worker has redirections" instead of the app. It now lets the app fetch the new version and then reloads, and the app can open even if its saved copy is missing.
 
