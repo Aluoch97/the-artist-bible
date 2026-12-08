@@ -1,9 +1,10 @@
 import { Plus, Trash2 } from 'lucide-react';
 import { useId } from 'react';
+import { Link } from 'react-router-dom';
 import { industryData } from '../../data';
 import { useLocalProgress } from '../../hooks/useLocalProgress';
 import { formatISOForDisplay } from '../../lib/dates';
-import { INCOME_SOURCES, summarizeIncome } from '../../lib/income';
+import { INCOME_SOURCES, profitByRelease, summarizeIncome } from '../../lib/income';
 import { cn } from '../../lib/utils';
 import type { IncomeEntry } from '../../types/bible';
 import { BackToTools } from '../ui/BackToTools';
@@ -61,6 +62,8 @@ export function IncomeLog() {
   const costs = state.budget.reduce((a, i) => a + i.amount, 0);
   const s = summarizeIncome(entries, costs, setAsidePct);
   const tax = industryData.taxSetAside;
+  const perRelease = profitByRelease(entries, state.budget).filter((r) => r.release !== '' || entries.length > 0);
+  const named = perRelease.filter((r) => r.release !== '');
   const names = [...new Set([state.activeRelease?.title, ...state.savedReleases.map((r) => r.title), ...state.catalog.map((c) => c.title)].map((t) => (t ?? '').trim()).filter(Boolean))];
 
   return (
@@ -96,17 +99,20 @@ export function IncomeLog() {
             ))}
           </ul>
         )}
-        {s.byRelease.some((r) => r.release) && (
+        {named.length > 0 && (
           <>
-            <p className="mt-4 text-sm font-bold text-muted">By release or song</p>
+            <p className="mt-4 text-sm font-bold text-muted">Profit by release or song</p>
             <ul className="divide-y divide-border text-[0.9375rem]">
-              {s.byRelease.filter((r) => r.release).map((r) => (
-                <li key={r.release} className="flex justify-between gap-3 py-2"><span className="min-w-0 break-words">{r.release}</span><span className="font-bold tabular-nums">{money(r.amount)}</span></li>
+              {named.map((r) => (
+                <li key={r.release} className="py-2">
+                  <div className="flex justify-between gap-3"><span className="min-w-0 break-words font-semibold">{r.release}</span><span className={cn('font-bold tabular-nums', r.net < 0 ? 'text-bad' : 'text-good')}>{money(r.net)}</span></div>
+                  <p className="text-xs text-muted">{money(r.income)} in, {money(r.costs)} costs</p>
+                </li>
               ))}
             </ul>
+            <p className="mt-2 text-xs text-muted">Costs count toward a release when you name it on the <Link to="/budget" className="font-semibold text-fg underline underline-offset-4">Release budget</Link>. Costs with no name stay in the overall total only.</p>
           </>
         )}
-        <p className="mt-3 text-xs text-muted">Release costs are one total for everything in your budget, so profit here is overall, not per release.</p>
       </Card>
 
       <StepHeading n={3} title="Set some aside for taxes" hint="Nobody takes tax out of streaming or gig money for you." />
