@@ -7,6 +7,12 @@ To release: add a new `## x.y · date` block at the top of this file in the same
 ## 1.42 · Dec 8, 2026
 New tool on the Tools page: **Release check**, in a new group called "Before you upload". It checks your cover art (square, at least 3000 x 3000 pixels, JPEG or PNG), tells you whether an ISRC, UPC or ISWC code is written correctly, and compares the spelling of your artist name across places. Everything happens in your browser and nothing is uploaded. Distributor cost compare moved into the same group.
 
+## 1.41 · Dec 8, 2026
+The tools now talk to each other, so you type things once.
+- **Split sheet:** once the shares add up, **Add to My songs** puts the song in your list with "Splits signed" ticked.
+- **My songs:** each song has a **Plan its release** link (it fills in the title) and, if there's no split sheet yet, **Make its split sheet**.
+- **Press kit:** **Add songs from My songs** fills in your best songs for you.
+
 ## 1.40 · Dec 8, 2026
 On the Tools page, each group's short description (for example "So no money goes unclaimed.") now sits right under its heading instead of off to the side.
 
