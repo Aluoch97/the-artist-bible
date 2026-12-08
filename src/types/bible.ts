@@ -71,9 +71,19 @@ export interface DataBroker {
   optOutUrl: string;
 }
 
+/** A mailbox or virtual address service, with a starting price. Prices are third-party and change. */
+export interface AddressOption {
+  id: string;
+  name: string;
+  from: string;
+  note: string;
+  url: string;
+}
+
 export interface OpsecData {
   reviewed: string; // YYYY-MM
   links: OpsecLink[];
+  addressOptions: AddressOption[];
   brokers: DataBroker[];
 }
 
