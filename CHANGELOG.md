@@ -10,6 +10,9 @@ New visitors now see **three quick questions** on Home (is your music out, do yo
 ## 1.47 · Dec 8, 2026
 New tool on the Tools page: **Income**. Log each payment (distributor payout, royalties, show pay, merch, licensing), see your profit after the release costs from your Release budget, and use a slider to see how much to set aside for taxes. It's a rough planning number, not tax advice, and U.S.-only. Everything stays on your device and is included in your backup.
 
+## 1.46 · Dec 8, 2026
+**Fix for the "Something went wrong on this screen" message on guides.** When a screen's files can't load (usually an out-of-date saved copy on your phone), the app now clears its old saved copies and reloads itself once, and the **Reload** button does the same. Your saved work is not touched. The message also shows a short technical detail so problems are easier to trace.
+
 ## 1.45 · Dec 8, 2026
 The Artist OpSec guide now explains **why a virtual address is worth it**: a comparison of low-cost virtual mailboxes and P.O. boxes with starting prices, the notarized USPS Form 1583 step, and the catch that some state filings reject mailbox addresses. It also suggests email aliases (Hide My Email, SimpleLogin) for everyday sign-ups.
 
