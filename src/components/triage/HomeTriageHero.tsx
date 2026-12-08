@@ -1,5 +1,6 @@
 import { ArrowUpRight, BookOpen, Download, CalendarCheck, ChevronRight, CircleDollarSign, FileSignature, ShieldAlert, Wrench } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
+import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { OPSEC_CHECKLIST_ITEMS } from '../../data/opsec-checklist';
 import { useLocalProgress } from '../../hooks/useLocalProgress';
@@ -92,6 +93,7 @@ export function HomeTriageHero() {
   const answered = state.profile.released !== '' || state.profile.collabs !== '' || state.profile.live !== '';
   const started = answered || Boolean(release) || done > 0 || hasDraftStarted(draft) || state.catalog.length > 0 || state.shows.length > 0;
   const [first, ...others] = started ? steps : [];
+  const [retaking, setRetaking] = useState(false);
   const memo = useBackupMemo();
   const hasWork = started || state.budget.length > 0;
   const showBackup = backupDue(hasWork, memo, today);
@@ -149,6 +151,12 @@ export function HomeTriageHero() {
         </section>
       )}
 
+      {answered && !retaking && (
+        <p className="-mt-3 mb-5 text-sm">
+          <button type="button" onClick={() => setRetaking(true)} className="min-h-11 cursor-pointer font-semibold text-muted underline underline-offset-4 hover:text-fg">Change my answers</button>
+        </p>
+      )}
+
       {showBackup && (
         <section aria-labelledby="backup-nudge" className="mb-6 rounded-3xl border border-border bg-surface p-4 backdrop-blur-sm">
           <h2 id="backup-nudge" className="text-sm font-bold text-accent">Save a backup</h2>
@@ -162,7 +170,7 @@ export function HomeTriageHero() {
         </section>
       )}
 
-      {!started && !state.profile.dismissed && <StartQuiz />}
+      {((!started && !state.profile.dismissed) || retaking) && <StartQuiz onDone={() => setRetaking(false)} />}
 
       {!started && (
         <Link to="/guides/start-here" className="mb-4 flex items-center justify-between gap-3 rounded-3xl border border-accent/50 bg-accent/10 p-4 backdrop-blur-sm transition-colors hover:bg-accent/15">

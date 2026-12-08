@@ -27,3 +27,16 @@ test('percent is capped and bad numbers are safe', () => {
   assert.equal(summarizeIncome(lines, NaN, NaN).setAside, 0);
   assert.equal(summarizeIncome([], 0, 25).total, 0);
 });
+
+import { profitByRelease } from '../src/lib/income.ts';
+test('profit by release matches names ignoring case and keeps unassigned costs apart', () => {
+  const r = profitByRelease(
+    [{ release: 'Nova', amount: 300 }, { release: ' nova ', amount: 100 }, { release: '', amount: 50 }],
+    [{ release: 'NOVA', amount: 150 }, { amount: 40 }, { release: 'Other', amount: 10 }],
+  );
+  const nova = r.find((x) => x.release === 'Nova');
+  assert.deepEqual([nova.income, nova.costs, nova.net], [400, 150, 250]);
+  assert.equal(r.find((x) => x.release === 'Other').net, -10);
+  assert.equal(r.at(-1).release, '');
+  assert.equal(r.at(-1).costs, 40);
+});

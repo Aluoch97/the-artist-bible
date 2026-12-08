@@ -159,6 +159,8 @@ export interface BudgetItem {
   id: string;
   label: string;
   amount: number;
+  /** Optional release or song this cost belongs to (matches the name used in the Income log). Additive. */
+  release?: string;
 }
 
 /* ---------- Volatile industry data (src/data/industry-data.json) ---------- */
