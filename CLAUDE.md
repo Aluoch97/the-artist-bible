@@ -303,6 +303,9 @@ When Nick says "nucheck" (or "full check"), run ALL of these and report each as 
 4. **Professional pass**: consistent spelling, wording and spacing; no placeholder or test text; icons, favicons and share previews right; nothing unfinished next to Nick's other apps.
 5. **Redundancy check**: a feature, text or idea lives in ONE place and everything else links to it. Look for duplicate screens, settings, buttons, copy and code paths, and two ways to do the same thing.
 
+## Backup reminder (added Dec 2026)
+* `src/lib/backupDue.ts` (pure, tested) + `backupReminder.ts`: Home shows a "Save a backup" card when the person has work saved and has never backed up or last did 30+ days ago; "Remind me next week" snoozes 7 days. Last-backup date and snooze live in their own key `artist_bible_backup_v1` (device only, not part of the backup file). `exportBackupJson` records it.
+
 ## Analytics (added Dec 2026, owner decision)
 * Cookieless visit counting with **Cloudflare Web Analytics** only. The CSP in `public/_headers` allows `static.cloudflareinsights.com` (script) and `cloudflareinsights.com` (connect). No token is in the code: switch it on in the Cloudflare dashboard (Pages project > Metrics > Web Analytics > Enable), which injects the beacon. The promise is "no accounts, no ads, no cookies"; do not claim "no tracking" or "no third-party scripts". Never add events or anything that records what a visitor typed.
 

@@ -13,6 +13,7 @@ import type {
 } from '../types/bible';
 import { newId } from '../lib/utils';
 import { todayISO } from '../lib/dates';
+import { noteBackupDone } from '../lib/backupReminder';
 
 export type { ArtistBibleState, Collaborator, SavedRelease } from '../types/bible';
 
@@ -277,6 +278,7 @@ export function exportBackupJson(): string {
   a.click();
   a.remove();
   setTimeout(() => URL.revokeObjectURL(url), 1000);
+  noteBackupDone();
   return json;
 }
 

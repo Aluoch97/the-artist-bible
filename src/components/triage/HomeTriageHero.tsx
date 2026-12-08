@@ -1,9 +1,11 @@
-import { ArrowUpRight, BookOpen, CalendarCheck, ChevronRight, CircleDollarSign, FileSignature, ShieldAlert, Wrench } from 'lucide-react';
+import { ArrowUpRight, BookOpen, Download, CalendarCheck, ChevronRight, CircleDollarSign, FileSignature, ShieldAlert, Wrench } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { OPSEC_CHECKLIST_ITEMS } from '../../data/opsec-checklist';
 import { useLocalProgress } from '../../hooks/useLocalProgress';
 import { todayISO } from '../../lib/dates';
+import { backupDue } from '../../lib/backupDue';
+import { requestBackupDialog, snoozeBackupReminder, useBackupMemo } from '../../lib/backupReminder';
 import { nextMilestone, planRelease } from '../../lib/release';
 import { nextSteps } from '../../lib/nextStep';
 import { splitStatus } from '../../lib/splitSheet';
@@ -85,6 +87,9 @@ export function HomeTriageHero() {
   });
   const started = Boolean(release) || done > 0 || hasDraftStarted(draft) || state.catalog.length > 0 || state.shows.length > 0;
   const [first, ...others] = started ? steps : [];
+  const memo = useBackupMemo();
+  const hasWork = started || state.budget.length > 0;
+  const showBackup = backupDue(hasWork, memo, today);
   const hasDraft = draft.songTitle.trim() !== '' || draft.collaborators.length > 1;
 
   return (
@@ -136,6 +141,19 @@ export function HomeTriageHero() {
               ))}
             </ul>
           )}
+        </section>
+      )}
+
+      {showBackup && (
+        <section aria-labelledby="backup-nudge" className="mb-6 rounded-3xl border border-border bg-surface p-4 backdrop-blur-sm">
+          <h2 id="backup-nudge" className="text-sm font-bold text-accent">Save a backup</h2>
+          <p className="mt-1 text-[0.9375rem]">Your work lives only in this browser. {memo.lastBackup ? 'It has been a while since your last backup.' : 'You haven\'t saved a backup yet.'} It takes one tap.</p>
+          <div className="mt-3 flex flex-wrap gap-2">
+            <button type="button" onClick={requestBackupDialog} className="inline-flex h-11 cursor-pointer items-center gap-2 rounded-full bg-accent px-4 text-sm font-bold text-accent-fg hover:brightness-110">
+              <Download className="h-4 w-4" aria-hidden="true" /> Back up now
+            </button>
+            <button type="button" onClick={snoozeBackupReminder} className="inline-flex h-11 cursor-pointer items-center rounded-full border border-border px-4 text-sm font-semibold hover:border-accent">Remind me next week</button>
+          </div>
         </section>
       )}
 
