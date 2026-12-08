@@ -22,6 +22,7 @@ const STATIC: Record<string, Meta> = {
   '/songs': { title: 'My songs', description: 'Keep track of where each of your songs is registered: splits, your PRO, The MLC and SoundExchange. Saved on your device.' },
   '/shows': { title: 'Live show log', description: 'Log your shows and copy the setlist to report for live performance royalties through BMI Live or ASCAP OnStage.' },
   '/epk': { title: 'Press kit and pitch', description: 'Build a one-page press kit PDF and write a short playlist pitch. Saved on your device.' },
+  '/income': { title: 'Income', description: 'Log the money you earn, see your profit after release costs, and estimate how much to set aside for taxes. Saved on your device.' },
   '/budget': { title: 'Release budget', description: 'Add up what a release costs and see roughly how many streams it takes to earn it back.' },
   '/search': { title: 'Search', description: 'Search the guides, tools, red flags and music words.', noindex: true },
   '/release-check': { title: 'Release check', description: 'Check your cover art size, ISRC or UPC codes and artist name spelling before you upload. Works in your browser; nothing is uploaded.' },

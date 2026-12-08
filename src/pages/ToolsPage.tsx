@@ -1,4 +1,4 @@
-import { ArrowUpRight, Calculator, ClipboardCheck, FileSearch, FileSignature, ImageOff, ListChecks, Mic2, Music, Newspaper, PiggyBank, UserX, Wallet } from 'lucide-react';
+import { ArrowUpRight, Calculator, CircleDollarSign, ClipboardCheck, FileSearch, FileSignature, ImageOff, ListChecks, Mic2, Music, Newspaper, PiggyBank, UserX, Wallet } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { useLocalProgress } from '../hooks/useLocalProgress';
@@ -14,7 +14,7 @@ const GRADIENTS = {
 } as const;
 
 type Gradient = keyof typeof GRADIENTS;
-type ChipKey = 'songs' | 'shows' | 'budget';
+type ChipKey = 'songs' | 'shows' | 'budget' | 'income';
 
 interface ToolItem {
   to: string;
@@ -70,6 +70,7 @@ const GROUPS: ToolGroup[] = [
     title: 'Know your numbers',
     blurb: 'What it costs, and what it can earn.',
     tools: [
+      { to: '/income', title: 'Income', description: 'Log what you earn, see your profit, and set some aside for taxes.', icon: CircleDollarSign, gradient: 'green', chip: 'income' },
       { to: '/budget', title: 'Release budget', description: 'Add up what a release costs and see how many streams earn it back.', icon: PiggyBank, gradient: 'orange', chip: 'budget' },
       { to: '/streams', title: 'Streaming earnings', description: 'Estimate what your streams pay, as a range.', icon: Calculator, gradient: 'green', chip: 'Estimate' },
     ],
@@ -97,6 +98,7 @@ function useChips(): Record<ChipKey, string> {
   return {
     songs: state.catalog.length ? plural(state.catalog.length, 'song') : 'No songs yet',
     shows: state.shows.length ? plural(state.shows.length, 'show') : 'No shows yet',
+    income: state.income.entries.length ? plural(state.income.entries.length, 'payment') : 'Nothing logged',
     budget: total > 0 ? `$${Math.round(total).toLocaleString('en-US')} planned` : 'Not started',
   };
 }

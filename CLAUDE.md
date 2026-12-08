@@ -312,6 +312,9 @@ When Nick says "nucheck" (or "full check"), run ALL of these and report each as 
 ## Release check (added Dec 2026)
 * `/release-check` (`src/components/tools/ReleaseCheck.tsx`, logic in `src/lib/releaseCheck.ts`, tests in `tests/releaseCheck.test.mjs`) lives under Tools > Before you upload. All on-device: cover art size/shape/type, ISRC/UPC/EAN/ISWC format and check digits, artist-name spelling. The minimum cover size is `releaseChecks.coverMinSidePx` in `industry-data.json`; the human-only claim `cover_art_spec` covers it. It checks format only, never whether a code was issued to the artist.
 
+## Income (added Dec 2026)
+* `/income` (`src/components/tools/IncomeLog.tsx`, maths in `src/lib/income.ts`, tests in `tests/income.test.mjs`), Tools > Know your numbers. State: additive field `income` (`entries`, `setAsidePct`) in `artist_bible_v1`. Profit = income minus the single Release budget total (not per release). The tax percent range is in `industry-data.json` (`taxSetAside`), covered by the human-only claim `tax_set_aside_range`. Keep the "not tax advice, U.S. only" wording.
+
 ## Artist OpSec chapter (added Dec 2026)
 * Guide `src/content/09-artist-opsec.mdx` (the Red flag glossary is now chapter 10) links to three tools that live on their own pages: `/photo-scrubber` (`ExifMetadataScrubber`), `/data-brokers` (`BrokerOptOutGenerator`) and `/opsec-checklist` (`OpSecReadinessChecklist`), listed under Tools > Protect yourself. `/distributors` is the Distributor cost compare.
 * Outside links and broker opt-out pages live in `src/data/opsec.json` (not `industry-data.json`): many sit behind sign-ins or block bots, so the weekly link audit would fail on them. They are covered by the human-only claim `opsec_links_and_brokers`. Checklist items are in `src/data/opsec-checklist.ts` and reference links by id.

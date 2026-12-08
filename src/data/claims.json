@@ -154,6 +154,14 @@
       "howToCheck": "Open your distributor's cover art requirements page and a DSP's artwork guide. Confirm the minimum size and file types still match releaseChecks.coverMinSidePx in industry-data.json and the tool's wording. Then set humanCheckedOn here."
     },
     {
+      "id": "tax_set_aside_range",
+      "statement": "The rule-of-thumb range in industry-data.json (taxSetAside, 20% to 30% of profit) is still a reasonable planning number for self-employed U.S. artists, and the Income tool's note about estimated tax installments is still accurate.",
+      "appliesTo": "industry-data.taxSetAside",
+      "url": "https://www.irs.gov/businesses/small-businesses-self-employed/self-employed-individuals-tax-center",
+      "automated": false,
+      "howToCheck": "Read the IRS self-employed pages on self-employment tax and estimated taxes (or ask a tax professional). Confirm that around 15.3% self-employment tax plus income tax still makes 20% to 30% a sensible rough range and that estimated tax is still paid in installments. Adjust lowPct, highPct and defaultPct, then set humanCheckedOn here. The tool says clearly that it is not tax advice."
+    },
+    {
       "id": "opsec_links_and_brokers",
       "statement": "The outside links in the Artist OpSec guide and its checklist still work and still do what the guide says: Google Results about you, Google's removal forms, California DROP (one request to every registered data broker in the state), the FTC credit freeze page, Have I Been Pwned, the ICANN lookup, and each people-search site's opt-out page listed in src/data/opsec.json.",
       "appliesTo": "guides.artist-opsec",

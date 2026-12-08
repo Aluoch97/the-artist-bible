@@ -26,7 +26,7 @@ const TABS: Tab[] = [
   { to: '/release', label: 'Release', icon: CalendarCheck },
   { to: '/audit', label: 'Get Paid', icon: CircleDollarSign },
   { to: '/', label: 'Home', icon: Home, home: true },
-  { to: '/tools', label: 'Tools', icon: Wrench, also: ['/split-sheet', '/streams', '/songs', '/shows', '/epk', '/budget', '/contract', '/photo-scrubber', '/data-brokers', '/opsec-checklist', '/distributors', '/release-check'] },
+  { to: '/tools', label: 'Tools', icon: Wrench, also: ['/split-sheet', '/streams', '/songs', '/shows', '/epk', '/budget', '/contract', '/photo-scrubber', '/data-brokers', '/opsec-checklist', '/distributors', '/release-check', '/income'] },
   { to: '/guides', label: 'Learn', icon: BookOpen, also: ['/red-flags', '/words'] },
 ];
 

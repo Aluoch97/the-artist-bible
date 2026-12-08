@@ -22,6 +22,7 @@ const AdminPage = lazy(() => import('./pages/AdminPage').then((m) => ({ default:
 const ToolsPage = lazy(() => import('./pages/ToolsPage').then((m) => ({ default: m.ToolsPage })));
 const ContractPage = lazy(() => import('./pages/ContractPage').then((m) => ({ default: m.ContractPage })));
 const ReleaseCheckPage = lazy(() => import('./components/tools/ReleaseCheck').then((m) => ({ default: m.ReleaseCheck })));
+const IncomeLog = lazy(() => import('./components/tools/IncomeLog').then((m) => ({ default: m.IncomeLog })));
 const PhotoScrubberPage = lazy(() => import('./pages/ToolPages').then((m) => ({ default: m.PhotoScrubberPage })));
 const BrokerSweepPage = lazy(() => import('./pages/ToolPages').then((m) => ({ default: m.BrokerSweepPage })));
 const OpsecChecklistPage = lazy(() => import('./pages/ToolPages').then((m) => ({ default: m.OpsecChecklistPage })));
@@ -63,6 +64,7 @@ export default function App() {
         <Route path="/songs" element={<MySongs />} />
         <Route path="/shows" element={<ShowLog />} />
         <Route path="/epk" element={<EpkBuilder />} />
+        <Route path="/income" element={<IncomeLog />} />
         <Route path="/budget" element={<ReleaseBudget />} />
         <Route path="/admin" element={<AdminPage />} />
         <Route path="/tools" element={<ToolsPage />} />
