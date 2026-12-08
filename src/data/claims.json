@@ -138,6 +138,14 @@
       "howToCheck": "Read a current explainer from a PRO or a music-licensing organization (ASCAP, BMI or the Copyright Office) on sync and master use licenses. Confirm the two-license split, the royalty explanation and the warning signs still match."
     },
     {
+      "id": "cover_art_spec",
+      "statement": "Streaming services still ask for square cover art of at least 3000 x 3000 pixels as a JPEG or PNG, and ISRC, UPC and ISWC codes still use the formats the Release check tool tests.",
+      "appliesTo": "industry-data.releaseChecks",
+      "url": "https://support.distrokid.com/hc/en-us/articles/360013648113",
+      "automated": false,
+      "howToCheck": "Open your distributor's cover art requirements page and a DSP's artwork guide. Confirm the minimum size and file types still match releaseChecks.coverMinSidePx in industry-data.json and the tool's wording. Then set humanCheckedOn here."
+    },
+    {
       "id": "opsec_links_and_brokers",
       "statement": "The outside links in the Artist OpSec guide and its checklist still work and still do what the guide says: Google Results about you, Google's removal forms, California DROP (one request to every registered data broker in the state), the FTC credit freeze page, Have I Been Pwned, the ICANN lookup, and each people-search site's opt-out page listed in src/data/opsec.json.",
       "appliesTo": "guides.artist-opsec",
