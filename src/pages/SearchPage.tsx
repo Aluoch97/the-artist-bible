@@ -20,6 +20,7 @@ const EXTRA: Record<string, string> = {
   '/guides/marketing-rollout': 'bandsintown tour dates shows playlist pitch epk teaser',
   '/epk': 'epk electronic press kit bio one sheet pitch',
   '/songs': 'catalog registration isrc iswc',
+  '/guides/show-up-and-cook-up': 'creativity creative habits routine writers block burnout motivation consistency practice morning pages artist date artists way',
   '/guides/artist-opsec': 'privacy security doxxing data broker exif two factor 2fa password stalker address',
   '/income': 'income money earnings profit tax taxes set aside revenue payout log',
   '/release-check': 'cover art artwork size 3000 isrc upc ean iswc code barcode artist name spelling metadata',

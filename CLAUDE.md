@@ -318,7 +318,10 @@ When Nick says "nucheck" (or "full check"), run ALL of these and report each as 
 ## Home quiz (added Dec 2026)
 * `src/components/triage/StartQuiz.tsx`: three yes/no questions on Home for people who haven't started anything. Answers (or Skip) are saved in the additive field `profile` (`released`, `collabs`, `live`, `dismissed`) and only feed `nextSteps` (`first-release`, `first-split`, `first-show`). They never gate or hide a tool. Answering counts as "started", so Home shows the Do-this-next card.
 
+## Show Up and Cook Up chapter (added Dec 2026, owner idea)
+* Guide `src/content/02-show-up-and-cook-up.mdx`: eight creative-practice habits inspired by *The Artist's Way* (Julia Cameron), written in our own words. Do not copy or closely paraphrase the book, and do not use her coined terms as headings. Keep the "habits, not a promise / not therapy" wording. The chapter files are numbered in reading order, so adding one means renumbering the later files (slugs ignore the number).
+
 ## Artist OpSec chapter (added Dec 2026)
-* Guide `src/content/09-artist-opsec.mdx` (the Red flag glossary is now chapter 10) links to three tools that live on their own pages: `/photo-scrubber` (`ExifMetadataScrubber`), `/data-brokers` (`BrokerOptOutGenerator`) and `/opsec-checklist` (`OpSecReadinessChecklist`), listed under Tools > Protect yourself. `/distributors` is the Distributor cost compare.
+* Guide `src/content/10-artist-opsec.mdx` (the Red flag glossary is now chapter 11) links to three tools that live on their own pages: `/photo-scrubber` (`ExifMetadataScrubber`), `/data-brokers` (`BrokerOptOutGenerator`) and `/opsec-checklist` (`OpSecReadinessChecklist`), listed under Tools > Protect yourself. `/distributors` is the Distributor cost compare.
 * Outside links and broker opt-out pages live in `src/data/opsec.json` (not `industry-data.json`): many sit behind sign-ins or block bots, so the weekly link audit would fail on them. They are covered by the human-only claim `opsec_links_and_brokers`. Checklist items are in `src/data/opsec-checklist.ts` and reference links by id.
 * State: additive field `opsec` (`done`, `lastSweep`) in `artist_bible_v1`. The name and city typed into the broker tool are never saved. Search links open Google or the broker only when tapped; the photo scrubber never uploads.
