@@ -4,6 +4,9 @@ Short version numbers: 1.0, 1.1, 1.2 ... A small change goes up by one step; a b
 The newest version is on top, and it is the number shown in /admin (Account). Write each entry in plain words.
 To release: add a new `## x.y · date` block at the top of this file in the same change. The build picks it up by itself.
 
+## 1.53 · Dec 8, 2026
+New guide in Learn: **Show Up and Cook Up**. Eight short habits for making music that keeps coming and avoiding burnout, inspired by *The Artist's Way* and written in our own words. It's the second guide, right after Start Here. The later guides moved down one place in the list.
+
 ## 1.52 · Dec 8, 2026
 Two small honesty fixes from the full check. The Contract check tile now says "Instant scan on your device" (the optional AI review is the one part that sends text out), and the link-preview image description now matches the real artwork (an orange book with a guitar and drums).
 
