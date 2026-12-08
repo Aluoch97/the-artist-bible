@@ -4,6 +4,9 @@ Short version numbers: 1.0, 1.1, 1.2 ... A small change goes up by one step; a b
 The newest version is on top, and it is the number shown in /admin (Account). Write each entry in plain words.
 To release: add a new `## x.y · date` block at the top of this file in the same change. The build picks it up by itself.
 
+## 1.46 · Dec 8, 2026
+**Fix for the "Something went wrong on this screen" message on guides.** When a screen's files can't load (usually an out-of-date saved copy on your phone), the app now clears its old saved copies and reloads itself once, and the **Reload** button does the same. Your saved work is not touched. The message also shows a short technical detail so problems are easier to trace.
+
 ## 1.45 · Dec 8, 2026
 The Artist OpSec guide now explains **why a virtual address is worth it**: a comparison of low-cost virtual mailboxes and P.O. boxes with starting prices, the notarized USPS Form 1583 step, and the catch that some state filings reject mailbox addresses. It also suggests email aliases (Hide My Email, SimpleLogin) for everyday sign-ups.
 
