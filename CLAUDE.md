@@ -303,6 +303,9 @@ When Nick says "nucheck" (or "full check"), run ALL of these and report each as 
 4. **Professional pass**: consistent spelling, wording and spacing; no placeholder or test text; icons, favicons and share previews right; nothing unfinished next to Nick's other apps.
 5. **Redundancy check**: a feature, text or idea lives in ONE place and everything else links to it. Look for duplicate screens, settings, buttons, copy and code paths, and two ways to do the same thing.
 
+## Backup reminder (added Dec 2026)
+* `src/lib/backupDue.ts` (pure, tested) + `backupReminder.ts`: Home shows a "Save a backup" card when the person has work saved and has never backed up or last did 30+ days ago; "Remind me next week" snoozes 7 days. Last-backup date and snooze live in their own key `artist_bible_backup_v1` (device only, not part of the backup file). `exportBackupJson` records it.
+
 ## Artist OpSec chapter (added Dec 2026)
 * Guide `src/content/09-artist-opsec.mdx` (the Red flag glossary is now chapter 10) links to three tools that live on their own pages: `/photo-scrubber` (`ExifMetadataScrubber`), `/data-brokers` (`BrokerOptOutGenerator`) and `/opsec-checklist` (`OpSecReadinessChecklist`), listed under Tools > Protect yourself. `/distributors` is the Distributor cost compare.
 * Outside links and broker opt-out pages live in `src/data/opsec.json` (not `industry-data.json`): many sit behind sign-ins or block bots, so the weekly link audit would fail on them. They are covered by the human-only claim `opsec_links_and_brokers`. Checklist items are in `src/data/opsec-checklist.ts` and reference links by id.

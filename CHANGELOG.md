@@ -4,6 +4,9 @@ Short version numbers: 1.0, 1.1, 1.2 ... A small change goes up by one step; a b
 The newest version is on top, and it is the number shown in /admin (Account). Write each entry in plain words.
 To release: add a new `## x.y · date` block at the top of this file in the same change. The build picks it up by itself.
 
+## 1.43 · Dec 8, 2026
+Once you've saved real work, Home now reminds you to download a backup (never backed up, or 30+ days ago), with a one-tap "Back up now" and "Remind me next week". The date of your last backup is saved on your device only.
+
 ## 1.40 · Dec 8, 2026
 On the Tools page, each group's short description (for example "So no money goes unclaimed.") now sits right under its heading instead of off to the side.
 
