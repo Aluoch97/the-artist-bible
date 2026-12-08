@@ -1,4 +1,4 @@
-import { ArrowUpRight, Calculator, FileSearch, FileSignature, Mic2, Music, Newspaper, PiggyBank, ShieldCheck, Wallet } from 'lucide-react';
+import { ArrowUpRight, Calculator, FileSearch, FileSignature, ImageOff, ListChecks, Mic2, Music, Newspaper, PiggyBank, UserX, Wallet } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { useLocalProgress } from '../hooks/useLocalProgress';
@@ -42,8 +42,10 @@ const GROUPS: ToolGroup[] = [
     tools: [
       { to: '/split-sheet', title: 'Split sheet', description: 'Write down who owns what before anyone leaves the studio. Download a PDF or copy a text summary.', icon: FileSignature, gradient: 'pink', chip: 'PDF and text' },
       { to: '/contract', title: 'Contract check', description: 'Spot the risky parts of a contract before you sign.', icon: FileSearch, gradient: 'lilac', chip: 'Stays on your device' },
-      { to: '/guides/artist-opsec', title: 'Artist OpSec', description: 'Lock down your accounts, hide your home address and scrub your photos and search results.', icon: ShieldCheck, gradient: 'green', chip: 'Guide and tools' },
-      { to: '/guides/distribution-metadata', title: 'Distributor cost compare', description: 'What different distributors really cost over a few years.', icon: Wallet, gradient: 'sky', chip: 'Compare' },
+      { to: '/photo-scrubber', title: 'Photo scrubber', description: 'Strip GPS and camera tags from a photo before you share it.', icon: ImageOff, gradient: 'green', chip: 'Stays on your device' },
+      { to: '/data-brokers', title: 'Data broker opt-outs', description: 'Build the links to get your address off people-search sites.', icon: UserX, gradient: 'sun', chip: 'Free' },
+      { to: '/opsec-checklist', title: 'OpSec checklist', description: 'Lock down your accounts, address and search results.', icon: ListChecks, gradient: 'orange', chip: 'Checklist' },
+      { to: '/distributors', title: 'Distributor cost compare', description: 'What different distributors really cost over a few years.', icon: Wallet, gradient: 'sky', chip: 'Compare' },
     ],
   },
   {

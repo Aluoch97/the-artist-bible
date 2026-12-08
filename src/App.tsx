@@ -21,6 +21,10 @@ const TermsPage = lazy(() => import('./pages/TermsPage').then((m) => ({ default:
 const AdminPage = lazy(() => import('./pages/AdminPage').then((m) => ({ default: m.AdminPage })));
 const ToolsPage = lazy(() => import('./pages/ToolsPage').then((m) => ({ default: m.ToolsPage })));
 const ContractPage = lazy(() => import('./pages/ContractPage').then((m) => ({ default: m.ContractPage })));
+const PhotoScrubberPage = lazy(() => import('./pages/ToolPages').then((m) => ({ default: m.PhotoScrubberPage })));
+const BrokerSweepPage = lazy(() => import('./pages/ToolPages').then((m) => ({ default: m.BrokerSweepPage })));
+const OpsecChecklistPage = lazy(() => import('./pages/ToolPages').then((m) => ({ default: m.OpsecChecklistPage })));
+const DistributorComparePage = lazy(() => import('./pages/ToolPages').then((m) => ({ default: m.DistributorComparePage })));
 const SearchPage = lazy(() => import('./pages/SearchPage').then((m) => ({ default: m.SearchPage })));
 const LearnPage = lazy(() => import('./pages/LearnPage').then((m) => ({ default: m.LearnPage })));
 
@@ -62,6 +66,10 @@ export default function App() {
         <Route path="/admin" element={<AdminPage />} />
         <Route path="/tools" element={<ToolsPage />} />
         <Route path="/search" element={<SearchPage />} />
+        <Route path="/photo-scrubber" element={<PhotoScrubberPage />} />
+        <Route path="/data-brokers" element={<BrokerSweepPage />} />
+        <Route path="/opsec-checklist" element={<OpsecChecklistPage />} />
+        <Route path="/distributors" element={<DistributorComparePage />} />
         <Route path="/streams" element={<StreamingCalculator />} />
         <Route path="/red-flags" element={<LearnPage section="red-flags" />} />
         <Route path="/guides" element={<LearnPage section="guides" />} />
