@@ -12,9 +12,10 @@ const QUESTIONS: { key: Key; text: string; yes: string; no: string }[] = [
 ];
 
 /** Three taps that decide what Home suggests first. The answers stay on this device. */
-export function StartQuiz() {
-  const { updateProfile } = useLocalProgress();
-  const [draft, setDraft] = useState<Record<Key, Answer>>({ released: '', collabs: '', live: '' });
+export function StartQuiz({ onDone }: { onDone?: () => void }) {
+  const { state, updateProfile } = useLocalProgress();
+  const [draft, setDraft] = useState<Record<Key, Answer>>({ released: state.profile.released, collabs: state.profile.collabs, live: state.profile.live });
+  const answered = state.profile.released !== '' || state.profile.collabs !== '' || state.profile.live !== '';
   const ready = QUESTIONS.every((q) => draft[q.key] !== '');
 
   return (
@@ -46,13 +47,13 @@ export function StartQuiz() {
         <button
           type="button"
           disabled={!ready}
-          onClick={() => updateProfile(draft)}
+          onClick={() => { updateProfile({ ...draft, dismissed: false }); onDone?.(); }}
           className="inline-flex h-11 cursor-pointer items-center rounded-full bg-accent px-5 text-sm font-bold text-accent-fg hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-50"
         >
           Show me what to do first
         </button>
-        <button type="button" onClick={() => updateProfile({ dismissed: true })} className="inline-flex h-11 cursor-pointer items-center rounded-full border border-border px-4 text-sm font-semibold hover:border-accent">
-          Skip
+        <button type="button" onClick={() => { if (answered) { onDone?.(); } else { updateProfile({ dismissed: true }); } }} className="inline-flex h-11 cursor-pointer items-center rounded-full border border-border px-4 text-sm font-semibold hover:border-accent">
+          {answered ? 'Cancel' : 'Skip'}
         </button>
       </div>
     </section>
