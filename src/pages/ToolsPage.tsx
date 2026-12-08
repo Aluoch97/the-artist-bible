@@ -153,9 +153,9 @@ export function ToolsPage() {
       <div className="space-y-10">
         {GROUPS.map((group) => (
           <section key={group.id} aria-labelledby={`tools-${group.id}`} className="scroll-mt-24">
-            <div className="mb-3 flex flex-wrap items-baseline justify-between gap-x-3">
+            <div className="mb-3">
               <h2 id={`tools-${group.id}`} className="font-display text-2xl font-bold">{group.title}</h2>
-              <p className="text-sm text-muted">{group.blurb}</p>
+              <p className="mt-0.5 text-sm text-muted">{group.blurb}</p>
             </div>
             <div className="relative">
               <div className="shelf stagger -mx-4 flex snap-x snap-mandatory scroll-px-4 gap-3 overflow-x-auto px-4 pb-3 lg:mx-0 lg:grid lg:grid-cols-3 lg:gap-4 lg:overflow-visible lg:px-0">
