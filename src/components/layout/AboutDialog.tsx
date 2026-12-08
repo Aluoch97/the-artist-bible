@@ -58,7 +58,7 @@ export function AboutDialog() {
           <Button variant="ghost" size="icon" onClick={closeAbout} aria-label="Close" className="-mr-2 -mt-1"><X className="h-5 w-5" aria-hidden="true" /></Button>
         </div>
 
-        <p className="mt-3 text-[0.8125rem] leading-snug text-muted">Everything you enter stays on your device. No accounts, no ads, no tracking.</p>
+        <p className="mt-3 text-[0.8125rem] leading-snug text-muted">Everything you enter stays on your device. No accounts, no ads, no cookies. Visits are counted anonymously.</p>
 
         <div className="mt-3 grid grid-cols-2 gap-2">
           <a href={supportMailto(release)} className="inline-flex h-11 items-center justify-center gap-1.5 whitespace-nowrap rounded-full bg-accent px-2 text-sm font-bold text-accent-fg hover:brightness-110">
