@@ -4,6 +4,9 @@ Short version numbers: 1.0, 1.1, 1.2 ... A small change goes up by one step; a b
 The newest version is on top, and it is the number shown in /admin (Account). Write each entry in plain words.
 To release: add a new `## x.y · date` block at the top of this file in the same change. The build picks it up by itself.
 
+## 1.55 · Dec 17, 2026
+The search description of The Artist Bible now lists NuRenaissance Media's official profiles (YouTube, Instagram, Facebook, TikTok, Bandcamp). Nothing changes on screen.
+
 ## 1.54 · Dec 17, 2026
 Search engines now get a short machine-readable description of The Artist Bible: a free music business toolkit for independent artists (split sheets, release planning, royalties). Nothing changes on screen.
 
