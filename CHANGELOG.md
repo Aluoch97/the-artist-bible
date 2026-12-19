@@ -4,6 +4,9 @@ Short version numbers: 1.0, 1.1, 1.2 ... A small change goes up by one step; a b
 The newest version is on top, and it is the number shown in /admin (Account). Write each entry in plain words.
 To release: add a new `## x.y · date` block at the top of this file in the same change. The build picks it up by itself.
 
+## 1.57 · Dec 19, 2026
+**Fix for "Response served by service worker has redirections"** after tapping "Tap to update". The 1.37 fix for this error had a typo that stopped the app's offline helper from ever installing, so phones kept an older helper that could still show the error. The typo is fixed, and a new test checks the helper file so it can't happen again. Your saved work is not touched.
+
 ## 1.56 · Dec 19, 2026
 - The Terms of use now say that the earnings, income and tax numbers are rough estimates, and that the OpSec tools (photo scrubber, data-broker opt-out guide) lower your exposure but can't promise it. Nothing else changed.
 
