@@ -80,30 +80,34 @@ function Fact({ id }: { id: string }) {
   return <>{industryData.firstRelease.facts[id] ?? `[missing: ${id}]`}</>;
 }
 
-/** Artist photo sizes per platform, from industry-data.json so the numbers live in one place. */
+/** Artist photo sizes per platform, from industry-data.json so the numbers live in one place.
+ *  One card per platform (not a table), so names never squeeze into a narrow column on phones. */
 function ArtistPhotoSpecs() {
   const { photoSpecs, reviewed } = industryData.firstRelease;
   return (
-    <div className="not-prose my-6 overflow-x-auto rounded-xl border border-border" tabIndex={0} role="region" aria-label="Artist photo sizes, scrolls sideways">
-      <table className="min-w-[40rem] w-full text-left text-[0.9375rem]">
-        <thead className="bg-surface-2 text-xs font-bold uppercase tracking-wide text-muted">
-          <tr><th scope="col" className="p-3">Where</th><th scope="col" className="p-3">Profile photo</th><th scope="col" className="p-3">Wide image</th><th scope="col" className="p-3">Good to know</th></tr>
-        </thead>
-        <tbody>
-          {photoSpecs.map((p) => {
-            const link = industryData.resources.find((r) => r.id === p.linkId);
-            return (
-              <tr key={p.id} className="border-t border-border align-top">
-                <th scope="row" className="p-3 font-semibold">{link ? <ExternalLink href={link.url}>{p.name}</ExternalLink> : p.name}</th>
-                <td className="p-3">{p.profile}</td>
-                <td className="p-3">{p.wide}</td>
-                <td className="p-3 text-muted">{p.note}</td>
-              </tr>
-            );
-          })}
-        </tbody>
-      </table>
-      <p className="border-t border-border p-3 text-xs text-muted">Sizes as of {formatVerified(reviewed)}, from each platform&apos;s own help pages. They change, so check the linked page before you upload.</p>
+    <div className="not-prose my-6">
+      <ul className="grid gap-3 sm:grid-cols-2" aria-label="Artist photo sizes by service">
+        {photoSpecs.map((p) => {
+          const link = industryData.resources.find((r) => r.id === p.linkId);
+          return (
+            <li key={p.id} className="rounded-2xl border border-border bg-surface p-4 text-[0.9375rem]">
+              <h3 className="font-display text-base font-bold">{link ? <ExternalLink href={link.url}>{p.name}</ExternalLink> : p.name}</h3>
+              <dl className="mt-3 space-y-2">
+                <div>
+                  <dt className="text-xs font-bold uppercase tracking-wide text-muted">Profile photo</dt>
+                  <dd>{p.profile}</dd>
+                </div>
+                <div>
+                  <dt className="text-xs font-bold uppercase tracking-wide text-muted">Wide image</dt>
+                  <dd>{p.wide}</dd>
+                </div>
+              </dl>
+              <p className="mt-3 border-t border-border pt-3 text-sm text-muted">{p.note}</p>
+            </li>
+          );
+        })}
+      </ul>
+      <p className="mt-3 text-xs text-muted">Sizes as of {formatVerified(reviewed)}, from each service&apos;s own help pages. They change, so tap a name to check before you upload.</p>
     </div>
   );
 }
