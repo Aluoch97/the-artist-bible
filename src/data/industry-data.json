@@ -349,7 +349,7 @@
         "id": "apple",
         "name": "Apple Music (and Shazam)",
         "profile": "At least 800 x 800 px; 2400 x 2400 px or bigger is better",
-        "wide": "None",
+        "wide": "No wide image",
         "note": "JPG or PNG. No text, logos, cover art or QR codes. Apple reviews it first.",
         "linkId": "apple_image"
       },

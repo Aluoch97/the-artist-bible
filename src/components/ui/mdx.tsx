@@ -4,6 +4,7 @@ import type { AnchorHTMLAttributes, ReactNode, TableHTMLAttributes } from 'react
 import { Link } from 'react-router-dom';
 import { industryData, opsecData } from '../../data';
 import { TwoHundredPercent } from '../tools/TwoHundredPercent';
+import { formatVerified } from '../../lib/dates';
 import { buttonVariants } from './button';
 import { ExternalLink } from './ExternalLink';
 
@@ -102,7 +103,7 @@ function ArtistPhotoSpecs() {
           })}
         </tbody>
       </table>
-      <p className="border-t border-border p-3 text-xs text-muted">Sizes as of {reviewed}, from each platform&apos;s own help pages. They change, so check the linked page before you upload.</p>
+      <p className="border-t border-border p-3 text-xs text-muted">Sizes as of {formatVerified(reviewed)}, from each platform&apos;s own help pages. They change, so check the linked page before you upload.</p>
     </div>
   );
 }
