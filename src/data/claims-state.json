@@ -1,12 +1,12 @@
 {
-  "apple_music_for_artists_live": "2026-12-14",
+  "apple_music_for_artists_live": "2026-12-20",
   "ascap_writer_fee": "2026-12-14",
-  "copyright_office_live": "2026-12-14",
-  "mlc_free": "2026-12-06",
-  "mlc_page_live": "2026-12-06",
-  "sesac_invite_only": "2026-12-14",
-  "soundexchange_free": "2026-12-14",
-  "soundexchange_page_live": "2026-12-14",
-  "spotify_for_artists_live": "2026-12-14",
-  "spotify_pitch_window": "2026-12-14"
+  "copyright_office_live": "2026-12-20",
+  "mlc_free": "2026-12-20",
+  "mlc_page_live": "2026-12-20",
+  "sesac_invite_only": "2026-12-20",
+  "soundexchange_free": "2026-12-20",
+  "soundexchange_page_live": "2026-12-20",
+  "spotify_for_artists_live": "2026-12-20",
+  "spotify_pitch_window": "2026-12-20"
 }
