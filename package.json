@@ -7,11 +7,12 @@
   "scripts": {
     "dev": "vite",
     "typecheck": "tsc --noEmit",
-    "build": "tsc --noEmit && vite build && node scripts/stamp-version.mjs",
+    "build": "tsc --noEmit && vite build && node scripts/share-pages.mjs && node scripts/stamp-version.mjs",
     "preview": "vite preview --host",
     "check-links": "node scripts/check-links.mjs",
     "icons": "node scripts/build-icons.mjs",
-    "test": "node --experimental-strip-types --test tests/*.test.mjs"
+    "test": "node --experimental-strip-types --test tests/*.test.mjs",
+    "share-images": "node scripts/build-share-images.mjs"
   },
   "dependencies": {
     "@fontsource-variable/inter": "^5.3.0",

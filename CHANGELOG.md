@@ -4,6 +4,9 @@ Short version numbers: 1.0, 1.1, 1.2 ... A small change goes up by one step; a b
 The newest version is on top, and it is the number shown in /admin (Account). Write each entry in plain words.
 To release: add a new `## x.y · date` block at the top of this file in the same change. The build picks it up by itself.
 
+## 1.60 · Dec 20, 2026
+Every guide and screen now has its **own link preview picture**. Send someone a link to a guide or tool (in iMessage, Instagram, X, Facebook or Slack) and the preview shows that page's own card: its icon, its name and a short line about it, instead of the one Artist Bible picture for everything. Home keeps the Artist Bible card. Nothing changes inside the app.
+
 ## 1.59 · Dec 20, 2026
 The photo sizes in **Your First Song Is Live** are now one card per service instead of a table, so service names no longer squeeze into a narrow column on phones. Same sizes and links.
 

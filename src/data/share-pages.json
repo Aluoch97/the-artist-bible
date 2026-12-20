@@ -1,0 +1,288 @@
+{
+  "_about": "Title, description and share-card look for every screen. RouteMeta.tsx reads it in the app; scripts/share-pages.mjs writes a per-page HTML copy at build time so link previews (iMessage, Instagram, X) show the right title and picture; scripts/build-share-images.mjs draws public/og/*.png from it. Guides take their title and summary from the chapter file. icon = a lucide-react icon name; gradient = one of the keys in \"gradients\". tagline (optional) = the short line under the title on the share card, used when the whole description does not fit in two lines; it is never cut short.",
+  "gradients": {
+    "orange": [
+      "#f59a45",
+      "#f8c46a"
+    ],
+    "green": [
+      "#4fdc9a",
+      "#a6ecd0"
+    ],
+    "pink": [
+      "#ff8fb4",
+      "#ffc3a6"
+    ],
+    "lilac": [
+      "#b9a3ff",
+      "#e0d4ff"
+    ],
+    "sky": [
+      "#6ec5ff",
+      "#bfe8ff"
+    ],
+    "sun": [
+      "#f6d04d",
+      "#fbe9a6"
+    ]
+  },
+  "pages": {
+    "/": {
+      "title": null,
+      "description": "Free, browser-based business tools for independent artists. Generate studio split sheets, plan releases, and manage music royalties directly on your device."
+    },
+    "/release": {
+      "title": "Plan your release",
+      "description": "Pick your release day and get a dated, step-by-step checklist, plus a link you can text to your team.",
+      "label": "Release",
+      "icon": "CalendarCheck",
+      "gradient": "orange",
+      "tagline": "Pick your release day and get a dated, step-by-step checklist."
+    },
+    "/audit": {
+      "title": "Get paid what you are owed",
+      "description": "A checklist of the four free sign-ups that collect your music royalties: PRO, The MLC, SoundExchange and artist profiles.",
+      "label": "Get Paid",
+      "icon": "CircleDollarSign",
+      "gradient": "green",
+      "tagline": "The free sign-ups that collect your music royalties."
+    },
+    "/split-sheet": {
+      "title": "Split sheet builder",
+      "description": "Agree who owns what before you leave the studio. Split the recording and the song, then download a PDF or copy a text summary.",
+      "label": "Tool",
+      "icon": "FileSignature",
+      "gradient": "pink",
+      "tagline": "Agree who owns what before you leave the studio."
+    },
+    "/guides": {
+      "title": "Guides",
+      "description": "Short, plain-English guides for independent artists: getting started, rights, distribution, royalties, rollout, what to do once your song is live, and staying safe.",
+      "label": "Learn",
+      "icon": "BookOpen",
+      "gradient": "orange",
+      "tagline": "Short, plain-English guides for independent artists."
+    },
+    "/red-flags": {
+      "title": "Red flags",
+      "description": "Contract traps and scams in plain English: 360 deals, perpetual ownership, pay-for-play playlisting and hidden fees.",
+      "label": "Learn",
+      "icon": "ShieldAlert",
+      "gradient": "pink",
+      "tagline": "Contract traps and scams, in plain English."
+    },
+    "/contract": {
+      "title": "Contract check",
+      "description": "Add a contract and see which parts to worry about. Read on your device; optional AI review in plain English.",
+      "label": "Tool",
+      "icon": "FileSearch",
+      "gradient": "lilac",
+      "tagline": "See which parts of a contract to worry about."
+    },
+    "/words": {
+      "title": "Music words",
+      "description": "Plain-English meanings for PRO, IPI, ISRC, DSP, recoupment and every other word you will meet in the music business.",
+      "label": "Learn",
+      "icon": "BookA",
+      "gradient": "lilac",
+      "tagline": "Plain-English meanings for every music business word."
+    },
+    "/tools": {
+      "title": "Tools",
+      "description": "Free tools for independent artists: split sheet builder, streaming earnings estimate, contract check and distributor cost compare. All run on your device.",
+      "label": "Tools",
+      "icon": "Wrench",
+      "gradient": "sky",
+      "tagline": "Free tools for independent artists. All run on your device."
+    },
+    "/streams": {
+      "title": "Streaming earnings estimate",
+      "description": "Type in your stream counts and see a rough range of what they pay on Spotify, Apple Music, Amazon Music, YouTube Music and Tidal. Free, private, on your device.",
+      "label": "Tool",
+      "icon": "Calculator",
+      "gradient": "green",
+      "tagline": "See a rough range of what your streams pay."
+    },
+    "/songs": {
+      "title": "My songs",
+      "description": "Keep track of where each of your songs is registered: splits, your PRO, The MLC and SoundExchange. Saved on your device.",
+      "label": "Tool",
+      "icon": "Music",
+      "gradient": "green",
+      "tagline": "Keep track of where each of your songs is registered."
+    },
+    "/shows": {
+      "title": "Live show log",
+      "description": "Log your shows and copy the setlist to report for live performance royalties through BMI Live or ASCAP OnStage.",
+      "label": "Tool",
+      "icon": "Mic2",
+      "gradient": "sun",
+      "tagline": "Log your shows and report them for live royalties."
+    },
+    "/epk": {
+      "title": "Press kit and pitch",
+      "description": "Build a one-page press kit PDF and write a short playlist pitch. Saved on your device.",
+      "label": "Tool",
+      "icon": "Newspaper",
+      "gradient": "pink"
+    },
+    "/income": {
+      "title": "Income",
+      "description": "Log the money you earn, see your profit after release costs, and estimate how much to set aside for taxes. Saved on your device.",
+      "label": "Tool",
+      "icon": "CircleDollarSign",
+      "gradient": "sun",
+      "tagline": "Log what you earn, see your profit, and plan for taxes."
+    },
+    "/budget": {
+      "title": "Release budget",
+      "description": "Add up what a release costs and see roughly how many streams it takes to earn it back.",
+      "label": "Tool",
+      "icon": "PiggyBank",
+      "gradient": "orange"
+    },
+    "/search": {
+      "title": "Search",
+      "description": "Search the guides, tools, red flags and music words.",
+      "noindex": true
+    },
+    "/release-check": {
+      "title": "Release check",
+      "description": "Check your cover art size, ISRC or UPC codes and artist name spelling before you upload. Works in your browser; nothing is uploaded.",
+      "label": "Tool",
+      "icon": "ClipboardCheck",
+      "gradient": "sky",
+      "tagline": "Check your cover art, codes and artist name before you upload."
+    },
+    "/photo-scrubber": {
+      "title": "Photo scrubber",
+      "description": "Remove the GPS, camera and time tags from a photo before you share it. Works in your browser; the photo is never uploaded.",
+      "label": "Tool",
+      "icon": "ImageOff",
+      "gradient": "green",
+      "tagline": "Remove the GPS, camera and time tags from a photo before you share it."
+    },
+    "/data-brokers": {
+      "title": "Data broker opt-outs",
+      "description": "Build search and opt-out links for the big people-search sites. Your name and city are never saved.",
+      "label": "Tool",
+      "icon": "UserX",
+      "gradient": "sun",
+      "tagline": "Build opt-out links for the big people-search sites."
+    },
+    "/opsec-checklist": {
+      "title": "OpSec checklist",
+      "description": "A tiered checklist to lock down your accounts, home address and search results. Saved on your device.",
+      "label": "Tool",
+      "icon": "ListChecks",
+      "gradient": "orange",
+      "tagline": "Lock down your accounts, home address and search results."
+    },
+    "/distributors": {
+      "title": "Distributor cost compare",
+      "description": "Type in what each distributor charges and see the real cost over a few years.",
+      "label": "Tool",
+      "icon": "Wallet",
+      "gradient": "lilac"
+    },
+    "/admin": {
+      "title": "Admin",
+      "description": "Owner settings.",
+      "noindex": true
+    },
+    "/about": {
+      "title": "About",
+      "description": "What The Artist Bible is, who it is for, how to install it on your phone, and how to reach us.",
+      "label": "About",
+      "icon": "Info",
+      "gradient": "sky"
+    },
+    "/privacy": {
+      "title": "Privacy policy",
+      "description": "What The Artist Bible stores on your device, what it never collects, and the one optional feature that sends text away.",
+      "label": "About",
+      "icon": "Lock",
+      "gradient": "lilac",
+      "tagline": "What stays on your device, and what we never collect."
+    },
+    "/terms": {
+      "title": "Terms of use",
+      "description": "The ground rules for using The Artist Bible: educational information only, AI can be wrong, and who created it.",
+      "label": "About",
+      "icon": "Scale",
+      "gradient": "sun",
+      "tagline": "The ground rules for using The Artist Bible."
+    }
+  },
+  "guides": {
+    "start-here": {
+      "label": "Guide",
+      "icon": "Footprints",
+      "gradient": "orange"
+    },
+    "show-up-and-cook-up": {
+      "label": "Guide",
+      "icon": "ChefHat",
+      "gradient": "sun",
+      "tagline": "Eight habits for making music that keeps coming."
+    },
+    "creation-rights": {
+      "label": "Guide",
+      "icon": "Copyright",
+      "gradient": "pink",
+      "tagline": "Every song is two things you own separately."
+    },
+    "copyright-registration": {
+      "label": "Guide",
+      "icon": "Stamp",
+      "gradient": "lilac",
+      "tagline": "Why registering matters, and the U.S. process step by step."
+    },
+    "distribution-metadata": {
+      "label": "Guide",
+      "icon": "Disc3",
+      "gradient": "sky",
+      "tagline": "How your music reaches streaming, and the codes that get you paid."
+    },
+    "royalties-collection": {
+      "label": "Guide",
+      "icon": "Coins",
+      "gradient": "green",
+      "tagline": "Your music earns in several streams. Sign up to all of them."
+    },
+    "sync-licensing": {
+      "label": "Guide",
+      "icon": "Clapperboard",
+      "gradient": "pink",
+      "tagline": "How your music lands in film, TV, ads, games and video."
+    },
+    "outside-the-us": {
+      "label": "Guide",
+      "icon": "Globe",
+      "gradient": "sky",
+      "tagline": "What changes, and how to find the right groups for your country."
+    },
+    "marketing-rollout": {
+      "label": "Guide",
+      "icon": "Megaphone",
+      "gradient": "orange"
+    },
+    "first-song-is-live": {
+      "label": "Guide",
+      "icon": "PartyPopper",
+      "gradient": "sun",
+      "tagline": "Claim your artist pages, add your photos, and look like you everywhere."
+    },
+    "artist-opsec": {
+      "label": "Guide",
+      "icon": "ShieldCheck",
+      "gradient": "green",
+      "tagline": "One hour to lock down your accounts and your address."
+    },
+    "red-flag-glossary": {
+      "label": "Guide",
+      "icon": "Flag",
+      "gradient": "pink"
+    }
+  }
+}

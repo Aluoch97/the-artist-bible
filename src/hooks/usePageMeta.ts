@@ -13,8 +13,13 @@ function setMeta(attr: 'name' | 'property', key: string, content: string): void 
 
 export const SITE_NAME = 'The Artist Bible';
 
+/** Alt text for the link-preview picture (scripts/share-pages.mjs writes the same words into each page's HTML). */
+export function shareImageAlt(title: string | null): string {
+  return title ? `${title}, from The Artist Bible` : 'The Artist Bible logo: an orange book topped with a guitar and drum kit';
+}
+
 /** Keeps the tab title, description, canonical URL and share tags correct for the current screen. */
-export function usePageMeta(title: string | null, description: string, path: string, noindex = false): void {
+export function usePageMeta(title: string | null, description: string, path: string, noindex = false, image = '/og-image.png'): void {
   useEffect(() => {
     const full = title ? `${title} · ${SITE_NAME}` : 'The Artist Bible — Free Split Sheet & Music Business Tools | NuRenaissance';
     document.title = full;
@@ -27,6 +32,10 @@ export function usePageMeta(title: string | null, description: string, path: str
     setMeta('name', 'twitter:title', full);
     setMeta('name', 'twitter:description', description);
     setMeta('name', 'robots', noindex ? 'noindex' : 'index, follow');
+    const imageUrl = `${industryData.site.url}${image}`;
+    setMeta('property', 'og:image', imageUrl);
+    setMeta('name', 'twitter:image', imageUrl);
+    setMeta('property', 'og:image:alt', shareImageAlt(title));
 
     let link = document.head.querySelector<HTMLLinkElement>('link[rel="canonical"]');
     if (!link) {
@@ -35,5 +44,5 @@ export function usePageMeta(title: string | null, description: string, path: str
       document.head.appendChild(link);
     }
     link.href = url;
-  }, [title, description, path, noindex]);
+  }, [title, description, path, noindex, image]);
 }
