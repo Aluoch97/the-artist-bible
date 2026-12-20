@@ -177,6 +177,14 @@
       "url": "https://artist.bandsintown.com",
       "automated": false,
       "howToCheck": "Open Bandsintown's Help Center article on distribution to Spotify, Google, Apple and Shazam. Confirm the profile and listing are still free, the same platforms are named, the Apple Music linking step is still needed, and the timing wording still matches. Then set humanCheckedOn."
+    },
+    {
+      "id": "first_release_steps",
+      "statement": "The steps, wait times and photo sizes in the Your First Song Is Live guide (industry-data.json firstRelease and the linked help pages) still match each service: claiming Spotify for Artists, Apple Music for Artists (live 5 business days first, main artist only, photo shows on Shazam too), Amazon Music for Artists, TIDAL, Deezer for Creators and Pandora AMP; YouTube's Official Artist Channel rules; the Verified by Spotify thresholds; and claiming a Google knowledge panel.",
+      "appliesTo": "guides.first-song-is-live; industry-data.firstRelease",
+      "url": "https://support.google.com/youtube/answer/7336634",
+      "automated": false,
+      "howToCheck": "Open each help page linked in the guide (they are in industry-data.json resources, ids spotify_*, apple_*, youtube_*, google_verified, amazon_*, tidal_claim, deezer_creators, pandora_amp). Confirm the steps, the waits and thresholds in firstRelease.facts and the sizes in firstRelease.photoSpecs still match. Watch YouTube's Official Artist Channel rules most closely (in Dec 2026 they asked for at least 1 official release, while many blogs still say 3). Then set humanCheckedOn here. First written Dec 20, 2026 from the services' own help pages."
     }
   ]
 }

@@ -17,6 +17,7 @@ const PAGES: SearchEntry[] = [
 /** Extra words that should find a page even when its title and summary don't say them. */
 const EXTRA: Record<string, string> = {
   '/shows': 'bandsintown concerts gigs tour dates events setlist bmi live ascap onstage spotify google apple music',
+  '/guides/first-song-is-live': 'after release released out now claim artist profile page picture photo image spotify for artists apple music for artists shazam youtube music official artist channel oac topic google knowledge panel verified checkmark amazon tidal deezer pandora canvas',
   '/guides/marketing-rollout': 'bandsintown tour dates shows playlist pitch epk teaser',
   '/epk': 'epk electronic press kit bio one sheet pitch',
   '/songs': 'catalog registration isrc iswc',

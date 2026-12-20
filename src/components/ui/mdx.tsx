@@ -74,6 +74,39 @@ function AddressOptions() {
   );
 }
 
+/** A changeable fact (a wait time, a threshold) for the "Your First Song Is Live" guide, from industry-data.json. */
+function Fact({ id }: { id: string }) {
+  return <>{industryData.firstRelease.facts[id] ?? `[missing: ${id}]`}</>;
+}
+
+/** Artist photo sizes per platform, from industry-data.json so the numbers live in one place. */
+function ArtistPhotoSpecs() {
+  const { photoSpecs, reviewed } = industryData.firstRelease;
+  return (
+    <div className="not-prose my-6 overflow-x-auto rounded-xl border border-border" tabIndex={0} role="region" aria-label="Artist photo sizes, scrolls sideways">
+      <table className="min-w-[40rem] w-full text-left text-[0.9375rem]">
+        <thead className="bg-surface-2 text-xs font-bold uppercase tracking-wide text-muted">
+          <tr><th scope="col" className="p-3">Where</th><th scope="col" className="p-3">Profile photo</th><th scope="col" className="p-3">Wide image</th><th scope="col" className="p-3">Good to know</th></tr>
+        </thead>
+        <tbody>
+          {photoSpecs.map((p) => {
+            const link = industryData.resources.find((r) => r.id === p.linkId);
+            return (
+              <tr key={p.id} className="border-t border-border align-top">
+                <th scope="row" className="p-3 font-semibold">{link ? <ExternalLink href={link.url}>{p.name}</ExternalLink> : p.name}</th>
+                <td className="p-3">{p.profile}</td>
+                <td className="p-3">{p.wide}</td>
+                <td className="p-3 text-muted">{p.note}</td>
+              </tr>
+            );
+          })}
+        </tbody>
+      </table>
+      <p className="border-t border-border p-3 text-xs text-muted">Sizes as of {reviewed}, from each platform&apos;s own help pages. They change, so check the linked page before you upload.</p>
+    </div>
+  );
+}
+
 function SmartLink({ href = '', children, ...rest }: AnchorHTMLAttributes<HTMLAnchorElement>) {
   if (href.startsWith('/')) return <Link to={href} {...rest}>{children}</Link>;
   return <ExternalLink href={href}>{children}</ExternalLink>;
@@ -99,4 +132,6 @@ export const mdxComponents: MDXComponents = {
   TwoHundredPercent,
   OpsecLink,
   AddressOptions,
+  Fact,
+  ArtistPhotoSpecs,
 };
