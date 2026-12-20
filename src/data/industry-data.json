@@ -137,6 +137,81 @@
       "id": "bandsintown",
       "label": "Bandsintown for Artists",
       "url": "https://artist.bandsintown.com"
+    },
+    {
+      "id": "spotify_access",
+      "label": "Getting access to Spotify for Artists",
+      "url": "https://support.spotify.com/us/artists/article/getting-access-to-spotify-for-artists/"
+    },
+    {
+      "id": "spotify_images",
+      "label": "Spotify artist image guidelines",
+      "url": "https://support.spotify.com/us/artists/article/artist-image-guidelines/"
+    },
+    {
+      "id": "spotify_canvas",
+      "label": "Spotify Canvas guidelines",
+      "url": "https://support.spotify.com/us/artists/article/canvas-guidelines/"
+    },
+    {
+      "id": "spotify_verified",
+      "label": "Verified by Spotify",
+      "url": "https://support.spotify.com/us/artists/article/verified-by-spotify/"
+    },
+    {
+      "id": "apple_claim",
+      "label": "Claim your Apple Music for Artists account",
+      "url": "https://artists.apple.com/support/42-claim-your-account"
+    },
+    {
+      "id": "apple_image",
+      "label": "Add an artist image in Apple Music for Artists",
+      "url": "https://artists.apple.com/support/75-add-an-artist-image"
+    },
+    {
+      "id": "youtube_oac",
+      "label": "YouTube: Official Artist Channels",
+      "url": "https://support.google.com/youtube/answer/7336634"
+    },
+    {
+      "id": "youtube_branding",
+      "label": "YouTube: channel picture and banner",
+      "url": "https://support.google.com/youtube/answer/10456525"
+    },
+    {
+      "id": "google_verified",
+      "label": "Google: get verified on Google",
+      "url": "https://support.google.com/knowledgepanel/answer/7534902"
+    },
+    {
+      "id": "amazon_artists",
+      "label": "Amazon Music for Artists",
+      "url": "https://artists.amazon.com/"
+    },
+    {
+      "id": "amazon_access",
+      "label": "Amazon Music for Artists: getting access",
+      "url": "https://intercom.help/amazon-music-for-artists/en/articles/6971706-getting-access-as-an-artist-or-manager"
+    },
+    {
+      "id": "amazon_images",
+      "label": "Amazon Music for Artists: artist images",
+      "url": "https://intercom.help/amazon-music-for-artists/en/articles/7834576-artist-images"
+    },
+    {
+      "id": "tidal_claim",
+      "label": "TIDAL: claim your artist profile",
+      "url": "https://support.tidal.com/hc/en-us/articles/44170181437713-Claim-Your-Artist-Profile"
+    },
+    {
+      "id": "deezer_creators",
+      "label": "Deezer for Creators",
+      "url": "https://support.deezer.com/hc/en-gb/articles/7764370881437-Deezer-For-Creators"
+    },
+    {
+      "id": "pandora_amp",
+      "label": "Pandora AMP",
+      "url": "https://amp.pandora.com/"
     }
   ],
   "releaseTypeSteps": {
@@ -247,5 +322,53 @@
       "href": "https://directory.nrnszn.com/",
       "text": "Showcases, open mics, studios and session players"
     }
-  ]
+  ],
+  "firstRelease": {
+    "reviewed": "2026-12",
+    "facts": {
+      "spotify_manual_review": "a few days",
+      "spotify_badge": "at least 10,000 monthly listeners for three months in a row, plus at least 1,000 followers",
+      "canvas_spec": "a 3 to 8 second vertical (9:16) video loop",
+      "apple_live_wait": "5 business days",
+      "apple_image_review": "up to 5 business days",
+      "amazon_image_time": "about 48 hours",
+      "tidal_manual_review": "up to 8 weeks",
+      "oac_min_releases": "at least 1 official release",
+      "youtube_avatar_time": "24 hours or more"
+    },
+    "photoSpecs": [
+      {
+        "id": "spotify",
+        "name": "Spotify",
+        "profile": "At least 750 x 750 px",
+        "wide": "Header: at least 2660 x 1140 px",
+        "note": "JPG, PNG or GIF, up to 20 MB. No text, ads, busy backgrounds or tour and album promos.",
+        "linkId": "spotify_images"
+      },
+      {
+        "id": "apple",
+        "name": "Apple Music (and Shazam)",
+        "profile": "At least 800 x 800 px; 2400 x 2400 px or bigger is better",
+        "wide": "No wide image",
+        "note": "JPG or PNG. No text, logos, cover art or QR codes. Apple reviews it first.",
+        "linkId": "apple_image"
+      },
+      {
+        "id": "youtube",
+        "name": "YouTube and YouTube Music",
+        "profile": "800 x 800 px, square",
+        "wide": "Banner: at least 2048 x 1152 px (2560 x 1440 px suggested), 16:9, up to 6 MB",
+        "note": "Your picture on YouTube Music needs an Official Artist Channel. Keep text inside the middle of the banner.",
+        "linkId": "youtube_branding"
+      },
+      {
+        "id": "amazon",
+        "name": "Amazon Music",
+        "profile": "At least 500 x 500 px",
+        "wide": "Background: at least 1920 x 1440 px",
+        "note": "JPG or PNG, up to 15 MB. Put your face in the top 40% of the background.",
+        "linkId": "amazon_images"
+      }
+    ]
+  }
 }

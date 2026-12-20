@@ -214,6 +214,12 @@ export interface IndustryData {
     note: string;
     platforms: { id: string; name: string; low: number; high: number }[];
   };
+  /** Changeable facts for the "Your First Song Is Live" guide (wait times, image sizes). Covered by the claim `first_release_steps`. */
+  firstRelease: {
+    reviewed: string; // YYYY-MM
+    facts: Record<string, string>;
+    photoSpecs: { id: string; name: string; profile: string; wide: string; note: string; linkId: string }[];
+  };
 }
 
 /* ---------- Red flag glossary (src/data/red-flags.json) ---------- */
